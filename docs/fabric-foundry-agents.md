@@ -27,6 +27,25 @@ The medallion layers are an optional way to organize OneLake data. **Fabric IQ**
 
 The [Fabric Ontology knowledge source for Foundry IQ](https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-fabric-ontology) and the [Foundry Fabric IQ tool](https://learn.microsoft.com/en-us/fabric/iq/connectors/foundry-fabric-iq) are distinct integrations. The ontology source requires the Fabric and Foundry IQ resources to be in the same Microsoft Entra tenant, and its on-behalf-of identity, region, licensing, and data-processing requirements must be reviewed. The Foundry Fabric IQ semantic-model connection has its own item and network limitations; Microsoft currently documents public-network access for that path. Confirm current support before designing a private-only environment. For product scope, see [Fabric IQ](https://learn.microsoft.com/en-us/fabric/iq/overview) and [Foundry IQ](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq).
 
+### When to use Azure AI Gateway and API Management
+
+Azure API Management (APIM) can act as an **Azure AI Gateway** for model and MCP traffic. It is not required for a simple single-model, direct Foundry integration. Add a gateway when one or more of these controls are part of the solution:
+
+| Requirement | Use Azure AI Gateway/APIM when |
+| --- | --- |
+| Multiple models or providers | You need a common endpoint, backend routing, priority or weighted load balancing, or controlled failover. |
+| Cost and quota control | The platform must track token and request consumption, apply limits, assign quotas, or expose usage by application and consumer. |
+| Content and tool safety | Policies must filter requests/responses, detect unsafe content, validate MCP tools, or apply organization-specific checks before and after model calls. |
+| Semantic caching | Repeated or semantically similar prompts can use approved cached responses to reduce latency and cost. |
+| MCP exposure or protection | You need to publish, discover, rate-limit, authorize, or convert APIs and MCP tools through a managed gateway. |
+| Enterprise API governance | Existing teams already use APIM for subscriptions, developer access, certificates, analytics, policies, private connectivity, and audit. |
+
+For a basic demo or a low-volume single agent, direct Foundry model and tool connections can be simpler and are often sufficient. For multi-team, multi-model, shared tools, tenant governance, or cost-control scenarios, place APIM in front of the selected model or tool endpoint and record the gateway as a separate security and identity hop.
+
+An AI gateway improves routing, policy enforcement, observability, and operational consistency; it does not automatically grant Fabric, Foundry, model, data-agent, or MCP permissions. Keep backend authentication, source authorization, private networking, prompt/response logging, and human approval explicit. Use APIM policies to forward the verified identity and apply least-privilege backends; do not assume that a gateway token or subscription key grants data access.
+
+For the current gateway capabilities and policy samples, see [AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities).
+
 Start with an existing curated Fabric data product and its established semantic model. Add an ontology when shared business entities and relationships improve the scenario. Add Foundry IQ when multi-source retrieval over approved documents or ontology context is needed. Keep data-source permissions, the user's identity, tool connection identity, and agent identity explicit and test their behavior separately.
 
 For the latest Microsoft IQ, Fabric, Foundry, and agent governance announcements, see [Ignite 2026 updates](ignite-2026.md).

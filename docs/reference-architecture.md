@@ -27,6 +27,17 @@ These are not interchangeable products, and the Foundry IQ ontology knowledge so
 
 Supported agents can be governed through [Microsoft Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/overview): the registry inventories owned agents, Entra Agent ID provides an identity lifecycle for supported agents, and the tools registry exposes plugins, skills, MCP servers, and connectors for approved administration. Foundry and Copilot Studio differ in integration and telemetry, and Agent 365 does not replace Fabric item/source permissions or private-network controls. See [Agent 365 integration](ignite-2026.md#how-microsoft-agent-365-completes-the-operating-model).
 
+### Azure AI Gateway/APIM control plane
+
+Add Azure API Management as an optional AI gateway when the scenario needs shared model routing, token or request quotas, semantic caching, safety or MCP policies, load balancing, centralized telemetry, or enterprise API governance. It is a separate identity and network hop:
+
+1. The application or agent authenticates to APIM with an approved application, subscription, or managed identity.
+2. APIM applies backend selection, quotas, caching, safety, MCP/API, and tracing policies.
+3. APIM connects to the selected Foundry model or tool with a least-privileged backend identity.
+4. Foundry, Fabric, and the source enforce their own permissions again; APIM does not grant or replace those permissions.
+
+APIM is especially useful for multiple models or providers, shared teams, cost and quota control, MCP catalog governance, or centrally managed API policy. A single direct Foundry model call does not require it. See [AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities).
+
 The Copilot Studio path uses its documented Fabric IQ connector and tool experience; the Foundry path uses Fabric IQ discovery and connection configuration. Other MCP clients must support the server's transport and authentication. These are **alternatives**, not steps that every request passes through. Responses travel back along the selected path.
 
 ### Copilot Studio: business experience

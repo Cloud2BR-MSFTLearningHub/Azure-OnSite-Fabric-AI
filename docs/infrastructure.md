@@ -21,6 +21,19 @@ Azure AI Search is placed in `eastus` by default, independently of the Foundry/n
 
 Fabric capacity, workspaces, data agents, semantic models, and Fabric IQ items are not provisioned by these Azure Resource Manager templates. Fabric is a separate SaaS configuration path with its own tenant, capacity, identity, and licensing requirements. Foundry IQ functionality also needs explicit Search/knowledge-base configuration.
 
+## Azure AI Gateway with Azure API Management
+
+Azure API Management (APIM) is an optional AI gateway control plane for model and MCP traffic. Add it when the solution needs shared routing across models, load balancing, token or request quotas, semantic caching, content or MCP tool policies, centralized tracing, or enterprise API governance. A direct, low-volume Foundry agent does not require APIM.
+
+Place the gateway deliberately:
+
+1. The application or agent authenticates to APIM using an approved application, subscription, or managed identity.
+2. APIM applies backend selection, quotas, caching, safety, MCP/API, and tracing policies.
+3. APIM connects to the selected Foundry model or tool with a least-privileged backend identity.
+4. Foundry, Fabric, and the source enforce their own permissions again; APIM does not grant or replace them.
+
+APIM deployment, tier selection, private connectivity, policies, and data handling are workload-specific. Review region support, pricing, backend authentication, logging of prompts and results, private DNS and endpoints, and managed identity. Do not deploy APIM solely for a single direct model call. For current gateway capabilities, see [AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities).
+
 The agent subnet is only network groundwork. The Foundry account's public access is disabled, so clients need private network connectivity and working DNS to use the Foundry endpoint.
 
 ## Prerequisites
