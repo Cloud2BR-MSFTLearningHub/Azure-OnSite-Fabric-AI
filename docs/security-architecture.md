@@ -67,6 +67,18 @@ Where supported, configure [workspace outbound access protection](https://learn.
 | Data agent to sources | Access to the data agent **and** each source; workspace, item, table, row-level and column-level controls where supported. Test the effective connection identity and actual results. |
 | Agent to other tools | Allow only approved MCP servers, operations, and destinations. Use separate least-privileged identities for read and write actions and approval for consequential changes. |
 
+### Row-level security acceptance test
+
+Configure RLS in the actual Fabric semantic model or supported data service. RLS rules apply according to the effective identity that executes the query and are separate from the application's or agent's instructions. A shared maker or service identity can evaluate RLS for that identity rather than for the end user.
+
+- Record the RLS role or rule, semantic-model or source identity context, and whether the path is delegated or shared.
+- Test an allowed user, a denied user, a cross-region or cross-team identity, and a missing/expired user context.
+- Compare restricted rows in the source, report or semantic model, MCP tool result, agent response, and any cached or gateway response.
+- Confirm workspace/item permissions and OLS/CLS are also enforced where applicable; RLS alone does not hide tables, objects, or unauthorized workspaces.
+- Review whether APIM, Foundry, Search, Storage, or logging retains prompts, tool results, or returned rows. Minimize and protect any recorded data.
+
+Do not use an agent prompt to enforce RLS or claim end-user RLS propagation without a supported delegated identity and a completed end-to-end test.
+
 Prefer managed identity for supported Azure resource connections and managed credentials or Key Vault for secrets where needed. Never put tokens, keys, private endpoint details, sensitive prompts, or customer data in a public repository, sample logs, or screenshots. Treat retrieved data and tool output as untrusted: test prompt injection, restrict tools, validate parameters, and require human approval for high-impact actions. Instructions alone are not authorization.
 
 For shared maker or service identities, document that users may receive results available to that identity rather than their own permissions. Obtain explicit data-owner approval or choose a supported delegated path.

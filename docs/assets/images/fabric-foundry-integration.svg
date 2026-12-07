@@ -13,7 +13,8 @@
     <rect x="135" y="390" width="330" height="78" rx="12" fill="#FFFFFF"/>
     <text x="300" y="437" text-anchor="middle">Lakehouse / warehouse</text>
     <rect x="135" y="500" width="330" height="78" rx="12" fill="#FFFFFF"/>
-    <text x="300" y="547" text-anchor="middle">Semantic model / Power BI</text>
+    <text x="300" y="537" text-anchor="middle">Semantic model / Power BI</text>
+    <text x="300" y="561" text-anchor="middle" font-size="15">RLS applies to the effective identity</text>
     <rect x="135" y="610" width="330" height="78" rx="12" fill="#DDEAF4"/>
     <text x="300" y="657" text-anchor="middle">Published Fabric data agent</text>
   </g>

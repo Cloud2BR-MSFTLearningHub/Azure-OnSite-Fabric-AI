@@ -53,6 +53,16 @@ These are different integrations. In particular, the Fabric IQ tool is not Found
 | **Protect data** | Use synthetic records, Fabric permissions, Purview labels/DLP/audit where supported, and approved retention. Treat prompts and retrieved content as data. | Check the selected model and service processing locations, logs, retention, and any cross-boundary movement. |
 | **Detect and respond** | Enable applicable Defender coverage and audit sources. Add Sentinel only if security operations needs cross-service correlation and has approved the cost and data flow. | Generate approved test events and verify that the expected owner can investigate and respond. |
 
+### Row-level security test
+
+Configure RLS in the actual Fabric semantic model or supported data service. Record whether the MCP or tool connection uses a delegated/OBO identity or a shared identity. The agent prompt must not be used as a row filter.
+
+- Test an allowed synthetic identity and a denied or limited synthetic identity through the report, MCP tool, and final agent answer.
+- Compare the returned rows with the underlying semantic-model or source query.
+- Verify RLS, workspace and item permissions, and object/column controls together. RLS alone does not protect tables or objects outside the rule.
+- Recheck cached and gateway responses, because APIM or an application cache must not return rows the current identity cannot see.
+- Require human review before any operational decision based on retrieved rows.
+
 Read the [security architecture guide](security-architecture.md) before configuring tenant-level or workspace-level Fabric Private Link. Fabric outbound access protection and managed private endpoints are separate controls and are workload-specific.
 
 ## Build sequence

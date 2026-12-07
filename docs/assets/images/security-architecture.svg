@@ -80,7 +80,7 @@
   <text x="63" y="632" class="section" style="fill:#fff">CROSS-CUTTING CONTROLS</text>
   <rect x="63" y="654" width="350" height="122" rx="12" fill="#fff"/>
   <text x="82" y="688" class="label">Entra + least privilege</text>
-  <text x="82" y="716" class="small">Verify the identity and access</text>
+  <text x="82" y="716" class="small">Verify identity, access, and RLS</text>
   <text x="82" y="741" class="small">at every hop and data source.</text>
   <rect x="429" y="654" width="350" height="122" rx="12" fill="#fff"/>
   <text x="448" y="688" class="label">Microsoft Purview</text>

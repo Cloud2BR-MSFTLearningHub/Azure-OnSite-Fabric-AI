@@ -68,10 +68,11 @@ For a detailed private-network architecture and operational checklist, see [Secu
 
 1. **Map identities:** document the end user, application, agent runtime, and identity used for each downstream connection. Choose delegated or shared access intentionally; verify what is supported for the specific tool.
 2. **Apply least privilege:** grant only required Foundry roles and Fabric access. Check both the data-agent/item and its underlying sources, including relevant row- and column-level restrictions. Run positive and negative access tests.
-3. **Protect secrets:** use supported project connections and managed credential practices instead of embedding secrets or bearer tokens in code, prompts, or logs. Review [MCP authentication](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/mcp-authentication).
-4. **Protect the network:** determine whether endpoints are public or private, which DNS and network paths are required, and whether the selected tool and Fabric item support the intended private configuration. A private endpoint in one service does not automatically secure the whole path.
-5. **Manage data boundaries:** review data classification, model/provider terms, geography, retention, trace contents, and whether results may leave Fabric's compliance boundary. Apply organizational policies before sending real data to any client.
-6. **Control tool risk:** allow only trusted servers and necessary operations. Treat retrieved content and tool output as untrusted; test prompt injection and require approval for consequential actions.
+3. **Test RLS by effective identity:** configure row-level security in the actual Fabric semantic model or supported data service. Compare allowed and denied synthetic users through the report, MCP tool, and agent answer. Do not claim RLS propagation or use a prompt to enforce it when the connection is shared.
+4. **Protect secrets:** use supported project connections and managed credential practices instead of embedding secrets or bearer tokens in code, prompts, or logs. Review [MCP authentication](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/mcp-authentication).
+5. **Protect the network:** determine whether endpoints are public or private, which DNS and network paths are required, and whether the selected tool and Fabric item support the intended private configuration. A private endpoint in one service does not automatically secure the whole path.
+6. **Manage data boundaries:** review data classification, model/provider terms, geography, retention, trace contents, and whether results may leave Fabric's compliance boundary. Apply organizational policies before sending real data to any client.
+7. **Control tool risk:** allow only trusted servers and necessary operations. Treat retrieved content and tool output as untrusted; test prompt injection and require approval for consequential actions.
 
 ## 5. Foundry Evals
 

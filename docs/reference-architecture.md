@@ -83,5 +83,6 @@ For a detailed network and security diagram, controls, and acceptance checks, se
 - **Network and geography:** Review endpoint reachability, private network support, processing location, and whether responses leave Fabric's compliance boundary.
 - **Reliability and cost:** Budget for Fabric capacity, model usage, orchestration, connectors, and the chosen channels. Set latency and error targets, and monitor consumption.
 - **Safety:** Treat data and tool output as untrusted input; minimize tool permissions, restrict actions, and require human approval where appropriate.
+- **Row-level security:** Configure RLS in the actual semantic model or supported data service. Test the effective identity end to end, because a shared tool identity can expose a broader row set than the signed-in user. RLS does not replace workspace, item, source, object-level, or network permissions.
 
 Continue with [platform selection](platform-selection.md) or the [integration walkthrough](fabric-mcp.md).

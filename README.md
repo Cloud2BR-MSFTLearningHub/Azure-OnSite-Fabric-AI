@@ -48,6 +48,10 @@ The infrastructure templates provision the Azure foundation for Microsoft Foundr
 
 The templates do **not** provision Fabric capacity, workspaces, data agents, semantic models, Fabric IQ items, a Foundry model deployment, or a configured Foundry IQ knowledge base. Those require separate tenant and service configuration. The optional Azure dependencies are infrastructure building blocks and are not automatically connected to the Foundry project.
 
+### Row-level security
+
+The architecture treats row-level security (RLS) as a data authorization control, not an application-layer filter. Configure RLS in the actual Fabric semantic model or other supported data service, define the effective identity and roles, and test permitted and denied users through the complete MCP, Foundry, and application path. RLS is item or service specific: workspace access, data-agent permissions, semantic-model roles, source permissions, and RLS do not replace one another. A shared service or maker identity can expose its own result set; use a supported delegated identity when the answer must follow the signed-in user's RLS scope.
+
 ### Azure AI Gateway / APIM
 
 Azure API Management is an optional control plane for model and MCP traffic. Use it when the solution needs shared routing across models, quotas, semantic caching, content or tool policies, centralized telemetry, MCP/API governance, or existing enterprise API controls. A direct single-model Foundry agent does not require APIM. When present, APIM is a separate identity and network hop; it does not replace Fabric item permissions, Foundry authorization, or private networking.

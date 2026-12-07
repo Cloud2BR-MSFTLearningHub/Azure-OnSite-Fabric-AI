@@ -48,6 +48,20 @@ For the current gateway capabilities and policy samples, see [AI gateway capabil
 
 Start with an existing curated Fabric data product and its established semantic model. Add an ontology when shared business entities and relationships improve the scenario. Add Foundry IQ when multi-source retrieval over approved documents or ontology context is needed. Keep data-source permissions, the user's identity, tool connection identity, and agent identity explicit and test their behavior separately.
 
+### Row-level security is part of the data boundary
+
+Row-level security (RLS) is an authorization design for what rows an effective identity can see. It must be defined in the actual Fabric model or supported data service and tested through the complete request path. RLS is not a Foundry prompt, instruction, or tool filter.
+
+| Design point | Required consideration |
+| --- | --- |
+| Semantic model RLS | Configure model roles using a supported identity context, such as an Entra identity or a defined rule that the connection can evaluate. Test direct report/model access and MCP tool access separately. |
+| Data agent and MCP identity | A shared connection identity has the RLS scope of that identity. It may return data a user would not be allowed to see under their own identity. |
+| Delegated access | Prefer a supported delegated/OBO path where the scenario requires the signed-in user's RLS scope. Confirm the exact item, transport, tenant, region, and Fabric/Fabric IQ support. |
+| Underlying source permissions | RLS does not replace workspace roles, item permissions, lakehouse/warehouse permissions, object-level security, or source-specific controls. |
+| Agent and application controls | A system prompt cannot enforce RLS. Recheck results, apply human approval for consequential actions, and keep denied-access tests and audit evidence. |
+
+Before production use, run at least two synthetic identities: one that receives only the permitted rows and one that receives no restricted rows. Compare the tool result, agent answer, report, and underlying query. Do not claim RLS propagation when the deployed connection uses a shared identity or a tool path that has not been tested.
+
 For the latest Microsoft IQ, Fabric, Foundry, and agent governance announcements, see [Ignite 2026 updates](ignite-2026.md).
 
 ## Topic 1: What Microsoft Fabric does

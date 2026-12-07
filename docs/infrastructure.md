@@ -93,5 +93,6 @@ Terraform and Bicep are alternatives, not layers to apply together. Their determ
 - A model is not deployed automatically. Model availability and quota vary by subscription, region, and model.
 - Fabric integration is not configured by these templates. Connect only after identifying the Fabric workspace/data agent, supported authentication, and network path.
 - Standard Agent Service setup still needs capability settings, resource connections, project-identity roles, a compatible model, and agent setup. Confirm the current Cosmos DB throughput requirements and cost before enabling it.
+- Row-level security is outside these Azure templates. Configure RLS in the actual Fabric semantic model or supported data service, record whether the MCP/agent connection is delegated or shared, and test permitted and denied identities through the complete tool and response path.
 
 For private endpoint and agent subnet requirements, see [Foundry private networking](https://learn.microsoft.com/azure/foundry/agents/how-to/virtual-networks) and [Standard Agent setup](https://learn.microsoft.com/azure/foundry/agents/concepts/standard-agent-setup).

@@ -58,7 +58,7 @@
   <g font-family="Segoe UI, Arial">
     <rect x="320" y="545" width="530" height="100" rx="13" fill="#E4F2FF" stroke="#73A8D4" stroke-width="2"/>
     <text x="585" y="580" text-anchor="middle" fill="#0B4F8A" font-size="21" font-weight="700">Power BI semantic model</text>
-    <text x="585" y="612" text-anchor="middle" fill="#365C7D" font-size="16">Measures, hierarchies, relationships, and trusted KPIs</text>
+    <text x="585" y="612" text-anchor="middle" fill="#365C7D" font-size="16">Trusted KPIs + row-level security for the effective identity</text>
 
     <rect x="320" y="675" width="530" height="115" rx="13" fill="#E9E4F7" stroke="#9A8BC4" stroke-width="2"/>
     <text x="585" y="710" text-anchor="middle" fill="#51427A" font-size="21" font-weight="700">Ontology (preview)</text>

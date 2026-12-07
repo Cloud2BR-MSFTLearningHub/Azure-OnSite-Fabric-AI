@@ -25,7 +25,8 @@
     <rect x="480" y="385" width="290" height="64" rx="10" fill="#FFFFFF"/>
     <text x="625" y="424" text-anchor="middle">Curated lakehouse or warehouse</text>
     <rect x="480" y="475" width="290" height="64" rx="10" fill="#FFFFFF"/>
-    <text x="625" y="514" text-anchor="middle">Semantic model and Power BI</text>
+    <text x="625" y="507" text-anchor="middle">Semantic model and Power BI</text>
+    <text x="625" y="528" text-anchor="middle" font-size="14">Row-level security by identity</text>
     <rect x="480" y="565" width="290" height="64" rx="10" fill="#DDEAF4"/>
     <text x="625" y="604" text-anchor="middle">Published Fabric data agent</text>
   </g>
