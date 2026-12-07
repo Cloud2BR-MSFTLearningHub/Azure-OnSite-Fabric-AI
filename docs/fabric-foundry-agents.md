@@ -69,6 +69,8 @@ Sources: [Fabric overview](https://learn.microsoft.com/en-us/fabric/fundamentals
 
 Developers can build a declarative **prompt agent** or use a **hosted agent** when they need custom code and supported frameworks. An agent can interact with enterprise systems through configured tools and connections. Depending on the tool and permissions, it can answer questions or support actions such as preparing a case for human review. Access is not automatic: teams must configure identities, network paths, tool permissions, and any approval controls.
 
+Use [Foundry Evals](foundry-deep-dive.md#5-foundry-evals) to measure an agent against test datasets, individual responses, multi-turn conversations, and supported production traces. Select turn- or conversation-level evaluation, combine a task-specific rubric with relevant built-in evaluators, and test authorization separately; evaluation scores do not enforce access controls.
+
 **Key message:** Fabric provides the enterprise data foundation, while Foundry provides capabilities for building intelligent AI applications and agents.
 
 Continue with the [Foundry deep dive](foundry-deep-dive.md) and [Foundry Agent Service overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).

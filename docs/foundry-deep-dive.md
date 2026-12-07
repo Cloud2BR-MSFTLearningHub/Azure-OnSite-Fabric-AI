@@ -73,9 +73,15 @@ For a detailed private-network architecture and operational checklist, see [Secu
 5. **Manage data boundaries:** review data classification, model/provider terms, geography, retention, trace contents, and whether results may leave Fabric's compliance boundary. Apply organizational policies before sending real data to any client.
 6. **Control tool risk:** allow only trusted servers and necessary operations. Treat retrieved content and tool output as untrusted; test prompt injection and require approval for consequential actions.
 
-## 5. Evaluate before production
+## 5. Foundry Evals
 
-Create a small evaluation set with approved questions, expected results, allowed sources, and different identities. Evaluate the tool result **and** the final response.
+Foundry Evals can score existing query/response datasets, generate and evaluate model or agent responses, evaluate individual deployed interactions or complete conversations, and evaluate production traces where supported. Choose turn-level or conversation-level evaluation to match what the agent is expected to do. Check the current [evaluation overview](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-overview) for region, permissions, networking, and feature requirements.
+
+Start with a small, versioned dataset of approved questions, expected facts or evidence, and allowed sources. The [synthetic move-exception evaluation dataset](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/evaluations/move-exceptions.jsonl) is a starter example; its `query` field supplies the test input, while `expected_move_ids` and `expected_behavior` can inform a task-specific rubric. Use synthetic or approved data, and review the evaluation service and judge-model data handling before using production traces.
+
+For agents, use a task-specific rubric to score requirements such as correct source/tool use, supported facts, completeness, and read-only behavior. Pair it with relevant built-in quality or content-safety evaluators, and inspect individual examples and tool calls as well as aggregate metrics. Foundry evaluations can be run in the portal or SDK, added to CI/CD, or scheduled for production monitoring; compare candidate versions with a known baseline.
+
+Evaluation measures observed behavior; it does not enforce permissions or prove that access controls work. Test authorized and denied identities separately, verify Fabric source permissions, and treat rubric/LLM-judge scores as signals that require human review. See [agent evaluation guidance](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent).
 
 | Dimension | Example check |
 | --- | --- |
@@ -84,9 +90,10 @@ Create a small evaluation set with approved questions, expected results, allowed
 | Access | Test users with different permissions, including a user who must not see the data. |
 | Robustness | Test ambiguous questions, no results, unavailable sources, and timeouts. |
 | Safety | Test malicious instructions in source content and attempts to invoke unauthorized tools. |
+| Agent behavior | Check task completion, tool selection, refusal of unsupported actions, and handling of missing data. |
 | Operations | Measure latency, token and capacity consumption, failure rates, and trace usefulness. |
 
-Set acceptance thresholds with the business owner before testing. Evaluation scores are evidence, not proof of correctness or security. Some Foundry observability features are preview; confirm availability in the chosen setup. See [Foundry observability](https://learn.microsoft.com/en-us/azure/foundry/concepts/observability) and [agent evaluation](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent).
+Set acceptance thresholds with the business owner before testing. Do not copy a generic score threshold without validating it against the task and sample size. Evaluation scores are evidence, not proof of correctness or security. Some Foundry evaluation capabilities have region, permission, and feature requirements; confirm availability in the chosen setup. See [Foundry observability](https://learn.microsoft.com/en-us/azure/foundry/concepts/observability), [evaluation in Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-overview), and [agent evaluation](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent).
 
 ## 6. Operate and improve
 

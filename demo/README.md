@@ -16,6 +16,12 @@ The move-exception assistant identifies records that need human review. The [syn
 
 Use the [Foundry agent instructions](foundry-agent-instructions.md) with a read-only agent. Do not attach tools that create, update, cancel, or dispatch records.
 
+## Foundry Evals
+
+The [synthetic move-exception evaluation dataset](evaluations/move-exceptions.jsonl) is a starter set for evaluating the Foundry agent. Each JSONL row has a `query`, expected move IDs, and a description of the expected behavior. Use these as inputs to a task-specific rubric and inspect both the agent response and relevant tool calls.
+
+Run evaluations only after configuring an agent, model, and evaluator in a Foundry project. The dataset does not represent a completed evaluation run. Test permitted and denied users separately; evaluator scores do not replace Fabric permissions or prove authorization. For supported portal, SDK, CI/CD, and scheduled workflows, see the [Foundry Evals guide](../docs/foundry-deep-dive.md#5-foundry-evals).
+
 ## Install
 
 ```bash
