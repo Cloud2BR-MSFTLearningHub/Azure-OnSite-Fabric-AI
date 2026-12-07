@@ -9,6 +9,21 @@
   --md-typeset-a-color: #06366f;
 }
 
+.md-typeset .admonition.note,
+.md-typeset .admonition.important {
+  border-color: #06366f;
+}
+
+.md-typeset .note > .admonition-title,
+.md-typeset .important > .admonition-title {
+  background-color: rgba(6, 54, 111, .1);
+}
+
+.md-typeset .note > .admonition-title::before,
+.md-typeset .important > .admonition-title::before {
+  background-color: #06366f;
+}
+
 .hero {
   padding: 1.8rem 2rem;
   margin-bottom: 1.5rem;
