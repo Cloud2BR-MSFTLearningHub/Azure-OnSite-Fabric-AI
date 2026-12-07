@@ -110,7 +110,7 @@
     <path d="M1545 480 V650"/>
   </g>
   <g fill="none" stroke="#7665A8" stroke-width="4" marker-end="url(#arrowPurple)">
-    <path d="M1285 700 H1318 V500 H1545 V480"/>
+    <path d="M1285 700 H1325 V375 H1360"/>
   </g>
 
   <rect x="45" y="905" width="1710" height="170" rx="18" fill="#E8EEF5" stroke="#A9B9C9" stroke-width="2"/>
