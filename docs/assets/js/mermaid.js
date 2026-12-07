@@ -4,6 +4,7 @@ mermaid.initialize({
   startOnLoad: false,
   securityLevel: "strict",
   theme: "base",
+  themeCSS: ".edgeLabel span { color: #06366f; }",
   themeVariables: {
     primaryColor: "#06366f",
     primaryTextColor: "#ffffff",
