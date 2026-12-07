@@ -33,9 +33,22 @@ The preview reuses an existing resource group and does not create resources. If 
 .\infra\deploy.ps1 -Engine bicep -ResourceGroupName rg-fabric-ai-foundry -Location eastus2 -Apply
 ```
 
-Use the equivalent Terraform path with `-Engine terraform`. The wrapper checks the selected subscription, creates the resource group only when it is absent, and passes the subscription ID in memory to Terraform. The ID is not embedded in either template or committed configuration. Terraform state contains resource metadata and must be kept in a protected local or remote backend; do not publish state or plan files.
+Use the equivalent Terraform path with `-Engine terraform`. The wrapper checks the selected subscription, creates the resource group only when it is absent, and passes the subscription ID in memory to Terraform. The ID is not embedded in either template or committed configuration. On Windows, the wrapper keeps Terraform state outside the clone at `%LOCALAPPDATA%\TerraformState\Azure-OnSite-Fabric-AI\terraform.tfstate`, so deleting or recloning the repository does not discard the deployed-resource state. Keep this local state protected and backed up; do not publish state or plan files. For a shared team deployment, configure a secured remote state backend instead.
 
 The existing resource group's location and tags are not modified. The `-Location` value is used for resources created by this deployment and for a resource group only when the wrapper creates it. Change the default address prefixes before deployment if they overlap an existing network. The wrapper's default behavior is preview-only; `-Apply` is the explicit deployment switch.
+
+## Bicep demo approach
+
+Use Bicep as an alternative deployment engine for the same private Foundry foundation. It makes a good demo of declarative Azure Resource Manager deployment:
+
+1. Authenticate and select the intended subscription.
+2. Review the template parameters and ensure the VNet address range does not overlap the demo environment.
+3. If you want a preview-only run, create or select the resource group first, then run `.\infra\deploy.ps1 -Engine bicep -ResourceGroupName <demo-resource-group> -Location eastus2`. The wrapper runs Azure `what-if` and does not create resources.
+4. After reviewing the preview, rerun with `-Apply`. If the resource group is missing, the wrapper creates it, runs `what-if`, then deploys the Bicep template.
+5. Verify the Foundry account has public network access and local key authentication disabled, and that the private endpoint is approved.
+6. Deploy a model and connect the approved Fabric data agent/MCP endpoint as separate, explicit demo steps; this starter template does not create them.
+
+Terraform and Bicep are alternatives, not layers to apply together. Their deterministic resource-name suffixes are different. Applying Bicep to the Terraform resource group therefore creates a second independent set of resources; use a separate demo resource group when demonstrating both engines.
 
 ## Important limitations
 

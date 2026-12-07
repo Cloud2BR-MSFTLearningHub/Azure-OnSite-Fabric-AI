@@ -36,6 +36,12 @@ resource "azurerm_subnet" "agent_runtime" {
       name = "Microsoft.App/environments"
     }
   }
+
+  lifecycle {
+    ignore_changes = [
+      delegation[0].service_delegation[0].actions,
+    ]
+  }
 }
 
 resource "azurerm_subnet" "private_endpoints" {

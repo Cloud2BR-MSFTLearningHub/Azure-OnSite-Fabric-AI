@@ -122,7 +122,14 @@ try {
     $workingDirectory = Join-Path $PSScriptRoot 'terraform'
     Push-Location $workingDirectory
     try {
-      Invoke-CheckedCommand -Command $terraformCommand -Arguments @('init', '-input=false')
+      $stateDirectory = Join-Path $env:LOCALAPPDATA 'TerraformState\Azure-OnSite-Fabric-AI'
+      $statePath = Join-Path $stateDirectory 'terraform.tfstate'
+      New-Item -ItemType Directory -Path $stateDirectory -Force | Out-Null
+
+      Invoke-CheckedCommand -Command $terraformCommand -Arguments @(
+        'init', '-input=false', '-migrate-state', '-force-copy',
+        "-backend-config=path=$statePath"
+      )
 
       $planPath = Join-Path $workingDirectory 'deployment.tfplan'
       $planArguments = @(
