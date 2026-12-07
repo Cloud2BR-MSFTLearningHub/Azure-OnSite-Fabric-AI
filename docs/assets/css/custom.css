@@ -1,10 +1,12 @@
 :root {
-  --md-primary-fg-color: #0752a2;
   --md-accent-fg-color: #007f86;
 }
 
-.md-header {
-  background-color: #06366f;
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: #06366f;
+  --md-primary-fg-color--light: #164c7e;
+  --md-primary-fg-color--dark: #03264d;
+  --md-typeset-a-color: #06366f;
 }
 
 .hero {
