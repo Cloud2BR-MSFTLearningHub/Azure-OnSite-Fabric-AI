@@ -9,11 +9,15 @@ param(
 
   [string] $Location = 'eastus2',
 
+  [string] $AgentSearchLocation = 'eastus',
+
   [string] $VnetAddressPrefix = '10.80.0.0/16',
 
   [string] $AgentSubnetPrefix = '10.80.0.0/24',
 
   [string] $PrivateEndpointSubnetPrefix = '10.80.1.0/24',
+
+  [switch] $IncludeAgentDependencies,
 
   [switch] $Apply
 )
@@ -92,9 +96,11 @@ try {
       '--subscription', $SubscriptionId,
       '--template-file', $template,
       '--parameters', "location=$Location",
+      '--parameters', "agentSearchLocation=$AgentSearchLocation",
       '--parameters', "vnetAddressPrefix=$VnetAddressPrefix",
       '--parameters', "agentSubnetPrefix=$AgentSubnetPrefix",
-      '--parameters', "privateEndpointSubnetPrefix=$PrivateEndpointSubnetPrefix"
+      '--parameters', "privateEndpointSubnetPrefix=$PrivateEndpointSubnetPrefix",
+      '--parameters', "deployAgentDependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())"
     )
     Invoke-CheckedCommand -Command $azPath -Arguments $parameters
 
@@ -139,9 +145,11 @@ try {
         "-var=subscription_id=$SubscriptionId",
         "-var=resource_group_name=$ResourceGroupName",
         "-var=location=$Location",
+        "-var=agent_search_location=$AgentSearchLocation",
         "-var=vnet_address_prefix=$VnetAddressPrefix",
         "-var=agent_subnet_prefix=$AgentSubnetPrefix",
-        "-var=private_endpoint_subnet_prefix=$PrivateEndpointSubnetPrefix"
+        "-var=private_endpoint_subnet_prefix=$PrivateEndpointSubnetPrefix",
+        "-var=deploy_agent_dependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())"
       )
       Invoke-CheckedCommand -Command $terraformCommand -Arguments $planArguments
 

@@ -12,15 +12,32 @@ param agentSubnetPrefix string = '10.80.0.0/24'
 @description('Subnet for the Foundry private endpoint.')
 param privateEndpointSubnetPrefix string = '10.80.1.0/24'
 
+@description('Deploy customer-managed Storage, Search, Cosmos DB, Key Vault, and private endpoints. These resources can incur recurring charges.')
+param deployAgentDependencies bool = false
+
+@description('Azure region for optional Azure AI Search; may differ from the Foundry network region.')
+param agentSearchLocation string = 'eastus'
+
 var suffix = uniqueString(subscription().id, resourceGroup().id)
+var agentDependencySuffix = substring(replace(guid(subscription().id, resourceGroup().id, 'agent-dependencies'), '-', ''), 0, 20)
 var foundryName = 'fa-${suffix}'
 var projectName = 'fabric-ai-${suffix}'
 var vnetName = 'vnet-foundry-${suffix}'
 var privateEndpointName = 'pe-foundry-${suffix}'
+var storageName = 'st${agentDependencySuffix}'
+var searchName = 'search-${agentDependencySuffix}'
+var cosmosName = 'cosmos-${agentDependencySuffix}'
+var keyVaultName = 'kv-${agentDependencySuffix}'
 var privateDnsZoneNames = [
   'privatelink.cognitiveservices.azure.com'
   'privatelink.openai.azure.com'
   'privatelink.services.ai.azure.com'
+]
+var agentDependencyDnsZoneNames = [
+  'privatelink.blob.${environment().suffixes.storage}'
+  'privatelink.search.windows.net'
+  'privatelink.documents.azure.com'
+  'privatelink.vaultcore.azure.net'
 ]
 
 resource vnet 'Microsoft.Network/virtualNetworks@2024-05-01' = {
@@ -143,9 +160,260 @@ resource privateEndpointDnsGroup 'Microsoft.Network/privateEndpoints/privateDnsZ
   }
 }
 
+resource agentDependencyDnsZones 'Microsoft.Network/privateDnsZones@2020-06-01' = [for zoneName in agentDependencyDnsZoneNames: if (deployAgentDependencies) {
+  name: zoneName
+  location: 'global'
+}]
+
+resource agentDependencyDnsLinks 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = [for (zoneName, index) in agentDependencyDnsZoneNames: if (deployAgentDependencies) {
+  parent: agentDependencyDnsZones[index]
+  name: 'link-${suffix}'
+  location: 'global'
+  properties: {
+    registrationEnabled: false
+    virtualNetwork: {
+      id: vnet.id
+    }
+  }
+}]
+
+resource agentStorage 'Microsoft.Storage/storageAccounts@2023-05-01' = if (deployAgentDependencies) {
+  name: storageName
+  location: location
+  sku: {
+    name: 'Standard_LRS'
+  }
+  kind: 'StorageV2'
+  properties: {
+    accessTier: 'Hot'
+    allowBlobPublicAccess: false
+    allowCrossTenantReplication: false
+    allowSharedKeyAccess: false
+    defaultToOAuthAuthentication: true
+    minimumTlsVersion: 'TLS1_2'
+    publicNetworkAccess: 'Disabled'
+    supportsHttpsTrafficOnly: true
+    networkAcls: {
+      bypass: 'None'
+      defaultAction: 'Deny'
+      ipRules: []
+      virtualNetworkRules: []
+    }
+  }
+}
+
+resource agentSearch 'Microsoft.Search/searchServices@2023-11-01' = if (deployAgentDependencies) {
+  name: searchName
+  location: agentSearchLocation
+  sku: {
+    name: 'basic'
+  }
+  properties: {
+    hostingMode: 'default'
+    partitionCount: 1
+    replicaCount: 1
+    publicNetworkAccess: 'disabled'
+    disableLocalAuth: true
+  }
+}
+
+resource agentCosmos 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' = if (deployAgentDependencies) {
+  name: cosmosName
+  location: location
+  kind: 'GlobalDocumentDB'
+  properties: {
+    databaseAccountOfferType: 'Standard'
+    locations: [
+      {
+        locationName: location
+        failoverPriority: 0
+        isZoneRedundant: false
+      }
+    ]
+    consistencyPolicy: {
+      defaultConsistencyLevel: 'Session'
+    }
+    capabilities: [
+      {
+        name: 'EnableServerless'
+      }
+    ]
+    publicNetworkAccess: 'Disabled'
+    disableLocalAuth: true
+    enableAutomaticFailover: false
+  }
+}
+
+resource agentKeyVault 'Microsoft.KeyVault/vaults@2023-07-01' = if (deployAgentDependencies) {
+  name: keyVaultName
+  location: location
+  properties: {
+    tenantId: subscription().tenantId
+    sku: {
+      family: 'A'
+      name: 'standard'
+    }
+    enableRbacAuthorization: true
+    enablePurgeProtection: true
+    softDeleteRetentionInDays: 90
+    publicNetworkAccess: 'Disabled'
+    networkAcls: {
+      bypass: 'None'
+      defaultAction: 'Deny'
+      ipRules: []
+      virtualNetworkRules: []
+    }
+  }
+}
+
+resource storagePrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-05-01' = if (deployAgentDependencies) {
+  name: 'pe-storage-${suffix}'
+  location: location
+  properties: {
+    subnet: {
+      id: resourceId('Microsoft.Network/virtualNetworks/subnets', vnetName, 'private-endpoints')
+    }
+    privateLinkServiceConnections: [
+      {
+        name: 'storage-blob'
+        properties: {
+          privateLinkServiceId: agentStorage.id
+          groupIds: [
+            'blob'
+          ]
+        }
+      }
+    ]
+  }
+}
+
+resource storagePrivateDnsGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-05-01' = if (deployAgentDependencies) {
+  parent: storagePrivateEndpoint
+  name: 'blob-dns'
+  properties: {
+    privateDnsZoneConfigs: [
+      {
+        name: 'blob'
+        properties: {
+          privateDnsZoneId: agentDependencyDnsZones[0].id
+        }
+      }
+    ]
+  }
+}
+
+resource searchPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-05-01' = if (deployAgentDependencies) {
+  name: 'pe-search-${suffix}'
+  location: location
+  properties: {
+    subnet: {
+      id: resourceId('Microsoft.Network/virtualNetworks/subnets', vnetName, 'private-endpoints')
+    }
+    privateLinkServiceConnections: [
+      {
+        name: 'search-service'
+        properties: {
+          privateLinkServiceId: agentSearch.id
+          groupIds: [
+            'searchService'
+          ]
+        }
+      }
+    ]
+  }
+}
+
+resource searchPrivateDnsGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-05-01' = if (deployAgentDependencies) {
+  parent: searchPrivateEndpoint
+  name: 'search-dns'
+  properties: {
+    privateDnsZoneConfigs: [
+      {
+        name: 'search'
+        properties: {
+          privateDnsZoneId: agentDependencyDnsZones[1].id
+        }
+      }
+    ]
+  }
+}
+
+resource cosmosPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-05-01' = if (deployAgentDependencies) {
+  name: 'pe-cosmos-${suffix}'
+  location: location
+  properties: {
+    subnet: {
+      id: resourceId('Microsoft.Network/virtualNetworks/subnets', vnetName, 'private-endpoints')
+    }
+    privateLinkServiceConnections: [
+      {
+        name: 'cosmos-nosql'
+        properties: {
+          privateLinkServiceId: agentCosmos.id
+          groupIds: [
+            'Sql'
+          ]
+        }
+      }
+    ]
+  }
+}
+
+resource cosmosPrivateDnsGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-05-01' = if (deployAgentDependencies) {
+  parent: cosmosPrivateEndpoint
+  name: 'cosmos-dns'
+  properties: {
+    privateDnsZoneConfigs: [
+      {
+        name: 'cosmos'
+        properties: {
+          privateDnsZoneId: agentDependencyDnsZones[2].id
+        }
+      }
+    ]
+  }
+}
+
+resource keyVaultPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-05-01' = if (deployAgentDependencies) {
+  name: 'pe-keyvault-${suffix}'
+  location: location
+  properties: {
+    subnet: {
+      id: resourceId('Microsoft.Network/virtualNetworks/subnets', vnetName, 'private-endpoints')
+    }
+    privateLinkServiceConnections: [
+      {
+        name: 'key-vault'
+        properties: {
+          privateLinkServiceId: agentKeyVault.id
+          groupIds: [
+            'vault'
+          ]
+        }
+      }
+    ]
+  }
+}
+
+resource keyVaultPrivateDnsGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-05-01' = if (deployAgentDependencies) {
+  parent: keyVaultPrivateEndpoint
+  name: 'keyvault-dns'
+  properties: {
+    privateDnsZoneConfigs: [
+      {
+        name: 'vault'
+        properties: {
+          privateDnsZoneId: agentDependencyDnsZones[3].id
+        }
+      }
+    ]
+  }
+}
+
 output foundryAccountId string = foundry.id
 output foundryAccountName string = foundry.name
 output foundryProjectId string = project.id
 output virtualNetworkId string = vnet.id
 output agentRuntimeSubnetId string = resourceId('Microsoft.Network/virtualNetworks/subnets', vnetName, 'agent-runtime')
 output privateEndpointId string = privateEndpoint.id
+output agentDependenciesEnabled bool = deployAgentDependencies

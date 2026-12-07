@@ -23,7 +23,9 @@ The wrapper supplies the location and network address prefixes as deployment par
 
 Resource names use a deterministic suffix derived from the subscription and resource-group IDs. This gives deployments in different resource groups distinct names and makes repeated deployments to the same group consistent.
 
-The delegated agent subnet is network groundwork only: this template does not enable agent network injection. It also does not deploy a model, Agent Service capability host, Standard Agent storage/search/Cosmos resources, client VM or VPN, or Fabric workspace/data-agent integration. Add those components only after confirming requirements, supported regions, permissions, network paths, and cost.
+The delegated agent subnet is network groundwork only: this template does not enable agent network injection. By default, it also does not deploy Standard Agent dependencies. Pass `-IncludeAgentDependencies` to the wrapper to additionally create private Azure Storage, Azure AI Search Basic, serverless Cosmos DB for NoSQL, Key Vault, and their private endpoints and DNS zones.
+
+These optional resources can incur recurring charges, especially Search Basic and private endpoints. They are not yet connected to the Foundry project and do not create capability hosts, resource connections, a model deployment, or a working agent. Capability hosts are immutable after creation; review the [Standard Agent setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup) before changing project data storage. Fabric capacity/workspaces and Fabric IQ items are configured separately and are not deployed by Bicep.
 
 ## Prerequisites
 
@@ -47,6 +49,13 @@ After reviewing the preview, pass `-Apply` to create the resource group if neede
 
 ```powershell
 .\infra\deploy.ps1 -Engine bicep -ResourceGroupName rg-fabric-ai-foundry -Location eastus2 -Apply
+```
+
+To preview and deploy the additional Foundry dependencies, opt in explicitly:
+
+```powershell
+.\infra\deploy.ps1 -Engine bicep -ResourceGroupName rg-fabric-ai-foundry -IncludeAgentDependencies
+.\infra\deploy.ps1 -Engine bicep -ResourceGroupName rg-fabric-ai-foundry -IncludeAgentDependencies -Apply
 ```
 
 The wrapper accepts `-VnetAddressPrefix`, `-AgentSubnetPrefix`, and `-PrivateEndpointSubnetPrefix` for network customization. `-Location` sets the resource location and is also used when the wrapper creates the resource group. It does not change an existing resource group's location or tags.

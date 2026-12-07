@@ -21,6 +21,8 @@ Create `src/terraform.tfvars` from the example only when running Terraform direc
 
 The file under `src/optional/` is deliberately separate from the root module: Terraform only loads `.tf` files from the selected working directory, not its subdirectories. Keep remote-state bootstrap separate from the workload state it will store; configure private connectivity, identity-based access, and migration before enabling an Azure Storage backend.
 
+By default, the module deploys only the private Foundry/network foundation. Pass `-IncludeAgentDependencies` to the deployment wrapper to also create private Azure Storage, Azure AI Search Basic, serverless Cosmos DB for NoSQL, Key Vault, and their private endpoints and DNS zones. Search Basic and private endpoints have recurring costs; Cosmos DB usage and storage are billable. These resources are not connected to the Foundry project and do not create capability hosts, resource connections, a model deployment, or a working agent. See [the infrastructure guide](../docs/infrastructure.md) before opting in.
+
 ## Direct Terraform use
 
 From `terraform-infrastructure/src`, initialize the same protected local state backend used by the wrapper:
@@ -31,4 +33,4 @@ terraform init -input=false -backend-config="path=$statePath"
 terraform plan -var-file=terraform.tfvars
 ```
 
-For deployments, prefer the repository wrapper so it verifies the subscription and resource group, previews changes, and applies only when `-Apply` is supplied. See [the infrastructure guide](../docs/infrastructure.md).
+For deployments, prefer the repository wrapper so it verifies the subscription and resource group, previews changes, and applies only when `-Apply` is supplied. Add `-IncludeAgentDependencies` to opt in to the additional private resources. See [the infrastructure guide](../docs/infrastructure.md).

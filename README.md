@@ -25,6 +25,51 @@ Turn curated Fabric data into useful, governed AI experiences. This guide helps 
 Terraform configuration is organized under [`terraform-infrastructure/`](terraform-infrastructure/README.md).
 Bicep configuration is organized under [`bicep-infrastructure/`](bicep-infrastructure/README.md).
 
+## Architecture at a glance
+
+The demo separates governed data preparation from AI retrieval and orchestration. Fabric is the data foundation; Fabric IQ and Foundry IQ are complementary semantic and knowledge capabilities, not resources created by the Azure templates.
+
+![Medallion architecture with Fabric IQ and Foundry IQ](docs/assets/images/fabric-iq-foundry-iq-architecture.png)
+
+The intended request path is:
+
+1. Ingest source data into Fabric and curate it through bronze, silver, and gold layers.
+2. Apply Fabric governance and semantic modeling so approved data products have clear meaning and ownership.
+3. Configure Foundry IQ with an approved knowledge source, such as Azure AI Search, and connect an agent to the required tools and model.
+4. Serve grounded, read-only answers to authorized users; evaluate quality and safety before expanding access.
+
+The Zero Trust view below highlights the identity, network, and data boundaries that the demo should preserve. These diagrams describe the target solution, not proof that every integration or control has been configured.
+
+![Zero Trust architecture for Fabric and Foundry](docs/assets/images/zero-trust-fabric-foundry.png)
+
+## What the infrastructure deploys
+
+The infrastructure templates provision the Azure foundation for Microsoft Foundry, including its project, virtual network, private endpoint, and private DNS. An optional dependency profile adds private Storage, Azure AI Search, Cosmos DB, Key Vault, and the supporting private endpoints and DNS links. The profile is opt-in because some components have recurring charges.
+
+The templates do **not** provision Fabric capacity, workspaces, data agents, semantic models, Fabric IQ items, a Foundry model deployment, or a configured Foundry IQ knowledge base. Those require separate tenant and service configuration. The optional Azure dependencies are infrastructure building blocks and are not automatically connected to the Foundry project.
+
+See [Infrastructure templates](docs/infrastructure.md) for deployment steps, cost considerations, security boundaries, and the Bicep alternative. Terraform and Bicep are separate deployment paths; do not apply both to the same resource group.
+
+## Azure environment currently deployed
+
+The Terraform profile has been applied to the demo resource group in the connected Azure subscription. Azure reports **33 resources**, including five private-endpoint network interfaces. The 16 optional Terraform resources were added without replacing the existing Foundry foundation; a subsequent Terraform preview reported no drift.
+
+| Deployed component | Region | Verified configuration |
+| --- | --- | --- |
+| Microsoft Foundry account and project | East US 2 | Account private access is disabled; local authentication is disabled. |
+| Virtual network and subnets | East US 2 | Separate delegated agent-runtime and private-endpoint subnets; network security groups are present. |
+| Azure Storage | East US 2 | LRS; public access and shared-key authentication are disabled; private endpoint approved. |
+| Azure AI Search Basic | East US | Public access and local authentication are disabled; private endpoint approved. East US 2 lacked capacity during provisioning, so Search was deployed in East US while its private endpoint remains in the VNet region. |
+| Azure Cosmos DB for NoSQL | East US 2 | Serverless; public access and local authentication are disabled; private endpoint approved. |
+| Azure Key Vault | East US 2 | Azure RBAC, purge protection, and public access disabled; private endpoint approved. |
+| Private networking | Global DNS zones linked to the East US 2 VNet | All five private endpoints report `Succeeded`/`Approved`; all seven private DNS links report `Completed`. |
+
+This is a provisioned foundation, not a fully connected agent demo. There is no model deployment, Foundry agent/capability host, Search knowledge base, or resource connection yet. Fabric capacity, workspaces, data agents, semantic models, and Fabric IQ items are SaaS/tenant configuration and are not provisioned here. Do not treat the target architecture above as proof these integrations are live.
+
+The images on this page are architecture diagrams, not portal screenshots. Live Azure identifiers, subscription/tenant details, endpoint addresses, and private IPs are intentionally omitted from this public repository.
+
+**Cost note:** Foundry, Azure AI Search Basic, Cosmos DB usage, Storage, Key Vault, and private endpoints can incur charges. Review current Azure pricing and monitor the subscription; the templates do not automatically shut resources down.
+
 ## Documentation
 
 The site is built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) and deployed to GitHub Pages. To build locally, install `mkdocs-material` in a Python environment and run `mkdocs build --strict`; use `mkdocs serve` for local preview.

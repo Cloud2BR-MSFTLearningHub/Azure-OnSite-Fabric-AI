@@ -3,7 +3,8 @@ data "azurerm_resource_group" "target" {
 }
 
 locals {
-  suffix = substr(sha1("${var.subscription_id}/${var.resource_group_name}"), 0, 13)
+  suffix                  = substr(sha1("${var.subscription_id}/${var.resource_group_name}"), 0, 13)
+  agent_dependency_suffix = substr(sha1("${var.subscription_id}/${var.resource_group_name}/agent-dependencies"), 0, 20)
 
   foundry_name = "fa-${local.suffix}"
   project_name = "fabric-ai-${local.suffix}"

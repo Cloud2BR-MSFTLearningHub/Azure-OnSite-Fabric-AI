@@ -31,3 +31,15 @@ variable "private_endpoint_subnet_prefix" {
   type        = string
   default     = "10.80.1.0/24"
 }
+
+variable "deploy_agent_dependencies" {
+  description = "Deploy optional customer-managed Foundry dependencies and private endpoints; this does not connect them to an agent."
+  type        = bool
+  default     = false
+}
+
+variable "agent_search_location" {
+  description = "Azure region for optional Azure AI Search; may differ from the Foundry network region."
+  type        = string
+  default     = "eastus"
+}

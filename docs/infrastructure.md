@@ -7,7 +7,21 @@ The Bicep template in `bicep-infrastructure/src/main.bicep` and the Terraform ro
 - A virtual network with a delegated `/24` agent-runtime subnet and a separate private-endpoint subnet.
 - A private endpoint for the Foundry account and linked private DNS zones for its Cognitive Services, OpenAI, and Foundry service endpoint suffixes.
 
-The agent subnet is only network groundwork. This template does **not** create an Agent Service capability host or configure virtual network injection. It also does not provision a model, Foundry Standard Agent BYO storage/search/Cosmos resources, Fabric workspace/data-agent integration, or a connected client VM/VPN. Those require workload-specific choices, supported-region and model-quota checks, additional permissions, and cost review. Public access is disabled, so clients need private network connectivity and working DNS to use the Foundry endpoint.
+The deployment script can also create optional private Foundry Agent Service dependencies when passed `-IncludeAgentDependencies`:
+
+- Standard locally redundant Azure Storage with shared-key access disabled.
+- Azure AI Search Basic for a future Foundry IQ/vector-store configuration.
+- Azure Cosmos DB for NoSQL in serverless mode for agent state.
+- Azure Key Vault using Azure RBAC and purge protection.
+- A private endpoint and linked private DNS zone for each dependency.
+
+The optional profile is **not enabled by default** because Azure AI Search Basic, private endpoints, Cosmos DB usage, storage, and Key Vault can incur recurring charges. It creates private resource foundations; it does not connect them to the existing Foundry project, create capability hosts/connections, deploy a model, or enable agent network injection. Foundry capability hosts are immutable after creation, and standard setup can affect agent data storage; review the [Standard Agent setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup) and [capability host constraints](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/capability-hosts) before wiring resources to a project.
+
+Azure AI Search is placed in `eastus` by default, independently of the Foundry/network region (`eastus2` by default), so it can be moved if a region lacks capacity. Its private endpoint remains in the VNet region. Override the Search location with `-AgentSearchLocation` when using the deployment wrapper.
+
+Fabric capacity, workspaces, data agents, semantic models, and Fabric IQ items are not provisioned by these Azure Resource Manager templates. Fabric is a separate SaaS configuration path with its own tenant, capacity, identity, and licensing requirements. Foundry IQ functionality also needs explicit Search/knowledge-base configuration.
+
+The agent subnet is only network groundwork. The Foundry account's public access is disabled, so clients need private network connectivity and working DNS to use the Foundry endpoint.
 
 ## Prerequisites
 
@@ -33,6 +47,15 @@ The preview reuses an existing resource group and does not create resources. If 
 .\infra\deploy.ps1 -Engine bicep -ResourceGroupName rg-fabric-ai-foundry -Location eastus2 -Apply
 ```
 
+To preview the additional customer-managed resources, include the opt-in flag. Review the Search tier and private endpoint additions before applying:
+
+```powershell
+.\infra\deploy.ps1 -Engine bicep -ResourceGroupName rg-fabric-ai-foundry -IncludeAgentDependencies
+.\infra\deploy.ps1 -Engine bicep -ResourceGroupName rg-fabric-ai-foundry -IncludeAgentDependencies -Apply
+```
+
+Use the same `-IncludeAgentDependencies` option with `-Engine terraform`. Omit it to preview or deploy only the original Foundry/network foundation.
+
 Use the equivalent Terraform path with `-Engine terraform`. The wrapper checks the selected subscription, creates the resource group only when it is absent, and passes the subscription ID in memory to Terraform. The ID is not embedded in either template or committed configuration. On Windows, the wrapper keeps Terraform state outside the clone at `%LOCALAPPDATA%\TerraformState\Azure-OnSite-Fabric-AI\terraform.tfstate`, so deleting or recloning the repository does not discard the deployed-resource state. Keep this local state protected and backed up; do not publish state or plan files. For a shared team deployment, configure a secured remote state backend instead.
 
 The existing resource group's location and tags are not modified. The `-Location` value is used for resources created by this deployment and for a resource group only when the wrapper creates it. Change the default address prefixes before deployment if they overlap an existing network. The wrapper's default behavior is preview-only; `-Apply` is the explicit deployment switch.
@@ -53,9 +76,9 @@ Terraform and Bicep are alternatives, not layers to apply together. Their determ
 ## Important limitations
 
 - A Foundry private endpoint controls inbound access; it does not itself configure agent outbound network restrictions or prove private DNS reachability from a client network.
-- The Foundry resource and network can incur Azure charges. Review the provider preview and current pricing before applying.
+- Foundry, network, Azure AI Search Basic, and private endpoints can incur recurring Azure charges. Cosmos DB is serverless but usage and storage are billable; Storage and Key Vault usage can also incur charges. Review current pricing and the full provider preview before applying.
 - A model is not deployed automatically. Model availability and quota vary by subscription, region, and model.
 - Fabric integration is not configured by these templates. Connect only after identifying the Fabric workspace/data agent, supported authentication, and network path.
-- Standard Agent Service setup uses customer-owned Storage, Foundry IQ (Azure AI Search), and Cosmos DB, with capability settings, role assignments, and additional throughput/cost considerations. It is intentionally not provisioned by this starter template.
+- Standard Agent Service setup still needs capability settings, resource connections, project-identity roles, a compatible model, and agent setup. Confirm the current Cosmos DB throughput requirements and cost before enabling it.
 
 For private endpoint and agent subnet requirements, see [Foundry private networking](https://learn.microsoft.com/azure/foundry/agents/how-to/virtual-networks) and [Standard Agent setup](https://learn.microsoft.com/azure/foundry/agents/concepts/standard-agent-setup).
