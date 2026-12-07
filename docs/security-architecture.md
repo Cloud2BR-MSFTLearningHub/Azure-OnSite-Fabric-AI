@@ -15,6 +15,8 @@ Protect an existing Fabric data foundation while enabling an approved AI agent t
 3. Fabric may need separate **outbound** connections to external data sources or other workspaces. An inbound private endpoint does not secure those connections.
 4. Identity, permissions, classification, and monitoring are cross-cutting controls. Purview, Defender, and optional Sentinel are management and security services, not inline network hops.
 
+**Microsoft Agent 365** adds an enterprise control plane across supported agents: the registry provides inventory and ownership, Entra Agent ID provides an agent identity, the Tools page can show plugins, MCP servers, skills, and connectors, and Purview/Defender contribute data protection and risk signals. It does not replace the Fabric, Foundry, Copilot Studio, network, or data permissions described below.
+
 The diagram shows a Foundry example. Copilot Studio and other MCP clients are alternative callers; do not assume their networking or authentication matches Foundry. Check each channel separately. A published data-agent MCP tool is not automatically an agent-to-agent (A2A) protocol endpoint.
 
 !!! warning "Not a blanket private-network guarantee"

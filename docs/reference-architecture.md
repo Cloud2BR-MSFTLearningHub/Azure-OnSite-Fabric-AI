@@ -14,6 +14,8 @@ Bronze, silver, and gold are **design patterns**, not required Fabric objects. A
 
 ![Fabric Foundry and MCP integration](assets/images/fabric-foundry-integration.png)
 
+Supported agents can be governed through [Microsoft Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/overview): the registry inventories owned agents, Entra Agent ID provides an identity lifecycle for supported agents, and the tools registry exposes plugins, skills, MCP servers, and connectors for approved administration. Foundry and Copilot Studio differ in integration and telemetry, and Agent 365 does not replace Fabric item/source permissions or private-network controls. See [Agent 365 integration](ignite-2026.md#how-microsoft-agent-365-completes-the-operating-model).
+
 The Copilot Studio path uses its documented Fabric IQ connector and tool experience; the Foundry path uses Fabric IQ discovery and connection configuration. Other MCP clients must support the server's transport and authentication. These are **alternatives**, not steps that every request passes through. Responses travel back along the selected path.
 
 ### Copilot Studio: business experience

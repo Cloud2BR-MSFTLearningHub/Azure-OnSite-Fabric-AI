@@ -28,6 +28,57 @@ The existing architecture remains the starting point:
 4. **Protect and validate each hop.** Verify user and connection identities, source permissions, network reachability, data handling, and cost. Add the [security architecture](security-architecture.md) controls before using enterprise data.
 5. **Improve with evidence.** Compare tool output and final answers against trusted results; review multi-turn failures and user feedback. Where available, evaluate candidate changes against a baseline and obtain approval before promotion.
 
+## How Microsoft Agent 365 completes the operating model
+
+![Security architecture for Fabric, Foundry, MCP, and AI agents](assets/images/security-architecture.png)
+
+[Microsoft Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) is the cross-platform control plane for an organization's AI agent estate. It has four pillars: management, governance, security, and business value. [Microsoft Foundry integration](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-365-integration) adds registry sync for published agents and, for supported hosted agents, activity collection and optional Autopilot publishing. [Copilot Studio integration](https://learn.microsoft.com/en-us/microsoft-agent-365/builder/overview) provides automatic registry, Entra Agent ID, telemetry, and governance visibility.
+
+| Architecture part | Agent 365 role | What it does not do |
+| --- | --- | --- |
+| **Fabric data foundation** | Shows supported agent/tool relationships and uses Purview and Fabric governance for the data plane. | It does not grant Fabric access or replace OneLake permissions, workspace roles, RLS/CLS, or data ownership. |
+| **Foundry agent** | Published prompt or hosted agents sync to the registry. Supported activity data can feed observability and security. | It does not automatically instrument every agent or tool, make a private connection, or grant MCP/Fabric authorization. |
+| **Copilot Studio agent** | New agents receive Entra Agent IDs automatically, appear in the registry, and send supported telemetry. | It does not replace Power Platform DLP, connector policies, environment controls, or Fabric permissions. |
+| **Fabric or Foundry MCP server** | The centralized [Agent 365 Tools page](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview) can show plugins, skills, MCP servers, and connectors and support admin requests and blocking. | Registry discovery is not consent, identity assignment, network reachability, or proof that the MCP server enforces authorization. |
+| **Microsoft Entra** | Gives supported agents their own Entra identity and lifecycle, plus identity governance and supported Conditional Access. | An Agent ID is not the identity used by the Fabric MCP connection or every downstream data source. Record and test both identities. |
+| **Purview and Defender** | Agent 365 combines supported risk signals with data protection and threat controls. | Coverage depends on license, agent type, integration, prompt/response configuration, and current support. |
+| **Sentinel** | Optional for cross-service incidents and approved SOAR playbooks. | It does not replace Agent 365, Defender, or Purview; it ingests selected sources that must be configured and licensed. |
+
+### Integration lifecycle
+
+1. **Design and inventory:** Assign an agent owner and purpose. Identify the Foundry prompt or hosted agent, Copilot Studio agent, Fabric app, or external agent. Record model, tools, MCP endpoints, Fabric items, data sources, users, and identity boundaries.
+2. **License and enable:** The tenant needs at least one qualifying Agent 365 license and an administrator to accept required terms. Foundry resource logging sends activity only after tenant enablement and valid licensing.
+3. **Provision identity:** Use Entra Agent ID for supported new agents. Copilot Studio creates it automatically. Foundry publishing provides supported registry and identity integration. Do not assume a legacy or external agent received an Entra Agent ID.
+4. **Approve tools and paths:** Review plugins, skills, MCP servers, and connectors through the relevant admin experiences. Grant Entra consent separately where required. Apply DLP, connector, and server/network controls.
+5. **Collect evidence:** Copilot Studio telemetry and Foundry activity use different setup models. Configure hosted-agent telemetry when required and control prompt/response content and retention.
+6. **Govern and respond:** Define owner attestation, access reviews, deprovisioning, and approval. Test blocking or reassigning an agent, tool, or connector and revoke source data access independently.
+7. **Measure value:** Use usage and cost views to review users, sessions, runtime, exceptions, tool calls, Copilot Credits, and business outcomes.
+
+!!! important "Foundry and Copilot Studio are different integration modes"
+    Foundry registry sync, Agent 365 SDK telemetry, and Autopilot publishing vary by agent type. Hosted agents require Agent 365 observability setup for hosted-agent telemetry. Copilot Studio agents receive automatic registry and telemetry integration. The Fabric data agent or MCP server is governed separately.
+
+### Example control flow
+
+For a Foundry or Copilot Studio agent that calls a published Fabric data-agent MCP tool:
+
+1. **Fabric:** the data product, source, workspace, item, RLS/CLS, and MCP endpoint enforce the data boundary.
+2. **Orchestrator:** the Copilot Studio or Foundry agent has an Entra Agent ID or the supported identity mode for its platform.
+3. **Tool connection:** the Fabric IQ or direct MCP connection has a separate connection identity and approved server/audience. It is not automatically the orchestrator's Agent ID.
+4. **Agent 365:** the agent appears in the registry, where owner, tool usage, risk, telemetry, and lifecycle status can be reviewed.
+5. **Security:** Entra, Purview, Defender, and optional Sentinel evaluate supported activity and tools. Private networking remains governed by Fabric and Foundry configuration.
+6. **Operations:** when an agent is blocked or deprovisioned, test the MCP/data permissions independently so the source is also denied.
+
+### Agent 365 acceptance checklist
+
+- Tenant has an eligible Agent 365 license and administrator-approved terms.
+- Every production agent has an owner, purpose, and deprovisioning process.
+- Supported agent identities appear in Entra and in the Agent 365 registry.
+- Tool registry entries are reviewed; MCP consent and separate DLP/connector policies are configured.
+- Foundry resource logging and hosted-agent telemetry are configured only for approved activity and retention.
+- Copilot Studio, Foundry, Fabric, Purview, Defender, and Entra behavior is tested with positive and negative access cases.
+- Agent 365, Purview, Defender, Entra, and optional Sentinel residency and data-sharing boundaries are reviewed.
+- A risky agent can be blocked, and tool/data access can be revoked or denied independently.
+
 ## ChatGPT: two different Fabric paths
 
 The Ignite announcement introduced a **Fabric IQ plugin for ChatGPT** in public preview. Microsoft documents it for finding and querying **Power BI reports and semantic models**, using a Fabric IQ skill and a remote MCP server. The signed-in user's existing Fabric and Power BI permissions apply; Microsoft's guide also states that Power BI row-level and object-level security continue to apply. An eligible Fabric tenant, appropriate Power BI access and license, and ChatGPT workspace permissions are still required.
