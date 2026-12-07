@@ -8,17 +8,22 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
 </div>
 
-## Start with the Suddath workshop
+## Follow the data, choose the experience
+
+```mermaid
+flowchart LR
+    S["Enterprise data sources"] --> D["Fabric: connect and curate"]
+    D --> G["Governed data products"]
+    G --> A["Published Fabric data agent"]
+    A --> M["MCP endpoint or supported integration"]
+    M --> C["Copilot Studio agent"]
+    M --> F["Foundry agent"]
+    M --> X["Compatible MCP client"]
+    C --> U["Supported user channels"]
+    F --> U
+```
 
 <div class="grid cards" markdown>
-
--   **From Enterprise Data to Intelligent AI Agents**
-
-    ---
-
-    A Suddath-focused session showing how existing Fabric data can become the foundation for governed AI applications.
-
-    [Open the workshop guide](suddath-fabric-foundry.md)
 
 -   **Fabric, Foundry, and AI agents**
 
@@ -36,6 +41,14 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
     [View architecture](reference-architecture.md)
 
+-   **Choose your platform**
+
+    ---
+
+    Compare Microsoft 365 Copilot, Copilot Studio, Power Platform, and Foundry.
+
+    [Make a choice](platform-selection.md)
+
 -   **Fabric data and MCP**
 
     ---
@@ -46,12 +59,5 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
 </div>
 
-## How to use this guide
-
-1. Start with Suddath's business priorities and existing Fabric estate.
-2. Select a first scenario that has trusted data and a clear owner.
-3. Use the architecture and discovery questions to create a proof of value.
-4. Validate identity, permissions, results, cost, and data handling before expansion.
-
 !!! note "Scope and currency"
-    This is an educational guide, not a deployed solution or a claim about Suddath's current systems. Reviewed December 7, 2026. Confirm current Microsoft features and tenant configuration before a live demonstration.
+    This is an educational guide, not a deployed solution. Reviewed December 7, 2026. Confirm current Microsoft features and tenant configuration before a live demonstration.

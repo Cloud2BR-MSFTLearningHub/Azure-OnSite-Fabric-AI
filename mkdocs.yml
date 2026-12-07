@@ -49,7 +49,6 @@ extra:
 
 nav:
   - Home: index.md
-  - Suddath workshop: suddath-fabric-foundry.md
   - Fabric, Foundry, and AI agents: fabric-foundry-agents.md
   - Architecture overview: reference-architecture.md
   - Choose your platform: platform-selection.md
