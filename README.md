@@ -14,6 +14,7 @@ Turn curated Fabric data into useful, governed AI experiences. This guide helps 
 | --- | --- |
 | [Fabric, Foundry, and AI agents](docs/fabric-foundry-agents.md) | Understand the data foundation, agent platform, integration, and a business scenario. |
 | [Architecture overview](docs/reference-architecture.md) | Follow the journey from data products to agents and client experiences. |
+| [Security architecture](docs/security-architecture.md) | Plan private networking, data governance, threat protection, and optional security operations. |
 | [Choose your platform](docs/platform-selection.md) | Compare Microsoft 365 Copilot, Copilot Studio, Power Platform, and Foundry. |
 | [Fabric data and MCP](docs/fabric-mcp.md) | Publish a Fabric data agent and evaluate supported connection paths. |
 | [Microsoft Foundry deep dive](docs/foundry-deep-dive.md) | Design, build, evaluate, secure, and operate an AI agent. |

@@ -52,6 +52,8 @@ The following user-provided illustrations show the intended journey and are incl
 
 ## Cross-cutting decisions
 
+For a detailed network and security diagram, controls, and acceptance checks, see [Security architecture](security-architecture.md).
+
 - **Identity:** Record the identity at every hop. A shared maker or service identity can expose its own data access to other users; use only with explicit approval.
 - **Governance:** Define ownership, classification, source permissions, row/column controls where supported, retention, and audit responsibilities. Test rather than assuming controls propagate.
 - **Network and geography:** Review endpoint reachability, private network support, processing location, and whether responses leave Fabric's compliance boundary.

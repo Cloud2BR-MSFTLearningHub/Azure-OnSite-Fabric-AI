@@ -38,6 +38,14 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
     [Make a choice](platform-selection.md)
 
+-   **Security architecture**
+
+    ---
+
+    Plan private networking, governance, and threat protection.
+
+    [Explore security](security-architecture.md)
+
 -   **Fabric data and MCP**
 
     ---

@@ -51,6 +51,7 @@ nav:
   - Home: index.md
   - Fabric, Foundry, and AI agents: fabric-foundry-agents.md
   - Architecture overview: reference-architecture.md
+  - Security architecture: security-architecture.md
   - Choose your platform: platform-selection.md
   - Fabric data and MCP: fabric-mcp.md
   - Foundry deep dive: foundry-deep-dive.md

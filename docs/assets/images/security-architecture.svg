@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Secure Fabric data and AI agents</title>
+  <desc id="desc">An approved client calls Foundry through an inbound private endpoint. A network-injected agent reaches a Fabric data-agent MCP endpoint through a separate Fabric private endpoint. Fabric connects to approved data sources. Purview, Defender for Cloud, and optional Sentinel provide cross-cutting governance and security controls. Paths depend on support and configuration.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 Z" fill="#204b75"/></marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #112b49; }
+      .title { font-size: 41px; font-weight: 700; fill: #fff; }
+      .subtitle { font-size: 20px; fill: #dce8f4; }
+      .section { font-size: 21px; font-weight: 700; }
+      .label { font-size: 20px; font-weight: 700; }
+      .small { font-size: 16px; }
+      .tiny { font-size: 15px; }
+      .card { fill: #fff; stroke: #b6c8da; stroke-width: 2; }
+      .flow { stroke: #204b75; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f3f6fa"/>
+  <rect width="1600" height="116" fill="#102d4e"/>
+  <text x="54" y="58" class="title">Secure Fabric data and AI agents</text>
+  <text x="55" y="91" class="subtitle">Separate inbound access, outbound tool calls, data permissions, and security operations</text>
+
+  <rect x="38" y="145" width="210" height="370" rx="18" fill="#e9eff6" stroke="#9eafc1" stroke-width="2"/>
+  <text x="58" y="180" class="section">APPROVED APP</text>
+  <rect x="58" y="222" width="170" height="114" rx="12" class="card"/>
+  <text x="75" y="257" class="label">User + app</text>
+  <text x="75" y="284" class="small">Entra identity</text>
+  <text x="75" y="309" class="small">Authorized access</text>
+  <text x="59" y="382" class="small">Private access via</text>
+  <text x="59" y="406" class="small">approved connectivity</text>
+
+  <rect x="282" y="145" width="661" height="370" rx="18" fill="#e9f0f7" stroke="#527597" stroke-width="2" stroke-dasharray="9 6"/>
+  <text x="304" y="180" class="section">CUSTOMER VNET</text>
+  <text x="304" y="207" class="small">Private DNS, routing, network policy and subnet boundaries</text>
+  <rect x="306" y="243" width="188" height="178" rx="12" class="card"/>
+  <text x="324" y="275" class="label">Endpoint subnet</text>
+  <text x="324" y="308" class="small">Foundry private</text>
+  <text x="324" y="330" class="small">endpoint: inbound</text>
+  <text x="324" y="373" class="small">Fabric private</text>
+  <text x="324" y="395" class="small">endpoint: inbound</text>
+  <rect x="550" y="243" width="189" height="178" rx="12" class="card"/>
+  <text x="568" y="275" class="label">Agent subnet</text>
+  <text x="568" y="307" class="small">Delegated subnet</text>
+  <text x="568" y="331" class="small">Network-injected</text>
+  <text x="568" y="355" class="small">agent compute</text>
+  <text x="568" y="391" class="small">Outbound tool call</text>
+  <rect x="774" y="243" width="146" height="178" rx="12" class="card"/>
+  <text x="790" y="275" class="label">DNS</text>
+  <text x="790" y="307" class="small">Private zone</text>
+  <text x="790" y="331" class="small">links /</text>
+  <text x="790" y="355" class="small">forwarding</text>
+  <text x="306" y="480" class="tiny">Other private endpoints may be needed for agent dependencies.</text>
+
+  <rect x="977" y="145" width="585" height="370" rx="18" fill="#e9eff6" stroke="#9eafc1" stroke-width="2"/>
+  <text x="999" y="180" class="section">MICROSOFT-MANAGED SERVICES</text>
+  <rect x="1000" y="222" width="238" height="132" rx="12" class="card"/>
+  <text x="1018" y="254" class="label">Microsoft Foundry</text>
+  <text x="1018" y="281" class="small">Project, agent, model</text>
+  <text x="1018" y="306" class="small">Configured connection</text>
+  <text x="1018" y="331" class="small">to approved MCP tool</text>
+  <rect x="1271" y="222" width="267" height="132" rx="12" class="card"/>
+  <text x="1289" y="254" class="label">Microsoft Fabric</text>
+  <text x="1289" y="281" class="small">Data-agent MCP server</text>
+  <text x="1289" y="306" class="small">Curated OneLake data</text>
+  <text x="1289" y="331" class="small">Item and source access</text>
+  <rect x="1124" y="394" width="302" height="83" rx="12" class="card"/>
+  <text x="1142" y="425" class="label">Approved data sources</text>
+  <text x="1142" y="450" class="small">Separate Fabric outbound controls</text>
+
+  <path class="flow" d="M228 285 H306"/>
+  <path class="flow" d="M494 295 H530 V218 H990 V250 H1000"/>
+  <path class="flow" d="M550 380 H494"/>
+  <path class="flow" d="M494 373 H515 V446 H1050 V375 H1325 V354"/>
+  <path class="flow" d="M1404 354 V394"/>
+  <text x="286" y="557" class="small">1  Client to Foundry: inbound PE</text>
+  <text x="768" y="557" class="small">2  Agent to Fabric: injected outbound to Fabric PE</text>
+  <text x="1285" y="557" class="small">3  Fabric outbound</text>
+
+  <rect x="38" y="596" width="1524" height="209" rx="18" fill="#102d4e"/>
+  <text x="63" y="632" class="section" style="fill:#fff">CROSS-CUTTING CONTROLS</text>
+  <rect x="63" y="654" width="350" height="122" rx="12" fill="#fff"/>
+  <text x="82" y="688" class="label">Entra + least privilege</text>
+  <text x="82" y="716" class="small">Verify the identity and access</text>
+  <text x="82" y="741" class="small">at every hop and data source.</text>
+  <rect x="429" y="654" width="350" height="122" rx="12" fill="#fff"/>
+  <text x="448" y="688" class="label">Microsoft Purview</text>
+  <text x="448" y="716" class="small">Classification, DLP, audit,</text>
+  <text x="448" y="741" class="small">and supported AI governance.</text>
+  <rect x="795" y="654" width="350" height="122" rx="12" fill="#fff"/>
+  <text x="814" y="688" class="label">Defender for Cloud</text>
+  <text x="814" y="716" class="small">Posture and AI threat alerts</text>
+  <text x="814" y="741" class="small">for supported resources.</text>
+  <rect x="1161" y="654" width="376" height="122" rx="12" fill="#fff"/>
+  <text x="1180" y="688" class="label">Sentinel (optional)</text>
+  <text x="1180" y="716" class="small">Correlate selected security events</text>
+  <text x="1180" y="741" class="small">and coordinate incident response.</text>
+  <text x="45" y="848" class="small">Conceptual only. Private connectivity, identities, item support, governance coverage, and public-access restrictions require configuration and testing.</text>
+</svg>

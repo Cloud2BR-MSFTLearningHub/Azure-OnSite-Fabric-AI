@@ -2,6 +2,8 @@
 
 This walkthrough starts with a published Fabric data agent and then explores three alternative ways to use it. It is a planning and hands-on guide, not an already deployed integration.
 
+For network isolation, connection identity, and data-protection checks, see [Security architecture](security-architecture.md).
+
 ## What MCP adds
 
 Model Context Protocol (MCP) gives a compatible client a standard way to discover and call tools exposed by a server. A published [Fabric data agent exposes an MCP endpoint](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-mcp-server) with one tool representing that agent. The client asks the tool a question; the agent works with its configured Fabric data sources and returns a result.

@@ -64,6 +64,8 @@ For new A2A integrations, Microsoft documents the `a2a` tool with protocol versi
 
 ## 4. Security and governance by design
 
+For a detailed private-network architecture and operational checklist, see [Security architecture](security-architecture.md).
+
 1. **Map identities:** document the end user, application, agent runtime, and identity used for each downstream connection. Choose delegated or shared access intentionally; verify what is supported for the specific tool.
 2. **Apply least privilege:** grant only required Foundry roles and Fabric access. Check both the data-agent/item and its underlying sources, including relevant row- and column-level restrictions. Run positive and negative access tests.
 3. **Protect secrets:** use supported project connections and managed credential practices instead of embedding secrets or bearer tokens in code, prompts, or logs. Review [MCP authentication](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/mcp-authentication).
