@@ -36,6 +36,10 @@ markdown_extensions:
 extra_css:
   - assets/css/custom.css
 
+extra_javascript:
+  - path: assets/js/mermaid.js
+    type: module
+
 extra:
   generator: false
   social:
