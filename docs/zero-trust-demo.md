@@ -10,6 +10,8 @@ An operations user asks, “Which moves need attention today?” A Foundry agent
 
 The sample data is in [`demo/data/sample_moves.csv`](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/data/sample_moves.csv). It is synthetic and safe to use when rehearsing the workflow. The Foundry agent instructions are in [`demo/foundry-agent-instructions.md`](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/foundry-agent-instructions.md).
 
+The same Zero Trust pattern can be adapted to distinct business data and decisions across multiple sectors. See the [industry applications](fabric-foundry-agents.md#industry-applications) for a varied set of examples without repeating them here.
+
 ## Current environment snapshot
 
 Read-only inspection on **December 7, 2026** found the Azure demo resource group contains the private Foundry foundation: a Foundry account and project, a VNet with an agent-runtime and private-endpoint subnet, a Foundry private endpoint, private DNS zones and links, and its network interface. The Foundry account has public network access and local key authentication disabled.

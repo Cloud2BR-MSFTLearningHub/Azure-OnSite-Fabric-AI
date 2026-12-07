@@ -124,6 +124,26 @@ For example, a Foundry agent could call an A2A-compatible specialist that has be
 
 **Expected behavior:** The agent uses the configured tool when appropriate, returns only data accessible through its connection identity, states the period and assumptions, and reports a tool failure or missing data rather than inventing figures. This is an illustrative scenario; no data or working integration is included in this repository.
 
+### Industry applications
+
+The Fabric-to-Foundry pattern can support different tasks when each organization supplies its own curated, permissioned data product and domain rules. These examples are distinct by industry and are illustrative, not deployed integrations or a claim that the same model fits every sector.
+
+| Industry | Fabric data product | Distinct Foundry assistant outcome and boundary |
+| --- | --- | --- |
+| **Insurance** | Policy, claims, repair, and payment records | Surface suspicious claims or missing evidence for an adjuster; never deny or pay a claim automatically. |
+| **Capital Markets** | Trade, position, settlement, and reference data | Explain settlement breaks and exposure exceptions; do not place orders or give investment advice. |
+| **Banking** | Commercial loans, covenant schedules, and payment history | Flag covenant concerns for a relationship officer; do not make credit or lending decisions. |
+| **Health Provider** | De-identified admissions, beds, staffing, and supply data | Summarize operational capacity constraints; do not diagnose, recommend treatment, or expose patient-level data in a shared demo. |
+| **Oil & Gas** | Asset telemetry, inspection results, and maintenance work orders | Prioritize maintenance investigations; do not control equipment, initiate shutdowns, or override safety systems. |
+| **Transport & Travel** | Flight status, reservations, baggage events, and travel policies | Summarize passenger disruption options; a person confirms itinerary changes, refunds, or rebooking. |
+| **Real Estate** | Building meters, maintenance work orders, occupancy, and lease dates | Rank energy or facilities issues by site; facilities staff approve interventions and retain control of building systems. |
+| **IT Services & Business Advisory** | Service-desk tickets, asset inventory, SLAs, and capacity plans | Identify recurring SLA and capacity issues; do not modify tickets or access production systems. |
+| **Other Professional Services** | Engagement documents, contracts, matter milestones, and approved knowledge content | Retrieve obligations and deadlines with source references; a qualified professional validates the result, which is not legal advice. |
+| **Nonprofit & IGO** | Grant budgets, disbursements, milestones, and program outcomes | Reconcile grant progress and outcome evidence; do not automate beneficiary eligibility or funding decisions. |
+| **Media & Entertainment** | Content metadata, rights windows, campaign delivery, and invoices | Find rights, date, or campaign mismatches; a rights owner confirms clearance before publication. |
+
+The source table also includes `N/A`, `Unknown`, `Not in source`, and `Other - Unsegmented`; these are data-quality or catch-all values, not industries, so they are intentionally not presented as use cases. Apply the [Zero Trust demo controls](zero-trust-demo.md#zero-trust-controls-and-acceptance-checks) to every scenario, including least-privilege access, human review, and service-specific network and data protections.
+
 ### Suggested session flow
 
 1. **Explain the foundation:** show how Fabric and OneLake bring data together and how Power BI presents governed metrics.
