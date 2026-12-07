@@ -1,0 +1,58 @@
+# Bicep infrastructure
+
+The Bicep template in `src/main.bicep` provisions the private Microsoft Foundry foundation using Azure Resource Manager. Use `infra/deploy.ps1 -Engine bicep` from the repository root to preview and, when explicitly requested, deploy it. Azure Resource Manager tracks deployment state; Bicep does not create a local state file.
+
+## Layout
+
+```text
+bicep-infrastructure/
+├── README.md
+└── src/
+    └── main.bicep
+```
+
+The wrapper supplies the location and network address prefixes as deployment parameters. The template also declares defaults for those parameters, so it can be deployed directly with Azure CLI. Keep environment-specific values out of the shared template; review address ranges and region availability before deploying.
+
+## What the template creates
+
+- A Microsoft Foundry account with system-assigned identity, local key authentication disabled, and public network access disabled.
+- A Foundry project under that account.
+- A virtual network with an agent-runtime subnet delegated to `Microsoft.App/environments` and a separate private-endpoint subnet.
+- A private endpoint for the Foundry account, private DNS zones for the supported service endpoint suffixes, and a DNS zone group and virtual-network links.
+- Outputs for the Foundry account, project, VNet, agent-runtime subnet, and private endpoint resource IDs.
+
+Resource names use a deterministic suffix derived from the subscription and resource-group IDs. This gives deployments in different resource groups distinct names and makes repeated deployments to the same group consistent.
+
+The delegated agent subnet is network groundwork only: this template does not enable agent network injection. It also does not deploy a model, Agent Service capability host, Standard Agent storage/search/Cosmos resources, client VM or VPN, or Fabric workspace/data-agent integration. Add those components only after confirming requirements, supported regions, permissions, network paths, and cost.
+
+## Prerequisites
+
+- Azure CLI with Bicep support, and an identity signed in with permission to deploy the required Foundry, network, private DNS, and resource-group resources.
+- An Azure subscription with `Microsoft.CognitiveServices` and `Microsoft.Network` registered.
+- A Foundry-supported region and non-overlapping VNet/subnet address ranges. The wrapper defaults to `eastus2`, `10.80.0.0/16`, `10.80.0.0/24` for the agent subnet, and `10.80.1.0/24` for private endpoints. Confirm those ranges do not overlap connected networks.
+
+## Preview and deployment
+
+Set the subscription ID locally, sign in, and run a preview:
+
+```powershell
+$env:AZURE_SUBSCRIPTION_ID = '<your-subscription-id>'
+az login
+.\infra\deploy.ps1 -Engine bicep -ResourceGroupName rg-fabric-ai-foundry
+```
+
+The wrapper verifies the selected subscription and checks the resource group. Preview mode reuses an existing group; if it does not exist, the wrapper stops without creating it. It then runs Azure `what-if` against `src/main.bicep`.
+
+After reviewing the preview, pass `-Apply` to create the resource group if needed, run `what-if`, and submit the deployment:
+
+```powershell
+.\infra\deploy.ps1 -Engine bicep -ResourceGroupName rg-fabric-ai-foundry -Location eastus2 -Apply
+```
+
+The wrapper accepts `-VnetAddressPrefix`, `-AgentSubnetPrefix`, and `-PrivateEndpointSubnetPrefix` for network customization. `-Location` sets the resource location and is also used when the wrapper creates the resource group. It does not change an existing resource group's location or tags.
+
+For direct deployment, use `az deployment group what-if` or `az deployment group create` with `bicep-infrastructure/src/main.bicep` and the same parameter names. Prefer the wrapper for its subscription checks and preview-first behavior.
+
+## Using Bicep alongside Terraform
+
+Bicep and Terraform are alternative ways to provision the same foundation; they are not intended to be applied together to the same resource group. The two configurations use different deterministic naming suffixes, so applying both to one group can create two independent resource sets. Use separate resource groups when comparing the engines. See [the infrastructure guide](../docs/infrastructure.md) for shared deployment guidance and limitations.

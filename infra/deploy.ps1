@@ -83,7 +83,8 @@ try {
   }
 
   if ($Engine -eq 'bicep') {
-    $template = Join-Path $PSScriptRoot 'foundry-network.bicep'
+    $repositoryRoot = Split-Path $PSScriptRoot -Parent
+    $template = Join-Path $repositoryRoot 'bicep-infrastructure\src\main.bicep'
     $parameters = @(
       'deployment', 'group', 'what-if',
       '--name', 'fabric-ai-preview',

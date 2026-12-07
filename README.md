@@ -22,6 +22,7 @@ Turn curated Fabric data into useful, governed AI experiences. This guide helps 
 | [Infrastructure templates](docs/infrastructure.md) | Preview and deploy the private Foundry foundation with Bicep or Terraform. |
 
 Terraform configuration is organized under [`terraform-infrastructure/`](terraform-infrastructure/README.md).
+Bicep configuration is organized under [`bicep-infrastructure/`](bicep-infrastructure/README.md).
 
 ## Documentation
 
