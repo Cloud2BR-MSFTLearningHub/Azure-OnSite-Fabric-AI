@@ -78,6 +78,28 @@ Before production use, run at least two synthetic identities: one that receives 
 
 For the latest Microsoft IQ, Fabric, Foundry, and agent governance announcements, see [Ignite 2026 updates](ignite-2026.md).
 
+### Model migration lifecycle
+
+Model switching is a workload migration, not a deployment-name edit. Retirement or a better model can change tone, formatting, JSON shape, latency, cost, and tool-calling behavior. Follow [Microsoft Foundry's model-migration guidance](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/model-migration#migrate-before-the-retirement-date):
+
+```mermaid
+flowchart LR
+  D[Discover] --> A[Assess]
+  A --> AD[Adapt]
+  AD --> V[Validate]
+  V --> R[Roll out]
+  R --> X[Retire]
+```
+
+1. **Discover:** use retirement schedules, Service Health, and lifecycle APIs; assign an owner and real deadline.
+2. **Assess:** choose a target, confirm region, SKU, quota, cost, and rollback availability.
+3. **Adapt:** replay representative work, adjust prompts, parameters, tool definitions, schemas, and calling code.
+4. **Validate:** use a frozen test dataset and Foundry evaluation tools before production rollout.
+5. **Roll out:** stage traffic, monitor quality and operations, and retain a rollback path.
+6. **Retire:** decommission the old deployment, free capacity, archive evidence, and update runbooks.
+
+For pay-as-you-go deployments, configure `versionUpgradeOption` deliberately. `NoAutoUpgrade` does not defer retirement indefinitely; the deployment stops working when retired. Provisioned deployments require in-place or side-by-side migration, and batch workloads use side-by-side migration. Replacement models may become available before retirement, but retirement dates are not extendable. Fine-tuned models cannot simply be auto-upgraded and need re-tuning or another deliberate migration strategy.
+
 ## Topic 1: What Microsoft Fabric does
 
 **Key message:** Fabric helps organizations centralize and manage their enterprise data so it can be used for analytics, reporting, and AI applications.

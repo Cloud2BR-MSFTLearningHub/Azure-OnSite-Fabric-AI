@@ -46,7 +46,7 @@ The Zero Trust view below highlights the identity, network, and data boundaries 
 
 The infrastructure templates provision the Azure foundation for Microsoft Foundry, including its project, virtual network, private endpoint, and private DNS. An optional dependency profile adds private Storage, Azure AI Search, Cosmos DB, Key Vault, and the supporting private endpoints and DNS links. The profile is opt-in because some components have recurring charges.
 
-The templates do **not** provision Fabric capacity, workspaces, data agents, semantic models, Fabric IQ items, a Foundry model deployment, or a configured Foundry IQ knowledge base. Those require separate tenant and service configuration. The optional Azure dependencies are infrastructure building blocks and are not automatically connected to the Foundry project.
+The templates provision an optional **F16 Fabric capacity**, but they do **not** provision Fabric workspaces, data agents, semantic models, Fabric IQ items, a Foundry model deployment, or a configured Foundry IQ knowledge base. Those require tenant/Fabric or Foundry service configuration. The optional Azure dependencies are infrastructure building blocks and are not automatically connected to the Foundry project.
 
 ### Row-level security
 
@@ -71,6 +71,21 @@ Azure API Management is an optional control plane for model and MCP traffic. Use
 The infrastructure profiles include an opt-in **Microsoft Fabric F16 capacity** for tenant-scale Fabric workloads. F16 is a capacity resource, not a complete workspace or data platform. Add the capacity by previewing or applying with `-IncludeFabricCapacity`; the wrapper assigns the current Entra identity as an administrator unless `-FabricCapacityAdminMember` is supplied.
 
 After capacity creation, Fabric administration must assign the capacity to an approved workspace and create the medallion foundation (Bronze, Silver, Gold), OneLake or warehouse/lakehouse items, Power BI semantic model, RLS, and ontology/ontology-source items as appropriate. Azure Resource Manager templates do not create these tenant/Fabric objects. F16 capacity can incur significant recurring charges.
+
+### Model migration and retirement
+
+Every production Foundry model deployment has a lifecycle and retirement date. Migrate through [Microsoft Foundry's six-phase process](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/model-migration#migrate-before-the-retirement-date): **Discover, Assess, Adapt, Validate, Roll out, Retire**.
+
+```mermaid
+flowchart LR
+  D[Discover: schedule, owner, runway] --> A[Assess: target, region, quota, cost]
+  A --> AD[Adapt: prompts, tools, schemas, code]
+  AD --> V[Validate: frozen dataset and rubric]
+  V --> R[Roll out: staged traffic and monitoring]
+  R --> X[Retire: decommission old deployment]
+```
+
+Pay-as-you-go deployments can be auto-upgraded according to `versionUpgradeOption`; `NoAutoUpgrade` means the deployment stops working at retirement. Provisioned deployments require an in-place or side-by-side migration, and batch deployments use side-by-side. Replacement availability and retirement dates are not a substitute for a migration plan. Retirement dates are not extendable.
 
 See [Infrastructure templates](docs/infrastructure.md) for deployment steps, cost considerations, security boundaries, and the Bicep alternative. Terraform and Bicep are separate deployment paths; do not apply both to the same resource group.
 

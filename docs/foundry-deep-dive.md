@@ -17,6 +17,34 @@ Microsoft Foundry is a platform for building and operating AI applications with 
 
 Available models, runtimes, network options, and features differ by region, model, and setup. Check the [availability overview](https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability) rather than assuming all capabilities share one release status.
 
+## Model migration and retirement
+
+Every deployed Foundry model has a retirement date. Migrating means deliberately moving a workload to a replacement or better model without losing quality, tool behavior, latency, cost, or output compatibility.
+
+```mermaid
+flowchart LR
+  D[Discover] --> A[Assess]
+  A --> AD[Adapt]
+  AD --> V[Validate]
+  V --> R[Roll out]
+  R --> X[Retire]
+```
+
+Follow the official [model-migration process](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/model-migration#migrate-before-the-retirement-date):
+
+| Phase | Required outcome |
+| --- | --- |
+| **Discover** | Named owner, retirement date, replacement, and the real deadline after validation and rollout time. |
+| **Assess** | Candidate quality, region, SKU, quota, cost, and rollback availability. |
+| **Adapt** | Prompts, parameters, tool definitions, output schemas, calling code, and agent instructions replayed against the new model. |
+| **Validate** | A frozen representative dataset and quality rubric prove behavior before broad rollout. |
+| **Roll out** | Staged traffic, continuous evaluation, monitoring, rollback, and deployment type-specific cutover. |
+| **Retire** | Old deployment removed, capacity freed, evidence archived, and downstream documentation updated. |
+
+Auto-upgrade behavior depends on deployment type. Standard, Global Standard, Data Zone Standard, and Priority Processing deployments can auto-upgrade according to `versionUpgradeOption`; `NoAutoUpgrade` means the deployment stops working at retirement. Provisioned deployments require in-place or side-by-side migration. Batch deployments use side-by-side migration. Replacement models may become available 90 days before retirement for Global Standard or 30 days in provisioned regions, but retirement dates are not extendable.
+
+Prepare an evaluation dataset before choosing the target. Freeze the inputs, ground truth, and success criteria, and inventory the model deployment type and existing retirement date. Migrating fine-tuned workloads is outside the base-model auto-upgrade path; re-tuning or retraining may be required.
+
 ## 1. Select an agent approach
 
 - **Prompt agent:** define instructions, a model, and tools in the portal or SDK; Foundry hosts the agent. Start here when declarative behavior meets the need.

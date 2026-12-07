@@ -97,5 +97,6 @@ For a detailed network and security diagram, controls, and acceptance checks, se
 - **Reliability and cost:** Budget for Fabric capacity, model usage, orchestration, connectors, and the chosen channels. Set latency and error targets, and monitor consumption.
 - **Safety:** Treat data and tool output as untrusted input; minimize tool permissions, restrict actions, and require human approval where appropriate.
 - **Row-level security:** Configure RLS in the actual semantic model or supported data service. Test the effective identity end to end, because a shared tool identity can expose a broader row set than the signed-in user. RLS does not replace workspace, item, source, object-level, or network permissions.
+- **Model lifecycle:** Inventory retirement dates and deployment types, freeze an evaluation dataset, assess replacement models, adapt prompts and tools, validate behavior, stage rollout, and retire the old deployment. Use [Microsoft Foundry model migration](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/model-migration#migrate-before-the-retirement-date); do not treat auto-upgrade as a complete migration plan.
 
 Continue with [platform selection](platform-selection.md) or the [integration walkthrough](fabric-mcp.md).
