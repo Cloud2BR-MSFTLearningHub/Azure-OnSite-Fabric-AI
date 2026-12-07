@@ -66,6 +66,12 @@ When APIM uses a managed identity for backend authentication, that identity iden
 
 Azure API Management is an optional control plane for model and MCP traffic. Use it when the solution needs shared routing across models, quotas, semantic caching, content or tool policies, centralized telemetry, MCP/API governance, or existing enterprise API controls. A direct single-model Foundry agent does not require APIM. When present, APIM is a separate identity and network hop; it does not replace Fabric item permissions, Foundry authorization, or private networking.
 
+### Microsoft Fabric capacity, medallion, semantic model, and ontology
+
+The infrastructure profiles include an opt-in **Microsoft Fabric F16 capacity** for tenant-scale Fabric workloads. F16 is a capacity resource, not a complete workspace or data platform. Add the capacity by previewing or applying with `-IncludeFabricCapacity`; the wrapper assigns the current Entra identity as an administrator unless `-FabricCapacityAdminMember` is supplied.
+
+After capacity creation, Fabric administration must assign the capacity to an approved workspace and create the medallion foundation (Bronze, Silver, Gold), OneLake or warehouse/lakehouse items, Power BI semantic model, RLS, and ontology/ontology-source items as appropriate. Azure Resource Manager templates do not create these tenant/Fabric objects. F16 capacity can incur significant recurring charges.
+
 See [Infrastructure templates](docs/infrastructure.md) for deployment steps, cost considerations, security boundaries, and the Bicep alternative. Terraform and Bicep are separate deployment paths; do not apply both to the same resource group.
 
 ## Azure environment currently deployed
@@ -80,6 +86,7 @@ The Terraform profile has been applied to the demo resource group in the connect
 | Azure AI Search Basic | East US | Public access and local authentication are disabled; private endpoint approved. East US 2 lacked capacity during provisioning, so Search was deployed in East US while its private endpoint remains in the VNet region. |
 | Azure Cosmos DB for NoSQL | East US 2 | Serverless; public access and local authentication are disabled; private endpoint approved. |
 | Azure Key Vault | East US 2 | Azure RBAC, purge protection, and public access disabled; private endpoint approved. |
+| Microsoft Fabric capacity F16 | Opt-in | Terraform and Bicep templates create an F16 capacity only; the workspace, medallion, semantic model, RLS, ontology, and data agent remain tenant/Fabric configuration steps. |
 | Private networking | Global DNS zones linked to the East US 2 VNet | All five private endpoints report `Succeeded`/`Approved`; all seven private DNS links report `Completed`. |
 
 This is a provisioned foundation, not a fully connected agent demo. There is no model deployment, Foundry agent/capability host, Search knowledge base, or resource connection yet. Fabric capacity, workspaces, data agents, semantic models, and Fabric IQ items are SaaS/tenant configuration and are not provisioned here. Do not treat the target architecture above as proof these integrations are live.

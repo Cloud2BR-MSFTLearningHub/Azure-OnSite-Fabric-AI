@@ -18,6 +18,12 @@ param deployAgentDependencies bool = false
 @description('Azure region for optional Azure AI Search; may differ from the Foundry network region.')
 param agentSearchLocation string = 'eastus'
 
+@description('Deploy an optional Microsoft Fabric F16 capacity. This incurs Fabric capacity charges.')
+param deployFabricCapacity bool = false
+
+@description('Entra user or service-principal object ID that administers the Fabric capacity.')
+param fabricCapacityAdminMember string = ''
+
 var suffix = uniqueString(subscription().id, resourceGroup().id)
 var agentDependencySuffix = substring(replace(guid(subscription().id, resourceGroup().id, 'agent-dependencies'), '-', ''), 0, 20)
 var foundryName = 'fa-${suffix}'
@@ -28,6 +34,7 @@ var storageName = 'st${agentDependencySuffix}'
 var searchName = 'search-${agentDependencySuffix}'
 var cosmosName = 'cosmos-${agentDependencySuffix}'
 var keyVaultName = 'kv-${agentDependencySuffix}'
+var fabricCapacityName = 'fabric${suffix}'
 var privateDnsZoneNames = [
   'privatelink.cognitiveservices.azure.com'
   'privatelink.openai.azure.com'
@@ -39,6 +46,21 @@ var agentDependencyDnsZoneNames = [
   'privatelink.documents.azure.com'
   'privatelink.vaultcore.azure.net'
 ]
+var effectiveFabricCapacityAdminMembers = empty(fabricCapacityAdminMember) ? [deployer().objectId] : [fabricCapacityAdminMember]
+
+resource fabricCapacity 'Microsoft.Fabric/capacities@2025-01-15-preview' = if (deployFabricCapacity) {
+  name: fabricCapacityName
+  location: location
+  sku: {
+    name: 'F16'
+    tier: 'Fabric'
+  }
+  properties: {
+    administration: {
+      members: effectiveFabricCapacityAdminMembers
+    }
+  }
+}
 
 resource vnet 'Microsoft.Network/virtualNetworks@2024-05-01' = {
   name: vnetName

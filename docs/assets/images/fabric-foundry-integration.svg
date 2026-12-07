@@ -6,7 +6,7 @@
   <g fill="#06366F">
     <rect x="100" y="190" width="400" height="520" rx="22"/>
   </g>
-  <text x="300" y="235" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="25" font-weight="700">Microsoft Fabric</text>
+  <text x="300" y="235" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="25" font-weight="700">Microsoft Fabric | F16</text>
   <g font-family="Segoe UI, Arial" font-size="19" fill="#17324D">
     <rect x="135" y="280" width="330" height="78" rx="12" fill="#FFFFFF"/>
     <text x="300" y="327" text-anchor="middle">OneLake and governed data</text>

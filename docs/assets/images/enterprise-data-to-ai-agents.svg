@@ -18,7 +18,7 @@
   </g>
 
   <rect x="445" y="210" width="360" height="420" rx="18" fill="#06366F"/>
-  <text x="625" y="255" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Microsoft Fabric</text>
+  <text x="625" y="255" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Microsoft Fabric | F16</text>
   <g font-family="Segoe UI, Arial" font-size="18" fill="#17324D">
     <rect x="480" y="295" width="290" height="64" rx="10" fill="#FFFFFF"/>
     <text x="625" y="334" text-anchor="middle">Ingestion and OneLake</text>

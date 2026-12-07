@@ -43,3 +43,20 @@ variable "agent_search_location" {
   type        = string
   default     = "eastus"
 }
+
+variable "deploy_fabric_capacity" {
+  description = "Deploy an optional Microsoft Fabric F16 capacity. This incurs Fabric capacity charges."
+  type        = bool
+  default     = false
+}
+
+variable "fabric_capacity_admin_members" {
+  description = "Entra user or service-principal object IDs that administer the Fabric capacity. Empty uses the current Terraform identity."
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = length([for member in var.fabric_capacity_admin_members : member if trimspace(member) == ""]) == 0
+    error_message = "Fabric capacity administrator object IDs must not be empty."
+  }
+}

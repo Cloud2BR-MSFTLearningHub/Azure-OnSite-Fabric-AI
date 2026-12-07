@@ -27,7 +27,7 @@
   <rect x="295" y="145" width="580" height="725" rx="20" fill="#FFFFFF" stroke="#0B5CAB" stroke-width="3"/>
   <text x="585" y="188" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="26" font-weight="700">Microsoft Fabric</text>
   <rect x="320" y="220" width="530" height="70" rx="13" fill="#DCEEFF" stroke="#7BA9D3"/>
-  <text x="585" y="250" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="21" font-weight="700">OneLake | unified logical data foundation</text>
+  <text x="585" y="250" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="21" font-weight="700">F16 Fabric capacity | OneLake logical foundation</text>
   <text x="585" y="275" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="16">Shortcuts, mirroring, and ingestion as appropriate</text>
 
   <text x="585" y="327" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="19" font-weight="700">Medallion is a design pattern, not a required Fabric object</text>

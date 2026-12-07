@@ -19,6 +19,10 @@ param(
 
   [switch] $IncludeAgentDependencies,
 
+  [switch] $IncludeFabricCapacity,
+
+  [string] $FabricCapacityAdminMember,
+
   [switch] $Apply
 )
 
@@ -65,6 +69,13 @@ try {
     throw 'Azure CLI returned a different subscription than the one requested.'
   }
 
+  if ($IncludeFabricCapacity.IsPresent -and [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
+    $FabricCapacityAdminMember = & $azPath ad signed-in-user show --query id --output tsv 2>$null
+    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
+      throw 'Fabric capacity creation requires an Entra user or service-principal object ID. Pass -FabricCapacityAdminMember explicitly.'
+    }
+  }
+
   $groupExists = & $azPath group exists --name $ResourceGroupName --subscription $SubscriptionId --output tsv
   if ($LASTEXITCODE -ne 0) {
     throw 'Unable to check resource-group access; no resource group or infrastructure was changed.'
@@ -100,7 +111,9 @@ try {
       '--parameters', "vnetAddressPrefix=$VnetAddressPrefix",
       '--parameters', "agentSubnetPrefix=$AgentSubnetPrefix",
       '--parameters', "privateEndpointSubnetPrefix=$PrivateEndpointSubnetPrefix",
-      '--parameters', "deployAgentDependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())"
+      '--parameters', "deployAgentDependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())",
+      '--parameters', "deployFabricCapacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())",
+      '--parameters', "fabricCapacityAdminMember=$FabricCapacityAdminMember"
     )
     Invoke-CheckedCommand -Command $azPath -Arguments $parameters
 
@@ -149,8 +162,18 @@ try {
         "-var=vnet_address_prefix=$VnetAddressPrefix",
         "-var=agent_subnet_prefix=$AgentSubnetPrefix",
         "-var=private_endpoint_subnet_prefix=$PrivateEndpointSubnetPrefix",
-        "-var=deploy_agent_dependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())"
+        "-var=deploy_agent_dependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())",
+        "-var=deploy_fabric_capacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())"
       )
+      if (-not [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
+        $fabricCapacityVarsPath = Join-Path $stateDirectory 'fabric-capacity-admin.tfvars.json'
+        [IO.File]::WriteAllText(
+          $fabricCapacityVarsPath,
+          (ConvertTo-Json @{ fabric_capacity_admin_members = @($FabricCapacityAdminMember) } -Compress),
+          (New-Object System.Text.UTF8Encoding($false))
+        )
+        $planArguments += "-var-file=$fabricCapacityVarsPath"
+      }
       Invoke-CheckedCommand -Command $terraformCommand -Arguments $planArguments
 
       if ($Apply) {
@@ -162,6 +185,9 @@ try {
       }
     }
     finally {
+      if (Test-Path -LiteralPath (Join-Path $stateDirectory 'fabric-capacity-admin.tfvars.json')) {
+        Remove-Item -LiteralPath (Join-Path $stateDirectory 'fabric-capacity-admin.tfvars.json') -Force
+      }
       Pop-Location
     }
   }

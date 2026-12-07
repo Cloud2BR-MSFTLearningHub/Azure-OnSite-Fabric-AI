@@ -34,3 +34,8 @@ terraform plan -var-file=terraform.tfvars
 ```
 
 For deployments, prefer the repository wrapper so it verifies the subscription and resource group, previews changes, and applies only when `-Apply` is supplied. Add `-IncludeAgentDependencies` to opt in to the additional private resources. See [the infrastructure guide](../docs/infrastructure.md).
+## Optional Fabric F16 capacity
+
+Set `deploy_fabric_capacity=true` to create an F16 Microsoft Fabric capacity in the target resource group. The capacity is opt-in because it incurs recurring Fabric capacity charges. Administrators default to the Terraform identity's Entra object ID; set `fabric_capacity_admin_members` to an explicit list of Entra user or service-principal object IDs.
+
+The Terraform module creates only the Azure capacity resource. It does not create a Fabric workspace, medallion/lakehouse/warehouse items, semantic model, RLS, ontology, or data-agent endpoint. Configure those separately in Microsoft Fabric after assigning the capacity to a workspace.

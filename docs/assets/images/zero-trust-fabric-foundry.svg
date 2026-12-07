@@ -4,7 +4,7 @@
   <text x="950" y="98" text-anchor="middle" fill="#4B6078" font-family="Segoe UI, Arial" font-size="20">Read-only move exception assistant | conceptual target, not a live tenant screenshot</text>
 
   <rect x="40" y="145" width="500" height="725" rx="20" fill="#FFFFFF" stroke="#0B5CAB" stroke-width="3"/>
-  <text x="290" y="188" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="25" font-weight="700">Microsoft Fabric</text>
+  <text x="290" y="188" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="25" font-weight="700">Microsoft Fabric | F16</text>
   <rect x="65" y="220" width="210" height="70" rx="12" fill="#EAF1F8" stroke="#A9B9C9"/>
   <text x="170" y="250" text-anchor="middle" fill="#183B5B" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Synthetic sources</text>
   <text x="170" y="274" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="15">Synthetic move CSV</text>

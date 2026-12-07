@@ -15,6 +15,19 @@ The deployment script can also create optional private Foundry Agent Service dep
 - Azure Key Vault using Azure RBAC and purge protection.
 - A private endpoint and linked private DNS zone for each dependency.
 
+## Optional Microsoft Fabric F16 capacity
+
+Use `-IncludeFabricCapacity` to add an F16 Microsoft Fabric capacity through the same Bicep or Terraform profile. F16 is an Azure Resource Manager capacity resource; it provides the paid Fabric compute capacity on which a workspace can later be assigned.
+
+```powershell
+.\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity
+.\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -Apply
+```
+
+The wrapper uses the current Entra user's object ID as the capacity administrator unless `-FabricCapacityAdminMember` supplies a different Entra user or service-principal object ID. Fabric capacity creation incurs recurring charges and may require tenant/subscription eligibility and quota. Verify current capacity availability and pricing before applying.
+
+The ARM templates do **not** create Fabric workspaces, lakehouses, warehouses, medallion items, semantic models, RLS rules, ontology items, or data-agent endpoints. Those require tenant/Fabric experiences, APIs, capacity assignment, workspace roles, and service-specific configuration after the F16 capacity exists. The medallion architecture is the data-organization and semantic-model design that must be built in Fabric; it is not deployed by Azure Resource Manager.
+
 The optional profile is **not enabled by default** because Azure AI Search Basic, private endpoints, Cosmos DB usage, storage, and Key Vault can incur recurring charges. It creates private resource foundations; it does not connect them to the existing Foundry project, create capability hosts/connections, deploy a model, or enable agent network injection. Foundry capability hosts are immutable after creation, and standard setup can affect agent data storage; review the [Standard Agent setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup) and [capability host constraints](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/capability-hosts) before wiring resources to a project.
 
 Azure AI Search is placed in `eastus` by default, independently of the Foundry/network region (`eastus2` by default), so it can be moved if a region lacks capacity. Its private endpoint remains in the VNet region. Override the Search location with `-AgentSearchLocation` when using the deployment wrapper.

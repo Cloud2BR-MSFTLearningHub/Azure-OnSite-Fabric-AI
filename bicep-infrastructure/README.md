@@ -65,3 +65,8 @@ For direct deployment, use `az deployment group what-if` or `az deployment group
 ## Using Bicep alongside Terraform
 
 Bicep and Terraform are alternative ways to provision the same foundation; they are not intended to be applied together to the same resource group. The two configurations use different deterministic naming suffixes, so applying both to one group can create two independent resource sets. Use separate resource groups when comparing the engines. See [the infrastructure guide](../docs/infrastructure.md) for shared deployment guidance and limitations.
+## Optional Microsoft Fabric F16 capacity
+
+Set `deployFabricCapacity=true` to create an F16 Microsoft Fabric capacity. Pass `fabricCapacityAdminMembers` with Entra user or service-principal object IDs; when omitted, the deployment identity is used.
+
+This creates the Azure Fabric capacity only. It does not create a Fabric workspace, medallion items, lakehouse or warehouse, semantic model, RLS rules, ontology, or data agent. These tenant/Fabric objects must be configured in Fabric after assigning the capacity to a workspace.
