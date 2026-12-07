@@ -27,6 +27,14 @@ The arrows represent **alternative integration paths**, not a guarantee of inter
 
 <div class="grid cards" markdown>
 
+-   **Fabric, Foundry, and AI agents**
+
+    ---
+
+    Understand each platform, how they work together, and a practical business scenario.
+
+    [Start the session guide](fabric-foundry-agents.md)
+
 -   **Architecture overview**
 
     ---

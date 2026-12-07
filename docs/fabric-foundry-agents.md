@@ -1,0 +1,137 @@
+# Understanding Fabric, Foundry, and AI agents
+
+**Atlanta, USA** | Session guide
+
+## The big picture
+
+Microsoft Fabric and Microsoft Foundry address different parts of the same business problem: getting trusted enterprise data ready and using it in an intelligent experience.
+
+> **Fabric provides the enterprise data foundation, while Foundry provides capabilities for building intelligent AI applications and agents.**
+
+An agent can use approved tools to retrieve relevant information, reason over a request, and respond or help with a task. The data, permissions, tools, and business rules must be configured and tested; the model does not automatically know or gain access to enterprise data.
+
+```mermaid
+flowchart LR
+    S["Enterprise data sources"] --> F["Fabric: connect, prepare, govern"]
+    F --> D["Curated data product"]
+    D --> I["Supported Fabric tool or MCP server"]
+    I --> A["Foundry AI agent"]
+    A --> U["Business application or user"]
+    D --> P["Power BI semantic model and reports"]
+```
+
+This is a conceptual view. Some tools connect directly to a supported Fabric item; a Fabric data agent is one option, not a prerequisite for every Fabric integration. Each connection has its own identity, licensing, networking, and feature requirements.
+
+## Topic 1: What Microsoft Fabric does
+
+**Key message:** Fabric helps organizations centralize and manage their enterprise data so it can be used for analytics, reporting, and AI applications.
+
+### Bring data together
+
+[Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview) is a software-as-a-service analytics platform with experiences for data integration, data engineering, data warehousing, data science, real-time analytics, and Power BI. Teams can use these capabilities together rather than assembling every component independently.
+
+[OneLake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview) is Fabric's unified **logical** data lake. It offers a shared foundation for Fabric data and helps different workloads access the same data. A unified view does not mean every source must be physically moved into one database or copied into one location.
+
+Fabric can bring data into its analytical environment using supported **pipelines, dataflows, mirroring, and other connectors**. [OneLake shortcuts](https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts) can also reference supported data in OneLake or external storage without copying it. The supported sources, permissions, and behavior depend on the chosen integration.
+
+### Turn data into insights
+
+Data teams can prepare and curate information in lakehouses or warehouses. A **Power BI semantic model** adds business-friendly measures, relationships, and definitions that reports and other supported experiences can use. Power BI reports help people explore trends and compare results. An AI agent can complement a report by answering natural-language questions; it does not replace the need for a trusted model or validation.
+
+### Govern the foundation
+
+The OneLake catalog supports discovering and governing Fabric items. Workspace and item permissions, and source-specific controls such as row- or column-level security where supported, help determine what an identity can access. Microsoft Purview can add capabilities such as sensitivity labels, data loss prevention, and audit for supported scenarios. These controls need configuration and appropriate licensing; labels and policies should not be assumed to apply automatically across every service or export path.
+
+**Example:** An organization combines approved sales and product information, cleans it, defines a revenue measure in a semantic model, and shares a Power BI report with authorized teams. The same curated data can be considered for an AI experience.
+
+Sources: [Fabric overview](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview), [OneLake shortcuts](https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts), [Fabric governance](https://learn.microsoft.com/en-us/fabric/governance/get-started-with-fabric-governance), and [Microsoft Purview with Fabric](https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric).
+
+## Topic 2: What Microsoft Foundry does
+
+[Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry), formerly known as Azure AI Foundry, is a platform for building and operating AI applications with models, agents, tools, and capabilities for evaluation and governance.
+
+| Building block | Its role |
+| --- | --- |
+| **Model** | Interprets language and generates responses; developers select a model appropriate for the task, region, quality, and cost. |
+| **Agent** | Combines a model with instructions and configured tools to work on a task. |
+| **Tools and knowledge** | Give the agent access to approved capabilities, such as retrieving business data or calling a supported API. |
+| **Application or channel** | Authenticates users and presents the agent's response where people work. |
+| **Evaluation and operations** | Help teams test quality and safety, monitor behavior, and manage changes. |
+
+Developers can build a declarative **prompt agent** or use a **hosted agent** when they need custom code and supported frameworks. An agent can interact with enterprise systems through configured tools and connections. Depending on the tool and permissions, it can answer questions or support actions such as preparing a case for human review. Access is not automatic: teams must configure identities, network paths, tool permissions, and any approval controls.
+
+**Key message:** Fabric provides the enterprise data foundation, while Foundry provides capabilities for building intelligent AI applications and agents.
+
+Continue with the [Foundry deep dive](foundry-deep-dive.md) and [Foundry Agent Service overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
+
+## Topic 3: How Fabric and Foundry work together
+
+### Five steps from data to an answer
+
+1. **Make data available in Fabric.** Ingest, mirror, or reference supported sources. Prepare a data product with documented definitions, quality checks, ownership, and permissions.
+2. **Build a Foundry agent.** Create a project, deploy an appropriate model, and define the agent's purpose and instructions.
+3. **Connect approved data and tools.** Select a supported Fabric item or published Fabric data agent, configure the connection and identity, and grant only the needed permissions.
+4. **Use MCP where supported.** Model Context Protocol (MCP) provides a standard way for a compatible client or agent to discover and call server-provided tools. In the [Foundry Fabric IQ tool integration](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/fabric-iq), the agent uses a supported hosted MCP server for the selected Fabric item.
+5. **Answer and validate.** The agent selects the tool when appropriate, the tool returns a result under the configured connection identity, and the agent formulates a response. Compare the answer and access behavior with the underlying data and expected permissions.
+
+### Fabric data agent as a specialist tool
+
+A [Fabric data agent](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent) can answer natural-language questions over its configured data sources. Once published, it can expose an MCP endpoint. A Foundry agent can use the **Fabric IQ tool (preview)** to select a supported hosted server, including one for a published data agent. In this pattern, the Foundry agent is the orchestrator and the Fabric data agent is a specialist invoked as a tool.
+
+Fabric IQ can also support other Fabric items, such as a Power BI semantic model, using the servers available for those items. Tool capabilities and authentication differ by item. See Microsoft's [Fabric data agent and Foundry walkthrough](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-foundry-fabric-iq) and the [Fabric IQ tool guide](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/fabric-iq).
+
+!!! important "Availability and identity"
+    The Foundry Fabric IQ tool is documented as **preview**. Confirm regional availability, licensing, capacity, network support, and data-processing terms. The configured connection identity needs access to the Fabric item and underlying data. A shared identity can expose its own access to users, so test authorized and unauthorized users and obtain security approval before use.
+
+### MCP is not the same as agent-to-agent
+
+| Concept | Meaning in this session |
+| --- | --- |
+| **MCP** | A standardized way for a compatible client or agent to discover and use tools exposed by a server. A Foundry agent calling a Fabric data-agent MCP tool is a tool-based integration. |
+| **Agent collaboration** | One agent can use a specialist capability or delegate work to another agent. The integration method determines how this happens. |
+| **Agent2Agent (A2A) protocol** | A separate protocol for communication with an A2A-compatible agent endpoint. It requires a supported endpoint, connection, and authentication; an MCP endpoint is not automatically an A2A endpoint. |
+
+For example, a Foundry agent could call an A2A-compatible specialist that has been explicitly configured and authorized; that specialist might separately use Fabric tools. This is a different design from the Fabric IQ MCP tool path. See [Foundry A2A guidance](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/agent-to-agent). For low-code agent experiences, [Copilot Studio can also use a Fabric data agent](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-microsoft-copilot-studio-tool) through its documented tool integration.
+
+## Topic 4: A practical business scenario
+
+### Sales performance assistant
+
+**Business question:** “How did revenue by product category change last quarter compared with the previous quarter?”
+
+| Stage | What happens | Who owns it |
+| --- | --- | --- |
+| Data foundation | Sales and product data are prepared in Fabric. The data owner defines net revenue, category, dates, and freshness. | Data engineering and business data owner |
+| Analytics | A Power BI semantic model and report provide a trusted baseline for the same measures. | Analytics team |
+| Specialist capability | A published Fabric data agent is configured and tested against the approved source. | Fabric data team |
+| AI experience | A Foundry agent uses the configured Fabric IQ tool to ask the data agent the relevant question and summarize the result. | AI application team |
+| Review | The team compares the tool result and final answer with the report or trusted query for the same identity and filters. | Business owner and security team |
+
+**Example prompt**
+
+> Using the approved sales data, compare net revenue by product category for the last completed quarter and the prior quarter. State the dates and flag any missing data.
+
+**Expected behavior:** The agent uses the configured tool when appropriate, returns only data accessible through its connection identity, states the period and assumptions, and reports a tool failure or missing data rather than inventing figures. This is an illustrative scenario; no data or working integration is included in this repository.
+
+### Suggested session flow
+
+1. **Explain the foundation:** show how Fabric and OneLake bring data together and how Power BI presents governed metrics.
+2. **Introduce the agent:** explain the model, instructions, tools, user experience, and why the agent needs approved business context.
+3. **Walk through the connection:** follow the five steps above and distinguish MCP tool use from an actual A2A protocol connection.
+4. **Discuss the outcome:** use the sales example, compare against a trusted report, and review access, accuracy, cost, and data boundaries.
+
+### Before a live demonstration
+
+- Use synthetic or approved data and verify the Fabric data agent is published and answers correctly.
+- Confirm Fabric capacity, license, tenant settings, supported region, Foundry model deployment, and Fabric IQ preview prerequisites.
+- Test the intended user's permissions on the agent/item and underlying sources, including relevant row and column restrictions; test a user who should be denied access.
+- Review where prompts, tool results, and responses are processed or stored. Responses can leave Fabric's compliance boundary or geographic region, depending on the client and integration.
+- Record a known-answer test, a denied-access test, and a tool-failure test. Never present an untested diagram as a working deployment.
+
+## Continue learning
+
+- [Reference architecture](reference-architecture.md)
+- [Fabric data and MCP integration walkthrough](fabric-mcp.md)
+- [Choose between Copilot Studio, Power Platform, and Foundry](platform-selection.md)
+- [Microsoft Foundry deep dive](foundry-deep-dive.md)
+- [Fabric MCP Agent-to-Agent reference repository](https://github.com/Cloud2BR-MSFTLearningHub/Fabric-MCP-Agent2Agent)
