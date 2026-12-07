@@ -115,7 +115,7 @@
 
   <rect x="45" y="905" width="1710" height="170" rx="18" fill="#E8EEF5" stroke="#A9B9C9" stroke-width="2"/>
   <text x="900" y="946" text-anchor="middle" fill="#0B2E59" font-family="Segoe UI, Arial" font-size="22" font-weight="700">Govern each hop; do not assume permissions or network controls carry through automatically</text>
-  <text x="900" y="982" text-anchor="middle" fill="#29445F" font-family="Segoe UI, Arial" font-size="16">Entra identity and consent | Fabric item/source permissions | RLS/OLS where supported | Purview policies where configured</text>
+  <text x="900" y="982" text-anchor="middle" fill="#29445F" font-family="Segoe UI, Arial" font-size="16">Entra identity and consent | Fabric item/source permissions | RLS/OLS where supported | Purview policies + end-user correlation where configured</text>
   <text x="900" y="1015" text-anchor="middle" fill="#29445F" font-family="Segoe UI, Arial" font-size="16">Foundry IQ sources, models, and storage have separate access and network requirements; validate data egress and residency.</text>
   <text x="900" y="1048" text-anchor="middle" fill="#6A4D10" font-family="Segoe UI, Arial" font-size="15" font-weight="700">Previews and network support vary by item and region. Confirm current licensing, privacy terms, identity flow, and endpoint support before use.</text>
 

@@ -44,6 +44,20 @@ For a basic demo or a low-volume single agent, direct Foundry model and tool con
 
 An AI gateway improves routing, policy enforcement, observability, and operational consistency; it does not automatically grant Fabric, Foundry, model, data-agent, or MCP permissions. Keep backend authentication, source authorization, private networking, prompt/response logging, and human approval explicit. Use APIM policies to forward the verified identity and apply least-privilege backends; do not assume that a gateway token or subscription key grants data access.
 
+### Foundry and Purview with APIM managed identity
+
+APIM managed identity and end-user identity are separate identities. Managed identity proves and authorizes the gateway as an Azure service principal to a supported backend. It does not turn the gateway into the signed-in user.
+
+Use this split:
+
+1. Authenticate the application user with Microsoft Entra ID and validate the token audience and claims.
+2. Authorize the APIM route for that user or application.
+3. Use APIM managed identity to authenticate the gateway to Foundry or another Azure backend according to the current supported model.
+4. Forward a privacy-approved end-user correlation identifier or supported identity claim to Foundry and approved tracing/Purview flows.
+5. Preserve the same request, session, and user correlation through APIM Application Insights, Foundry traces, Fabric/MCP audit, Purview, and optional Sentinel records.
+
+Purview can add labeling, DLP, audit, and AI interaction governance only for supported workloads and integrations. Confirm current Foundry/Purview coverage before claiming end-user lineage or prompt/response visibility. Do not log raw access tokens. Redact prompts and tool results unless the data owner and security team approve collection and retention.
+
 For the current gateway capabilities and policy samples, see [AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities).
 
 Start with an existing curated Fabric data product and its established semantic model. Add an ontology when shared business entities and relationships improve the scenario. Add Foundry IQ when multi-source retrieval over approved documents or ontology context is needed. Keep data-source permissions, the user's identity, tool connection identity, and agent identity explicit and test their behavior separately.

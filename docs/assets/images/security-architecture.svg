@@ -85,7 +85,7 @@
   <rect x="429" y="654" width="350" height="122" rx="12" fill="#fff"/>
   <text x="448" y="688" class="label">Microsoft Purview</text>
   <text x="448" y="716" class="small">Classification, DLP, audit,</text>
-  <text x="448" y="741" class="small">and supported AI governance.</text>
+  <text x="448" y="741" class="small">and supported end-user correlation.</text>
   <rect x="795" y="654" width="350" height="122" rx="12" fill="#fff"/>
   <text x="814" y="688" class="label">Defender for Cloud</text>
   <text x="814" y="716" class="small">Posture and AI threat alerts</text>

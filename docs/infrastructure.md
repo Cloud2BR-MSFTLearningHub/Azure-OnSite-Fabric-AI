@@ -34,6 +34,17 @@ Place the gateway deliberately:
 
 APIM deployment, tier selection, private connectivity, policies, and data handling are workload-specific. Review region support, pricing, backend authentication, logging of prompts and results, private DNS and endpoints, and managed identity. Do not deploy APIM solely for a single direct model call. For current gateway capabilities, see [AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities).
 
+## Foundry, Purview, and end-user identity correlation
+
+APIM managed identity is a backend authentication identity for the gateway. It is not the signed-in user's identity and cannot by itself create end-user audit records in Foundry or Purview. When the application requires end-user tracking, use a separate design:
+
+- Authenticate and validate the user at the application and APIM boundary.
+- Use APIM managed identity for Foundry/Azure backend authentication only.
+- Send a privacy-approved end-user correlation value or supported claim through the gateway and downstream tracing.
+- Correlate APIM Application Insights, Foundry, Fabric/MCP, and Purview records with a request/session ID.
+- Confirm that the selected Purview for AI, Defender, Agent 365, Fabric, and Sentinel integrations expose the required end-user and agent context.
+- Minimize, redact, and set retention for prompts and tool results; never store raw tokens or unnecessary personal data.
+
 The agent subnet is only network groundwork. The Foundry account's public access is disabled, so clients need private network connectivity and working DNS to use the Foundry endpoint.
 
 ## Prerequisites

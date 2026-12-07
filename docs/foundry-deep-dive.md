@@ -74,6 +74,18 @@ For a detailed private-network architecture and operational checklist, see [Secu
 6. **Manage data boundaries:** review data classification, model/provider terms, geography, retention, trace contents, and whether results may leave Fabric's compliance boundary. Apply organizational policies before sending real data to any client.
 7. **Control tool risk:** allow only trusted servers and necessary operations. Treat retrieved content and tool output as untrusted; test prompt injection and require approval for consequential actions.
 
+### APIM managed identity and Purview end-user tracking
+
+An APIM managed identity authenticates the gateway to Foundry or Azure. It is not a user identity. If Purview or security operations must correlate activity to an end user, configure both sides of the identity design:
+
+- Authenticate the user in Entra and validate the access token or claims at the application/APIM boundary.
+- Use managed identity only for the APIM-to-Foundry or other Azure backend connection.
+- Preserve a privacy-approved end-user identifier or pseudonymous correlation key and one request/session ID across application, APIM, Foundry, MCP/Fabric, and Purview traces.
+- Confirm which Purview for AI, Foundry trace, Fabric audit, Defender, and Sentinel fields are actually supported and licensed.
+- Minimize prompt/response/claim retention, redact sensitive data, and never log raw tokens.
+
+Do not present APIM managed identity as proof of end-user attribution. Test allowed and denied users and compare the identities and correlation IDs in each supported audit or monitoring record.
+
 ## 5. Foundry Evals
 
 Foundry Evals can score existing query/response datasets, generate and evaluate model or agent responses, evaluate individual deployed interactions or complete conversations, and evaluate production traces where supported. Choose turn-level or conversation-level evaluation to match what the agent is expected to do. Check the current [evaluation overview](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-overview) for region, permissions, networking, and feature requirements.

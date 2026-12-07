@@ -38,6 +38,19 @@ Add Azure API Management as an optional AI gateway when the scenario needs share
 
 APIM is especially useful for multiple models or providers, shared teams, cost and quota control, MCP catalog governance, or centrally managed API policy. A single direct Foundry model call does not require it. See [AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities).
 
+### Foundry, Purview, and end-user tracking
+
+When APIM uses a managed identity, it authenticates the APIM service to the backend; the end user remains a separate Entra principal or application context. The architecture should carry both identities explicitly:
+
+| Identity | Purpose | Purview or audit record |
+| --- | --- | --- |
+| Signed-in user | Determines user consent, application access, delegated data scope, RLS/OLS, and approved action. | Correlate by Entra object ID or an approved pseudonymous key in supported audit payloads. |
+| APIM managed identity | Authenticates gateway backend calls and receives only the Azure roles needed for the route. | Record service identity and operation; do not present it as the end user. |
+| Foundry runtime/project identity | Authorizes the agent's model, tool, and project connections. | Record runtime identity, agent/project ID, and downstream connection. |
+| Fabric/MCP connection identity | Defines the effective source or delegated user context for data. | Correlate Fabric item/source access and RLS/OLS results to the same request ID. |
+
+End-user tracking requires a supported telemetry or Purview integration and approved handling of identity, prompt, response, and trace data. It is not guaranteed by managed identity, private networking, or APIM routing. Test with positive and denied identities, compare records across systems, and avoid storing raw tokens or unnecessary sensitive content.
+
 The Copilot Studio path uses its documented Fabric IQ connector and tool experience; the Foundry path uses Fabric IQ discovery and connection configuration. Other MCP clients must support the server's transport and authentication. These are **alternatives**, not steps that every request passes through. Responses travel back along the selected path.
 
 ### Copilot Studio: business experience

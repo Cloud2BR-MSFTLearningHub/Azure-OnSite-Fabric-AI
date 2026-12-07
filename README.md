@@ -52,6 +52,16 @@ The templates do **not** provision Fabric capacity, workspaces, data agents, sem
 
 The architecture treats row-level security (RLS) as a data authorization control, not an application-layer filter. Configure RLS in the actual Fabric semantic model or other supported data service, define the effective identity and roles, and test permitted and denied users through the complete MCP, Foundry, and application path. RLS is item or service specific: workspace access, data-agent permissions, semantic-model roles, source permissions, and RLS do not replace one another. A shared service or maker identity can expose its own result set; use a supported delegated identity when the answer must follow the signed-in user's RLS scope.
 
+### Foundry, Purview, and end-user identity tracking through APIM
+
+When APIM uses a managed identity for backend authentication, that identity identifies the gateway service to Foundry or Azure. It does not automatically identify the signed-in application user. Preserve both identities:
+
+- Keep the Entra end-user identity and validated claims at the application/APIM boundary.
+- Use APIM managed identity only for supported Foundry/Azure backend authentication.
+- Add a privacy-approved correlation ID and supported end-user identifier or claim to Foundry, tracing, and Purview integration payloads.
+- Link application, APIM, Foundry, Fabric/MCP, Purview, and Defender/Sentinel records without logging raw tokens or unnecessary sensitive prompts.
+- Confirm the selected Purview for AI or audit integration supports Foundry agent data and end-user context; managed identity and gateway routing alone do not guarantee coverage.
+
 ### Azure AI Gateway / APIM
 
 Azure API Management is an optional control plane for model and MCP traffic. Use it when the solution needs shared routing across models, quotas, semantic caching, content or tool policies, centralized telemetry, MCP/API governance, or existing enterprise API controls. A direct single-model Foundry agent does not require APIM. When present, APIM is a separate identity and network hop; it does not replace Fabric item permissions, Foundry authorization, or private networking.

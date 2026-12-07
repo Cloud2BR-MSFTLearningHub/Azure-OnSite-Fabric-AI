@@ -52,6 +52,7 @@ These are different integrations. In particular, the Fabric IQ tool is not Found
 | **Assume breach** | Disable public access only after private paths are verified. Configure each required private endpoint, private DNS zone/link, egress rule, and supported subnet separately. | From the injected subnet, verify private name resolution and HTTPS reachability. Test that an unapproved network is denied. |
 | **Protect data** | Use synthetic records, Fabric permissions, Purview labels/DLP/audit where supported, and approved retention. Treat prompts and retrieved content as data. | Check the selected model and service processing locations, logs, retention, and any cross-boundary movement. |
 | **Detect and respond** | Enable applicable Defender coverage and audit sources. Add Sentinel only if security operations needs cross-service correlation and has approved the cost and data flow. | Generate approved test events and verify that the expected owner can investigate and respond. |
+| **Track end-user identity** | Preserve the validated Entra user context and request correlation separately from APIM, Foundry, and Fabric service identities. | Confirm the approved Purview/trace integration actually records the expected user or privacy-approved correlation. APIM managed identity is gateway authentication, not end-user identity. |
 
 ### Row-level security test
 
