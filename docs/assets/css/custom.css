@@ -3,6 +3,10 @@
   --md-accent-fg-color: #007f86;
 }
 
+.md-header {
+  background-color: #06366f;
+}
+
 .hero {
   padding: 1.8rem 2rem;
   margin-bottom: 1.5rem;
