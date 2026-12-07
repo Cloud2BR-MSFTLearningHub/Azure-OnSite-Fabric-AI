@@ -20,6 +20,8 @@ Microsoft's [Microsoft IQ announcement](https://azure.microsoft.com/en-us/blog/i
 
 ![Fabric data, MCP, and agent integration](assets/images/fabric-foundry-integration.png)
 
+![Medallion architecture with Fabric IQ and Foundry IQ](assets/images/fabric-iq-foundry-iq-architecture.png)
+
 The existing architecture remains the starting point:
 
 1. **Keep the trusted Fabric foundation.** Identify an approved data product, owner, definitions, quality checks, and permissions. Reuse an existing semantic model or data agent when appropriate; Microsoft IQ does not require replacing the foundation.

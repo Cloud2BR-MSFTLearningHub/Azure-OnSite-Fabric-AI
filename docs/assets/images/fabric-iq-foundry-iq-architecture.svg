@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120">
+  <rect width="1800" height="1120" fill="#F5F8FC"/>
+  <text x="900" y="62" text-anchor="middle" fill="#0B2E59" font-family="Segoe UI, Arial" font-size="38" font-weight="700">Medallion Foundation + Fabric IQ + Foundry IQ</text>
+  <text x="900" y="102" text-anchor="middle" fill="#4B6078" font-family="Segoe UI, Arial" font-size="21">Conceptual architecture, not a live tenant screenshot. Two distinct context paths can ground a Foundry agent.</text>
+
+  <rect x="45" y="145" width="220" height="725" rx="20" fill="#EAF1F8" stroke="#9BB1C7" stroke-width="2"/>
+  <text x="155" y="188" text-anchor="middle" fill="#0B2E59" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Business sources</text>
+  <g font-family="Segoe UI, Arial" fill="#193B5A">
+    <rect x="65" y="225" width="180" height="92" rx="12" fill="#FFFFFF" stroke="#BDCBD9"/>
+    <text x="155" y="261" text-anchor="middle" font-size="19" font-weight="700">ERP / CRM</text>
+    <text x="155" y="290" text-anchor="middle" font-size="16">Orders, customers</text>
+    <rect x="65" y="337" width="180" height="92" rx="12" fill="#FFFFFF" stroke="#BDCBD9"/>
+    <text x="155" y="373" text-anchor="middle" font-size="19" font-weight="700">Operations</text>
+    <text x="155" y="402" text-anchor="middle" font-size="16">Assets, events</text>
+    <rect x="65" y="449" width="180" height="92" rx="12" fill="#FFFFFF" stroke="#BDCBD9"/>
+    <text x="155" y="485" text-anchor="middle" font-size="19" font-weight="700">Documents</text>
+    <text x="155" y="514" text-anchor="middle" font-size="16">Policies, procedures</text>
+    <rect x="65" y="561" width="180" height="92" rx="12" fill="#FFFFFF" stroke="#BDCBD9"/>
+    <text x="155" y="597" text-anchor="middle" font-size="19" font-weight="700">Other data</text>
+    <text x="155" y="626" text-anchor="middle" font-size="16">Files, telemetry</text>
+    <rect x="65" y="692" width="180" height="132" rx="12" fill="#F8FBFD" stroke="#BDCBD9"/>
+    <text x="155" y="728" text-anchor="middle" font-size="17" font-weight="700">Approved connectors</text>
+    <text x="155" y="758" text-anchor="middle" font-size="14">Source ownership,</text>
+    <text x="155" y="782" text-anchor="middle" font-size="14">permissions, freshness.</text>
+  </g>
+
+  <rect x="295" y="145" width="580" height="725" rx="20" fill="#FFFFFF" stroke="#0B5CAB" stroke-width="3"/>
+  <text x="585" y="188" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="26" font-weight="700">Microsoft Fabric</text>
+  <rect x="320" y="220" width="530" height="70" rx="13" fill="#DCEEFF" stroke="#7BA9D3"/>
+  <text x="585" y="250" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="21" font-weight="700">OneLake | unified logical data foundation</text>
+  <text x="585" y="275" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="16">Shortcuts, mirroring, and ingestion as appropriate</text>
+
+  <text x="585" y="327" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="19" font-weight="700">Medallion is a design pattern, not a required Fabric object</text>
+  <g font-family="Segoe UI, Arial">
+    <rect x="320" y="350" width="160" height="135" rx="13" fill="#F1E5D2" stroke="#C9A97D" stroke-width="2"/>
+    <text x="400" y="389" text-anchor="middle" fill="#754B1B" font-size="22" font-weight="700">Bronze</text>
+    <text x="400" y="420" text-anchor="middle" fill="#5C4B37" font-size="16">Raw / landed</text>
+    <text x="400" y="447" text-anchor="middle" fill="#5C4B37" font-size="15">Source-aligned data</text>
+
+    <rect x="515" y="350" width="160" height="135" rx="13" fill="#E8EDF2" stroke="#A8B5C2" stroke-width="2"/>
+    <text x="595" y="389" text-anchor="middle" fill="#40566B" font-size="22" font-weight="700">Silver</text>
+    <text x="595" y="420" text-anchor="middle" fill="#40566B" font-size="16">Validated / joined</text>
+    <text x="595" y="447" text-anchor="middle" fill="#40566B" font-size="15">Quality-checked data</text>
+
+    <rect x="710" y="350" width="140" height="135" rx="13" fill="#F8E8B8" stroke="#D3AE53" stroke-width="2"/>
+    <text x="780" y="389" text-anchor="middle" fill="#765500" font-size="22" font-weight="700">Gold</text>
+    <text x="780" y="420" text-anchor="middle" fill="#5C4B20" font-size="16">Curated</text>
+    <text x="780" y="447" text-anchor="middle" fill="#5C4B20" font-size="15">Business-ready</text>
+  </g>
+  <g fill="none" stroke="#0B5CAB" stroke-width="4" marker-end="url(#arrowBlue)">
+    <path d="M265 255 H320"/>
+    <path d="M400 290 V350"/>
+    <path d="M480 418 H515"/>
+    <path d="M675 418 H710"/>
+  </g>
+
+  <text x="585" y="525" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="19" font-weight="700">Fabric IQ | shared business meaning over Fabric data</text>
+  <g font-family="Segoe UI, Arial">
+    <rect x="320" y="545" width="530" height="100" rx="13" fill="#E4F2FF" stroke="#73A8D4" stroke-width="2"/>
+    <text x="585" y="580" text-anchor="middle" fill="#0B4F8A" font-size="21" font-weight="700">Power BI semantic model</text>
+    <text x="585" y="612" text-anchor="middle" fill="#365C7D" font-size="16">Measures, hierarchies, relationships, and trusted KPIs</text>
+
+    <rect x="320" y="675" width="530" height="115" rx="13" fill="#E9E4F7" stroke="#9A8BC4" stroke-width="2"/>
+    <text x="585" y="710" text-anchor="middle" fill="#51427A" font-size="21" font-weight="700">Ontology (preview)</text>
+    <text x="585" y="742" text-anchor="middle" fill="#51427A" font-size="16">Business entities, properties, relationships, rules, metrics</text>
+    <text x="585" y="767" text-anchor="middle" fill="#51427A" font-size="15">Business context bound to supported live data sources</text>
+  </g>
+
+  <rect x="900" y="145" width="410" height="725" rx="20" fill="#F7F5FC" stroke="#7665A8" stroke-width="3"/>
+  <text x="1105" y="188" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="25" font-weight="700">Two different IQ paths</text>
+
+  <rect x="925" y="245" width="360" height="210" rx="15" fill="#E4F2FF" stroke="#73A8D4" stroke-width="2"/>
+  <text x="1105" y="282" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="21" font-weight="700">Fabric IQ tool</text>
+  <text x="1105" y="312" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="16">OneLake Catalog discovery</text>
+  <text x="948" y="350" fill="#294D6B" font-family="Segoe UI, Arial" font-size="15">• Semantic models or other supported items</text>
+  <text x="948" y="378" fill="#294D6B" font-family="Segoe UI, Arial" font-size="15">• Hosted MCP tool / item-specific connection</text>
+  <text x="948" y="406" fill="#294D6B" font-family="Segoe UI, Arial" font-size="15">• Tool call; not agent-to-agent (A2A)</text>
+  <text x="948" y="434" fill="#705A17" font-family="Segoe UI, Arial" font-size="14" font-weight="700">Preview; confirm item and network support</text>
+
+  <rect x="925" y="505" width="360" height="325" rx="15" fill="#F0EBFA" stroke="#9A8BC4" stroke-width="2"/>
+  <text x="1105" y="543" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="21" font-weight="700">Foundry IQ knowledge base</text>
+  <text x="1105" y="573" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="16">Azure AI Search knowledge retrieval</text>
+  <text x="948" y="610" fill="#51427A" font-family="Segoe UI, Arial" font-size="15">• Agentic retrieval across configured sources</text>
+  <text x="948" y="637" fill="#51427A" font-family="Segoe UI, Arial" font-size="15">• Grounded results with citations</text>
+  <rect x="945" y="660" width="320" height="70" rx="10" fill="#FFFFFF" stroke="#BDB2D5"/>
+  <text x="1105" y="688" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="16" font-weight="700">Fabric Ontology source (preview)</text>
+  <text x="1105" y="713" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="14">Live query; end-user token / OBO flow</text>
+  <text x="1105" y="758" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="14">Other supported sources: indexed or remote</text>
+  <text x="1105" y="783" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="14">for example, approved documents or OneLake data</text>
+
+  <g fill="none" stroke="#7665A8" stroke-width="4" marker-end="url(#arrowPurple)">
+    <path d="M850 595 H880 V350 H925"/>
+    <path d="M850 732 H880 V700 H925"/>
+  </g>
+
+  <rect x="1335" y="145" width="420" height="725" rx="20" fill="#EEF5FB" stroke="#0B5CAB" stroke-width="3"/>
+  <text x="1545" y="188" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="25" font-weight="700">Microsoft Foundry</text>
+  <rect x="1360" y="270" width="370" height="210" rx="15" fill="#0B4F8A"/>
+  <text x="1545" y="312" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="22" font-weight="700">Foundry agent</text>
+  <text x="1545" y="350" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="16">Model + instructions + orchestration</text>
+  <text x="1545" y="382" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="16">Uses the supported tools it needs</text>
+  <text x="1545" y="430" text-anchor="middle" fill="#D9ECFF" font-family="Segoe UI, Arial" font-size="15">Connections and identities stay distinct</text>
+  <rect x="1360" y="650" width="370" height="120" rx="15" fill="#FFFFFF" stroke="#8AAECC" stroke-width="2"/>
+  <text x="1545" y="690" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="20" font-weight="700">Application / user experience</text>
+  <text x="1545" y="722" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="16">Answer, sources, and human review</text>
+  <text x="1545" y="748" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Validate against approved business results</text>
+
+  <g fill="none" stroke="#0B5CAB" stroke-width="4" marker-end="url(#arrowBlue)">
+    <path d="M1285 350 H1360"/>
+    <path d="M1545 480 V650"/>
+  </g>
+  <g fill="none" stroke="#7665A8" stroke-width="4" marker-end="url(#arrowPurple)">
+    <path d="M1285 700 H1318 V500 H1545 V480"/>
+  </g>
+
+  <rect x="45" y="905" width="1710" height="170" rx="18" fill="#E8EEF5" stroke="#A9B9C9" stroke-width="2"/>
+  <text x="900" y="946" text-anchor="middle" fill="#0B2E59" font-family="Segoe UI, Arial" font-size="22" font-weight="700">Govern each hop; do not assume permissions or network controls carry through automatically</text>
+  <text x="900" y="982" text-anchor="middle" fill="#29445F" font-family="Segoe UI, Arial" font-size="16">Entra identity and consent | Fabric item/source permissions | RLS/OLS where supported | Purview policies where configured</text>
+  <text x="900" y="1015" text-anchor="middle" fill="#29445F" font-family="Segoe UI, Arial" font-size="16">Foundry IQ sources, models, and storage have separate access and network requirements; validate data egress and residency.</text>
+  <text x="900" y="1048" text-anchor="middle" fill="#6A4D10" font-family="Segoe UI, Arial" font-size="15" font-weight="700">Previews and network support vary by item and region. Confirm current licensing, privacy terms, identity flow, and endpoint support before use.</text>
+
+  <defs>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#0B5CAB"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#7665A8"/>
+    </marker>
+  </defs>
+</svg>

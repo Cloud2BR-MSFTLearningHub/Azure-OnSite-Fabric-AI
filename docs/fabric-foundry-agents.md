@@ -14,6 +14,21 @@ An agent can use approved tools to retrieve relevant information, reason over a 
 
 This is a conceptual view. Some tools connect directly to a supported Fabric item; a Fabric data agent is one option, not a prerequisite for every Fabric integration. Each connection has its own identity, licensing, networking, and feature requirements.
 
+![Medallion architecture with Fabric IQ and Foundry IQ](assets/images/fabric-iq-foundry-iq-architecture.png)
+
+The medallion layers are an optional way to organize OneLake data. **Fabric IQ** adds shared business context through semantic models and ontology (preview); **Foundry IQ** provides knowledge-base retrieval across configured sources. A Foundry agent can use a supported Fabric IQ tool, a Foundry IQ knowledge base, or both where supported. They are separate services and connection paths, not interchangeable names.
+
+### Fabric IQ and Foundry IQ are different
+
+| Capability | What it contributes | Example Foundry connection |
+| --- | --- | --- |
+| **Fabric IQ** | Business context over Fabric data: semantic models, measures, relationships, and ontology (preview) with business entities and rules. | The Fabric IQ OneLake Catalog tool can connect an agent to a supported Fabric item. Some item paths use hosted MCP tools; this is tool use, not A2A. |
+| **Foundry IQ** | Knowledge retrieval built on Azure AI Search: knowledge bases, knowledge sources, agentic retrieval, and grounded results with citations. | A Foundry agent queries its configured knowledge base. A Fabric Ontology knowledge source is a separate preview path that retrieves live data using an end-user token; other sources may be indexed or remote. |
+
+The [Fabric Ontology knowledge source for Foundry IQ](https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-fabric-ontology) and the [Foundry Fabric IQ tool](https://learn.microsoft.com/en-us/fabric/iq/connectors/foundry-fabric-iq) are distinct integrations. The ontology source requires the Fabric and Foundry IQ resources to be in the same Microsoft Entra tenant, and its on-behalf-of identity, region, licensing, and data-processing requirements must be reviewed. The Foundry Fabric IQ semantic-model connection has its own item and network limitations; Microsoft currently documents public-network access for that path. Confirm current support before designing a private-only environment. For product scope, see [Fabric IQ](https://learn.microsoft.com/en-us/fabric/iq/overview) and [Foundry IQ](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq).
+
+Start with an existing curated Fabric data product and its established semantic model. Add an ontology when shared business entities and relationships improve the scenario. Add Foundry IQ when multi-source retrieval over approved documents or ontology context is needed. Keep data-source permissions, the user's identity, tool connection identity, and agent identity explicit and test their behavior separately.
+
 For the latest Microsoft IQ, Fabric, Foundry, and agent governance announcements, see [Ignite 2026 updates](ignite-2026.md).
 
 ## Topic 1: What Microsoft Fabric does
@@ -119,6 +134,7 @@ For example, a Foundry agent could call an A2A-compatible specialist that has be
 ### Before a live demonstration
 
 - Use synthetic or approved data and verify the Fabric data agent is published and answers correctly.
+- If adding environment screenshots, capture only an approved non-production workspace. Use opaque redaction rather than blur for tenant, subscription, workspace, user, endpoint, IP, credential, and record-level details; verify the exported image at full resolution. The diagrams in this repository are conceptual, not screenshots of a connected Fabric IQ or Foundry IQ environment.
 - Confirm Fabric capacity, license, tenant settings, supported region, Foundry model deployment, and Fabric IQ preview prerequisites.
 - Test the intended user's permissions on the agent/item and underlying sources, including relevant row and column restrictions; test a user who should be denied access.
 - Review where prompts, tool results, and responses are processed or stored. Responses can leave Fabric's compliance boundary or geographic region, depending on the client and integration.
