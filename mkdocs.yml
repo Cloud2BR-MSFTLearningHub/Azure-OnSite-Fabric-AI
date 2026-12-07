@@ -1,0 +1,51 @@
+site_name: Azure On-Site | Fabric and AI
+site_description: Architecture and practical guidance for Fabric data products, MCP, Copilot Studio, and Microsoft Foundry.
+site_url: https://cloud2br-msftlearninghub.github.io/Azure-OnSite-Fabric-AI/
+repo_url: https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI
+repo_name: Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI
+docs_dir: docs
+site_dir: site
+copyright: Copyright &copy; 2026 Cloud2BR OSS - Learning Hub
+
+theme:
+  name: material
+  logo: https://avatars.githubusercontent.com/u/195347873?v=4
+  favicon: https://avatars.githubusercontent.com/u/195347873?v=4
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    primary: blue
+    accent: teal
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_div_format
+  - toc:
+      permalink: true
+
+extra_css:
+  - assets/css/custom.css
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Cloud2BR-MSFTLearningHub
+      name: Cloud2BR OSS - Learning Hub
+
+nav:
+  - Home: index.md
+  - Architecture overview: reference-architecture.md
+  - Choose your platform: platform-selection.md
+  - Fabric data and MCP: fabric-mcp.md
+  - Foundry deep dive: foundry-deep-dive.md

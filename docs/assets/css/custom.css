@@ -1,0 +1,29 @@
+:root {
+  --md-primary-fg-color: #0752a2;
+  --md-accent-fg-color: #007f86;
+}
+
+.hero {
+  padding: 1.8rem 2rem;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  background: linear-gradient(120deg, #06366f, #087d89);
+  border-radius: .7rem;
+}
+
+.hero h1 {
+  margin: 0 0 .4rem;
+  color: #fff;
+}
+
+.hero p {
+  margin: .4rem 0;
+}
+
+.md-typeset .grid.cards > ul > li {
+  border-top: .2rem solid #008b91;
+}
+
+.md-typeset img {
+  max-width: 100%;
+}

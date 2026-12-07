@@ -1,0 +1,88 @@
+# Reference architecture: from Fabric to agents
+
+**Atlanta, USA** | Workshop architecture
+
+Start with a trusted data product and then select the experience that best fits the people using it. The diagrams are conceptual; they do not represent a deployed environment or imply that each integration is generally available.
+
+## 1. Build the trusted data foundation
+
+```mermaid
+flowchart LR
+    S["Business and operational sources"] --> I["Ingestion: pipelines, shortcuts, or other supported methods"]
+    I --> B["Bronze: raw"]
+    B --> V["Silver: validated and conformed"]
+    V --> G["Gold: curated data products"]
+    G --> L["Lakehouse, warehouse, or semantic model"]
+    L --> P["Power BI reports"]
+    L --> A["Fabric data agent"]
+```
+
+Bronze, silver, and gold are **design patterns**, not required Fabric objects. A data product should have an owner, documented definitions, quality checks, freshness expectations, and an access policy. A shortcut provides access to referenced data; it is not automatically a copy or a security design. Power BI Direct Lake is an optional model mode, not a requirement for an agent.
+
+## 2. Connect the user experience
+
+```mermaid
+flowchart TB
+    subgraph Fabric["Microsoft Fabric"]
+        D["Curated data product"] --> A["Published Fabric data agent"]
+        A --> E["Data-agent MCP endpoint"]
+    end
+    subgraph Clients["Agent and client choices"]
+        C["Copilot Studio agent"]
+        F["Foundry agent"]
+        X["Compatible MCP client"]
+        U["User in a supported channel"]
+    end
+    C -->|"Fabric IQ Data MCP tool"| A
+    F -->|"Fabric IQ tool, preview"| E
+    X -->|"MCP streamable HTTP + Fabric token"| E
+    U --> C
+    U --> F
+    U --> X
+```
+
+The Copilot Studio path uses its documented Fabric IQ connector and tool experience; the Foundry path uses Fabric IQ discovery and connection configuration. Other MCP clients must support the server's transport and authentication. These are **alternatives**, not steps that every request passes through. Responses travel back along the selected path.
+
+### Copilot Studio: business experience
+
+A user asks an agent about a curated sales data product in a supported channel. The Copilot Studio agent selects the Fabric IQ Data MCP tool, the published Fabric data agent queries data under the configured connection identity, and the answer returns to the user. Other approved tools can support follow-up actions. See [Fabric data and MCP](fabric-mcp.md#route-a-copilot-studio).
+
+### Foundry: developer-led experience
+
+An application calls a Foundry agent. The agent uses the **Fabric IQ tool (preview)** and an appropriate hosted Fabric MCP server to query an authorized item; it can combine that result with other approved tools and application logic. See [Foundry integration](fabric-mcp.md#route-b-microsoft-foundry) and the [deep dive](foundry-deep-dive.md).
+
+### Copilot or ChatGPT as an MCP client
+
+A compatible MCP client can call the published data-agent endpoint when it supports **streamable HTTP** and can obtain and send an appropriate Fabric bearer token. For example, Microsoft documents a VS Code client. ChatGPT custom MCP support is plan- and workspace-dependent; **direct compatibility with this Fabric endpoint is not established by this guide**. Authentication limitations can prevent a direct connection. See [the client compatibility checklist](fabric-mcp.md#route-c-a-direct-mcp-client-including-chatgpt).
+
+## 3. Understand agent-to-agent versus MCP
+
+| Pattern | What it means | Protocol claim |
+| --- | --- | --- |
+| Agent uses a data-agent tool | An orchestrating agent invokes a capability backed by a Fabric data agent. | This is tool-based collaboration; do not assume A2A. |
+| Connected Fabric agent in Copilot Studio | The earlier connected-agent experience delegates to a Fabric data agent. | Microsoft describes agent collaboration; that alone does not establish A2A protocol support. |
+| A2A between compatible agents | A Foundry agent calls an A2A-compatible agent endpoint using a configured A2A tool and connection. | This is A2A; the target must actually expose and authorize a compatible endpoint. |
+
+An A2A-connected specialist might itself use Fabric tools, but a Fabric data agent's MCP endpoint is not automatically an A2A endpoint. Verify the supported protocol, identity, version, and endpoint on both sides. See [Foundry A2A documentation](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/agent-to-agent).
+
+## Original workshop illustrations
+
+The following user-provided illustrations show the intended journey and are included as **conceptual references**. They predate or simplify current product integration details: their “A2A” label describes the workshop's agent collaboration concept and does not prove use of the A2A protocol. The diagrams above and the linked documentation describe the connection paths more precisely.
+
+### Fabric data agent and Copilot Studio
+
+![Conceptual medallion architecture with a Fabric data agent and Copilot Studio agent](assets/images/fabric-copilot-studio.png)
+
+### Fabric data agent and Foundry
+
+![Conceptual medallion architecture with a Fabric data agent and Foundry agent](assets/images/fabric-foundry.png)
+
+## Cross-cutting decisions
+
+- **Identity:** Record the identity at every hop. A shared maker or service identity can expose its own data access to other users; use only with explicit approval.
+- **Governance:** Define ownership, classification, source permissions, row/column controls where supported, retention, and audit responsibilities. Test rather than assuming controls propagate.
+- **Network and geography:** Review endpoint reachability, private network support, processing location, and whether responses leave Fabric's compliance boundary.
+- **Reliability and cost:** Budget for Fabric capacity, model usage, orchestration, connectors, and the chosen channels. Set latency and error targets, and monitor consumption.
+- **Safety:** Treat data and tool output as untrusted input; minimize tool permissions, restrict actions, and require human approval where appropriate.
+
+Continue with [platform selection](platform-selection.md) or the [integration walkthrough](fabric-mcp.md).

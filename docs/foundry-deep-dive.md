@@ -1,0 +1,105 @@
+# Microsoft Foundry deep dive
+
+Microsoft Foundry is a platform for building and operating AI applications with models, agents, tools, evaluation, and enterprise controls. This guide focuses on a Fabric-grounded agent and the decisions around its full lifecycle. See [What is Microsoft Foundry?](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry) and the [Foundry Agent Service overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
+
+## The building blocks
+
+```mermaid
+flowchart LR
+    U["User or application"] --> A["Foundry agent"]
+    A --> M["Model deployment"]
+    A --> T["Tools and knowledge"]
+    T --> F["Fabric IQ tool and hosted MCP server"]
+    F --> D["Authorized Fabric item"]
+    A --> O["Traces, evaluations, and monitoring"]
+```
+
+| Building block | Design question |
+| --- | --- |
+| Foundry resource and project | Which subscription, region, project boundaries, owners, and Azure roles apply? |
+| Model deployment | Which available model meets the task's quality, latency, context, safety, and cost targets? |
+| Agent | What is its responsibility, instruction set, allowed tools, and expected response? |
+| Tools and knowledge | Which sources and actions are necessary, and which identity can use each one? |
+| Application or channel | Who invokes the agent, how are users authenticated, and where does the response appear? |
+| Operations | How are quality, access, cost, failures, version changes, and incidents managed? |
+
+Available models, runtimes, network options, and features differ by region, model, and setup. Check the [availability overview](https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability) rather than assuming all capabilities share one release status.
+
+## 1. Select an agent approach
+
+- **Prompt agent:** define instructions, a model, and tools in the portal or SDK; Foundry hosts the agent. Start here when declarative behavior meets the need.
+- **Hosted agent:** bring custom code and a supported framework in a container when specialized orchestration or execution control is needed. This increases engineering and operational design responsibilities; check current hosted-agent availability and networking support.
+- **Model call without an agent:** use a direct model API if the application does not need tool selection or agent orchestration.
+
+See the [prompt agent quickstart](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent), [hosted agent quickstart](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent), and [model quickstart](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code).
+
+## 2. Design a Fabric-grounded agent
+
+For the Atlanta sales example, define an agent that answers sales-performance questions using a governed Fabric data product.
+
+1. **Define the outcome:** answer quarterly revenue questions with a clear metric definition, period, and source. Decide which questions must be declined or escalated.
+2. **Choose and deploy a model:** evaluate candidates against representative questions, tool use, latency, cost, region, and data-handling requirements. Do not assume the largest model is the best fit.
+3. **Prepare the data:** publish a tested Fabric data agent over the curated data or choose another supported Fabric IQ item. See [Fabric data and MCP](fabric-mcp.md).
+4. **Connect the tool:** follow the [Fabric IQ tool guide (preview)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/fabric-iq), select the right hosted MCP server and connection identity, and attach it to the agent.
+5. **Write instructions:** describe the task, tool selection, response format, handling of missing data, and limitations. Instructions guide behavior; they do not enforce security.
+6. **Test and evaluate:** compare answers and source queries with an approved baseline, including denied users and ambiguous questions.
+7. **Deploy and operate:** integrate the agent into the approved application or channel, monitor the complete path, and promote changes through controlled environments.
+
+### Example agent instructions
+
+```text
+You assist authorized sales analysts with questions about historical sales.
+For revenue and category questions, use the configured Fabric tool.
+Use the data product's defined revenue and date conventions.
+When the question is ambiguous, ask for a time period or other missing detail.
+If the tool fails or access is denied, say so; do not invent values.
+State the period and relevant assumptions in the response.
+Do not perform business-system changes.
+```
+
+Adapt this example to the real tool description and data contract. A prompt cannot prevent an overprivileged identity from accessing data.
+
+## 3. Understand tools and agent collaboration
+
+| Need | Approach | Important boundary |
+| --- | --- | --- |
+| Query a Fabric item | Fabric IQ tool selects a supported hosted MCP server. | Currently documented as preview; available operations and authentication depend on the selected server. |
+| Connect a different MCP server | Configure a [Foundry MCP tool](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol) and supported project connection. | Review server trust, exposed tools, credentials, approvals, and network support. |
+| Delegate to an A2A-compatible specialist | Configure the [Foundry A2A tool](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/agent-to-agent). | The remote endpoint must implement a supported A2A version and authorize the caller; an MCP endpoint is not automatically an A2A endpoint. |
+| Coordinate multiple agents in code | Evaluate [Microsoft Agent Framework workflows](https://learn.microsoft.com/en-us/agent-framework/journey/workflows). | Check the selected orchestration, hosting, state, and approval capabilities. Foundry's earlier visual workflows were scheduled to retire December 1, 2026; see the [migration guidance](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow). |
+
+For new A2A integrations, Microsoft documents the `a2a` tool with protocol version 1.0; the older `a2a_preview` route uses version 0.3. Target capabilities and limitations still matter. Agent collaboration in Copilot Studio or an MCP tool call should not be labeled A2A unless the protocol is actually used.
+
+## 4. Security and governance by design
+
+1. **Map identities:** document the end user, application, agent runtime, and identity used for each downstream connection. Choose delegated or shared access intentionally; verify what is supported for the specific tool.
+2. **Apply least privilege:** grant only required Foundry roles and Fabric access. Check both the data-agent/item and its underlying sources, including relevant row- and column-level restrictions. Run positive and negative access tests.
+3. **Protect secrets:** use supported project connections and managed credential practices instead of embedding secrets or bearer tokens in code, prompts, or logs. Review [MCP authentication](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/mcp-authentication).
+4. **Protect the network:** determine whether endpoints are public or private, which DNS and network paths are required, and whether the selected tool and Fabric item support the intended private configuration. A private endpoint in one service does not automatically secure the whole path.
+5. **Manage data boundaries:** review data classification, model/provider terms, geography, retention, trace contents, and whether results may leave Fabric's compliance boundary. Apply organizational policies before sending real data to any client.
+6. **Control tool risk:** allow only trusted servers and necessary operations. Treat retrieved content and tool output as untrusted; test prompt injection and require approval for consequential actions.
+
+## 5. Evaluate before production
+
+Create a small evaluation set with approved questions, expected results, allowed sources, and different identities. Evaluate the tool result **and** the final response.
+
+| Dimension | Example check |
+| --- | --- |
+| Correctness | Compare revenue, date filters, and aggregation with a trusted report or query. |
+| Grounding | Verify the relevant tool was used and the response reflects the returned data. |
+| Access | Test users with different permissions, including a user who must not see the data. |
+| Robustness | Test ambiguous questions, no results, unavailable sources, and timeouts. |
+| Safety | Test malicious instructions in source content and attempts to invoke unauthorized tools. |
+| Operations | Measure latency, token and capacity consumption, failure rates, and trace usefulness. |
+
+Set acceptance thresholds with the business owner before testing. Evaluation scores are evidence, not proof of correctness or security. Some Foundry observability features are preview; confirm availability in the chosen setup. See [Foundry observability](https://learn.microsoft.com/en-us/azure/foundry/concepts/observability) and [agent evaluation](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent).
+
+## 6. Operate and improve
+
+- Assign owners for the data product, agent, model, connections, application, and incident response.
+- Version and review prompts, tool access, data definitions, and model changes; rerun the evaluation set before promotion.
+- Monitor model and tool failures, Fabric capacity, latency, quality feedback, and unexpected access patterns; avoid recording unnecessary sensitive data.
+- Plan for quota, throttling, timeouts, retries, and rollback. A retry or model fallback is not automatically safe or available.
+- Review current pricing separately for Fabric, model inference, Foundry services, networking, and any Copilot Studio or channel usage.
+
+**Next:** [Architecture overview](reference-architecture.md) | [Fabric integration walkthrough](fabric-mcp.md) | [Microsoft Foundry documentation](https://learn.microsoft.com/en-us/azure/foundry/)
