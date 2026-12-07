@@ -4,15 +4,7 @@ Microsoft Foundry is a platform for building and operating AI applications with 
 
 ## The building blocks
 
-```mermaid
-flowchart LR
-    U["User or application"] --> A["Foundry agent"]
-    A --> M["Model deployment"]
-    A --> T["Tools and knowledge"]
-    T --> F["Fabric IQ tool and hosted MCP server"]
-    F --> D["Authorized Fabric item"]
-    A --> O["Traces, evaluations, and monitoring"]
-```
+![Microsoft Foundry agent lifecycle](assets/images/foundry-building-blocks.png)
 
 | Building block | Design question |
 | --- | --- |

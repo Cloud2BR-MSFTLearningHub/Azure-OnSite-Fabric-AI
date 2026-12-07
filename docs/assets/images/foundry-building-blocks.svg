@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#F7FAFC"/>
+  <rect x="55" y="45" width="1490" height="810" rx="28" fill="#FFFFFF" stroke="#06366F" stroke-width="3"/>
+  <text x="800" y="105" text-anchor="middle" fill="#06366F" font-family="Segoe UI, Arial" font-size="34" font-weight="700">Microsoft Foundry Agent Lifecycle</text>
+  <text x="800" y="145" text-anchor="middle" fill="#4A6078" font-family="Segoe UI, Arial" font-size="20">Design, connect, evaluate, deploy, and operate</text>
+
+  <g font-family="Segoe UI, Arial">
+    <rect x="100" y="220" width="260" height="470" rx="22" fill="#06366F"/>
+    <text x="230" y="270" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700">1. Define</text>
+    <g fill="#FFFFFF" font-size="18">
+      <rect x="125" y="315" width="210" height="70" rx="10"/>
+      <text x="230" y="356" text-anchor="middle" fill="#17324D">Business outcome</text>
+      <rect x="125" y="410" width="210" height="70" rx="10"/>
+      <text x="230" y="451" text-anchor="middle" fill="#17324D">User experience</text>
+      <rect x="125" y="505" width="210" height="70" rx="10"/>
+      <text x="230" y="546" text-anchor="middle" fill="#17324D">Success measures</text>
+      <rect x="125" y="600" width="210" height="70" rx="10"/>
+      <text x="230" y="641" text-anchor="middle" fill="#17324D">Approval boundaries</text>
+    </g>
+
+    <rect x="415" y="220" width="260" height="470" rx="22" fill="#164C7E"/>
+    <text x="545" y="270" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700">2. Build</text>
+    <g fill="#FFFFFF" font-size="18">
+      <rect x="440" y="315" width="210" height="70" rx="10"/>
+      <text x="545" y="356" text-anchor="middle" fill="#17324D">Foundry project</text>
+      <rect x="440" y="410" width="210" height="70" rx="10"/>
+      <text x="545" y="451" text-anchor="middle" fill="#17324D">Model deployment</text>
+      <rect x="440" y="505" width="210" height="70" rx="10"/>
+      <text x="545" y="546" text-anchor="middle" fill="#17324D">Agent instructions</text>
+      <rect x="440" y="600" width="210" height="70" rx="10"/>
+      <text x="545" y="641" text-anchor="middle" fill="#17324D">Approved tools</text>
+    </g>
+
+    <rect x="730" y="220" width="260" height="470" rx="22" fill="#EDF4FA" stroke="#06366F" stroke-width="2"/>
+    <text x="860" y="270" text-anchor="middle" fill="#06366F" font-size="24" font-weight="700">3. Connect</text>
+    <g font-size="18">
+      <rect x="755" y="315" width="210" height="70" rx="10" fill="#FFFFFF" stroke="#A9BCD0"/>
+      <text x="860" y="356" text-anchor="middle" fill="#17324D">Fabric item or agent</text>
+      <rect x="755" y="410" width="210" height="70" rx="10" fill="#FFFFFF" stroke="#A9BCD0"/>
+      <text x="860" y="451" text-anchor="middle" fill="#17324D">MCP or A2A</text>
+      <rect x="755" y="505" width="210" height="70" rx="10" fill="#FFFFFF" stroke="#A9BCD0"/>
+      <text x="860" y="546" text-anchor="middle" fill="#17324D">Identity and RBAC</text>
+      <rect x="755" y="600" width="210" height="70" rx="10" fill="#FFFFFF" stroke="#A9BCD0"/>
+      <text x="860" y="641" text-anchor="middle" fill="#17324D">Private networking</text>
+    </g>
+
+    <rect x="1045" y="220" width="260" height="470" rx="22" fill="#06366F"/>
+    <text x="1175" y="270" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700">4. Validate</text>
+    <g fill="#FFFFFF" font-size="18">
+      <rect x="1070" y="315" width="210" height="70" rx="10"/>
+      <text x="1175" y="356" text-anchor="middle" fill="#17324D">Known answers</text>
+      <rect x="1070" y="410" width="210" height="70" rx="10"/>
+      <text x="1175" y="451" text-anchor="middle" fill="#17324D">Denied access</text>
+      <rect x="1070" y="505" width="210" height="70" rx="10"/>
+      <text x="1175" y="546" text-anchor="middle" fill="#17324D">Safety and quality</text>
+      <rect x="1070" y="600" width="210" height="70" rx="10"/>
+      <text x="1175" y="641" text-anchor="middle" fill="#17324D">Cost and latency</text>
+    </g>
+
+    <rect x="1360" y="220" width="140" height="470" rx="22" fill="#164C7E"/>
+    <text x="1430" y="270" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">5. Operate</text>
+    <g fill="#FFFFFF" font-size="16">
+      <rect x="1380" y="315" width="100" height="70" rx="10"/>
+      <text x="1430" y="356" text-anchor="middle" fill="#17324D">Deploy</text>
+      <rect x="1380" y="410" width="100" height="70" rx="10"/>
+      <text x="1430" y="451" text-anchor="middle" fill="#17324D">Monitor</text>
+      <rect x="1380" y="505" width="100" height="70" rx="10"/>
+      <text x="1430" y="546" text-anchor="middle" fill="#17324D">Improve</text>
+      <rect x="1380" y="600" width="100" height="70" rx="10"/>
+      <text x="1430" y="641" text-anchor="middle" fill="#17324D">Govern</text>
+    </g>
+  </g>
+  <rect x="100" y="735" width="1400" height="82" rx="14" fill="#F2F5F8"/>
+  <text x="800" y="783" text-anchor="middle" fill="#06366F" font-family="Segoe UI, Arial" font-size="21" font-weight="700">A trusted data product is the foundation. Evaluation and operations make the agent reliable.</text>
+</svg>

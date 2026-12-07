@@ -10,18 +10,7 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
 ## Follow the data, choose the experience
 
-```mermaid
-flowchart LR
-    S["Enterprise data sources"] --> D["Fabric: connect and curate"]
-    D --> G["Governed data products"]
-    G --> A["Published Fabric data agent"]
-    A --> M["MCP endpoint or supported integration"]
-    M --> C["Copilot Studio agent"]
-    M --> F["Foundry agent"]
-    M --> X["Compatible MCP client"]
-    C --> U["Supported user channels"]
-    F --> U
-```
+![Enterprise data to intelligent AI agents](assets/images/enterprise-data-to-ai-agents.png)
 
 <div class="grid cards" markdown>
 

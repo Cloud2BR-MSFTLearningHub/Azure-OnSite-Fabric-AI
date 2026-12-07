@@ -10,15 +10,7 @@ Microsoft Fabric and Microsoft Foundry address different parts of the same busin
 
 An agent can use approved tools to retrieve relevant information, reason over a request, and respond or help with a task. The data, permissions, tools, and business rules must be configured and tested; the model does not automatically know or gain access to enterprise data.
 
-```mermaid
-flowchart LR
-    S["Enterprise data sources"] --> F["Fabric: connect, prepare, govern"]
-    F --> D["Curated data product"]
-    D --> I["Supported Fabric tool or MCP server"]
-    I --> A["Foundry AI agent"]
-    A --> U["Business application or user"]
-    D --> P["Power BI semantic model and reports"]
-```
+![Enterprise data foundation and Foundry agent architecture](assets/images/fabric-foundry-integration.png)
 
 This is a conceptual view. Some tools connect directly to a supported Fabric item; a Fabric data agent is one option, not a prerequisite for every Fabric integration. Each connection has its own identity, licensing, networking, and feature requirements.
 
@@ -84,6 +76,8 @@ Fabric IQ can also support other Fabric items, such as a Power BI semantic model
     The Foundry Fabric IQ tool is documented as **preview**. Confirm regional availability, licensing, capacity, network support, and data-processing terms. The configured connection identity needs access to the Fabric item and underlying data. A shared identity can expose its own access to users, so test authorized and unauthorized users and obtain security approval before use.
 
 ### MCP is not the same as agent-to-agent
+
+![MCP and agent-to-agent communication compared](assets/images/mcp-vs-a2a.png)
 
 | Concept | Meaning in this session |
 | --- | --- |

@@ -6,40 +6,13 @@ Start with a trusted data product and then select the experience that best fits 
 
 ## 1. Build the trusted data foundation
 
-```mermaid
-flowchart LR
-    S["Business and operational sources"] --> I["Ingestion: pipelines, shortcuts, or other supported methods"]
-    I --> B["Bronze: raw"]
-    B --> V["Silver: validated and conformed"]
-    V --> G["Gold: curated data products"]
-    G --> L["Lakehouse, warehouse, or semantic model"]
-    L --> P["Power BI reports"]
-    L --> A["Fabric data agent"]
-```
+![Trusted Fabric data foundation](assets/images/enterprise-data-to-ai-agents.png)
 
 Bronze, silver, and gold are **design patterns**, not required Fabric objects. A data product should have an owner, documented definitions, quality checks, freshness expectations, and an access policy. A shortcut provides access to referenced data; it is not automatically a copy or a security design. Power BI Direct Lake is an optional model mode, not a requirement for an agent.
 
 ## 2. Connect the user experience
 
-```mermaid
-flowchart TB
-    subgraph Fabric["Microsoft Fabric"]
-        D["Curated data product"] --> A["Published Fabric data agent"]
-        A --> E["Data-agent MCP endpoint"]
-    end
-    subgraph Clients["Agent and client choices"]
-        C["Copilot Studio agent"]
-        F["Foundry agent"]
-        X["Compatible MCP client"]
-        U["User in a supported channel"]
-    end
-    C -->|"Fabric IQ Data MCP tool"| A
-    F -->|"Fabric IQ tool, preview"| E
-    X -->|"MCP streamable HTTP + Fabric token"| E
-    U --> C
-    U --> F
-    U --> X
-```
+![Fabric Foundry and MCP integration](assets/images/fabric-foundry-integration.png)
 
 The Copilot Studio path uses its documented Fabric IQ connector and tool experience; the Foundry path uses Fabric IQ discovery and connection configuration. Other MCP clients must support the server's transport and authentication. These are **alternatives**, not steps that every request passes through. Responses travel back along the selected path.
 
