@@ -21,6 +21,8 @@ Turn curated Fabric data into useful, governed AI experiences. This guide helps 
 | [Microsoft Foundry deep dive](docs/foundry-deep-dive.md) | Design, build, evaluate, secure, and operate an AI agent. |
 | [Infrastructure templates](docs/infrastructure.md) | Preview and deploy the private Foundry foundation with Bicep or Terraform. |
 
+Terraform configuration is organized under [`terraform-infrastructure/`](terraform-infrastructure/README.md).
+
 ## Documentation
 
 The site is built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) and deployed to GitHub Pages. To build locally, install `mkdocs-material` in a Python environment and run `mkdocs build --strict`; use `mkdocs serve` for local preview.

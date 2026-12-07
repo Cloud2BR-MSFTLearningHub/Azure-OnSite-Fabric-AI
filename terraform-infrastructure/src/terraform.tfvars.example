@@ -1,0 +1,6 @@
+subscription_id               = "00000000-0000-0000-0000-000000000000"
+resource_group_name           = "rg-fabric-ai-foundry"
+location                      = "eastus2"
+vnet_address_prefix           = "10.80.0.0/16"
+agent_subnet_prefix           = "10.80.0.0/24"
+private_endpoint_subnet_prefix = "10.80.1.0/24"

@@ -1,0 +1,34 @@
+# Terraform infrastructure
+
+The Terraform root module lives in `src/`. Use `infra/deploy.ps1 -Engine terraform` from the repository root to preview or deploy it. The wrapper supplies deployment values at runtime and keeps the Terraform state under `%LOCALAPPDATA%\TerraformState\Azure-OnSite-Fabric-AI\terraform.tfstate`.
+
+## Layout
+
+```text
+terraform-infrastructure/
+├── README.md
+└── src/
+    ├── main.tf
+    ├── variables.tf
+    ├── provider.tf
+    ├── terraform.tfvars.example
+    ├── optional/
+    │   └── remote-storage.tf
+    └── outputs.tf
+```
+
+Create `src/terraform.tfvars` from the example only when running Terraform directly. The root `.gitignore` excludes `*.tfvars` and Terraform state; the local `.gitignore` here excludes `.terraform.lock.hcl` as requested. The lock file is normally committed to pin exact provider selections; ignoring it means each fresh `terraform init` can select a newer compatible provider version.
+
+The file under `src/optional/` is deliberately separate from the root module: Terraform only loads `.tf` files from the selected working directory, not its subdirectories. Keep remote-state bootstrap separate from the workload state it will store; configure private connectivity, identity-based access, and migration before enabling an Azure Storage backend.
+
+## Direct Terraform use
+
+From `terraform-infrastructure/src`, initialize the same protected local state backend used by the wrapper:
+
+```powershell
+$statePath = Join-Path $env:LOCALAPPDATA 'TerraformState\Azure-OnSite-Fabric-AI\terraform.tfstate'
+terraform init -input=false -backend-config="path=$statePath"
+terraform plan -var-file=terraform.tfvars
+```
+
+For deployments, prefer the repository wrapper so it verifies the subscription and resource group, previews changes, and applies only when `-Apply` is supplied. See [the infrastructure guide](../docs/infrastructure.md).

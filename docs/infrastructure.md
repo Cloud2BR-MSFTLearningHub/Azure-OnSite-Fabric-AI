@@ -1,6 +1,6 @@
 # Infrastructure templates
 
-The `infra/` directory contains equivalent Bicep and Terraform templates for a private Microsoft Foundry foundation. Both paths provision:
+The `infra/foundry-network.bicep` template and the Terraform root module in `terraform-infrastructure/src/` provision the same private Microsoft Foundry foundation. Both paths create:
 
 - A Microsoft Foundry account with local key authentication and public network access disabled.
 - A Foundry project with a system-assigned managed identity.

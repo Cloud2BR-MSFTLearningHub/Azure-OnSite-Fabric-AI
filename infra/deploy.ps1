@@ -119,7 +119,8 @@ try {
       $terraformCommand = $terraform.Source
     }
 
-    $workingDirectory = Join-Path $PSScriptRoot 'terraform'
+    $repositoryRoot = Split-Path $PSScriptRoot -Parent
+    $workingDirectory = Join-Path $repositoryRoot 'terraform-infrastructure\src'
     Push-Location $workingDirectory
     try {
       $stateDirectory = Join-Path $env:LOCALAPPDATA 'TerraformState\Azure-OnSite-Fabric-AI'
