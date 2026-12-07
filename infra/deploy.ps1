@@ -1,0 +1,158 @@
+[CmdletBinding()]
+param(
+  [ValidateSet('bicep', 'terraform')]
+  [string] $Engine = 'bicep',
+
+  [string] $SubscriptionId = $env:AZURE_SUBSCRIPTION_ID,
+
+  [string] $ResourceGroupName = 'rg-fabric-ai-foundry',
+
+  [string] $Location = 'eastus2',
+
+  [string] $VnetAddressPrefix = '10.80.0.0/16',
+
+  [string] $AgentSubnetPrefix = '10.80.0.0/24',
+
+  [string] $PrivateEndpointSubnetPrefix = '10.80.1.0/24',
+
+  [switch] $Apply
+)
+
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+
+function Invoke-CheckedCommand {
+  param(
+    [Parameter(Mandatory)]
+    [string] $Command,
+
+    [Parameter(Mandatory)]
+    [string[]] $Arguments
+  )
+
+  & $Command @Arguments
+  if ($LASTEXITCODE -ne 0) {
+    throw "$Command failed with exit code $LASTEXITCODE."
+  }
+}
+
+if ([string]::IsNullOrWhiteSpace($SubscriptionId)) {
+  throw 'Set AZURE_SUBSCRIPTION_ID or pass -SubscriptionId. The subscription ID is not stored in this repository.'
+}
+
+$azCommand = Get-Command az -ErrorAction SilentlyContinue
+if ($azCommand) {
+  $azPath = $azCommand.Source
+}
+else {
+  $azPath = Join-Path $env:ProgramFiles 'Microsoft SDKs\Azure\CLI2\wbin\az.cmd'
+  if (-not (Test-Path -LiteralPath $azPath)) {
+    throw 'Azure CLI was not found. Install it from https://learn.microsoft.com/cli/azure/install-azure-cli-windows and open a new PowerShell session.'
+  }
+}
+
+Push-Location $PSScriptRoot
+try {
+  $accountId = & $azPath account show --subscription $SubscriptionId --query id --output tsv
+  if ($LASTEXITCODE -ne 0) {
+    throw 'Azure CLI authentication or subscription access failed. Sign in with `az login` and verify the selected subscription.'
+  }
+  if ($accountId -ne $SubscriptionId) {
+    throw 'Azure CLI returned a different subscription than the one requested.'
+  }
+
+  $groupExists = & $azPath group exists --name $ResourceGroupName --subscription $SubscriptionId --output tsv
+  if ($LASTEXITCODE -ne 0) {
+    throw 'Unable to check resource-group access; no resource group or infrastructure was changed.'
+  }
+
+  if ($groupExists -ne 'true') {
+    if (-not $Apply) {
+      throw "Resource group '$ResourceGroupName' does not exist. Preview did not create it. Re-run with -Apply to create the group and deploy."
+    }
+    Invoke-CheckedCommand -Command $azPath -Arguments @(
+      'group', 'create',
+      '--name', $ResourceGroupName,
+      '--location', $Location,
+      '--subscription', $SubscriptionId,
+      '--output', 'none'
+    )
+  }
+  else {
+    Write-Output "Reusing existing resource group '$ResourceGroupName'."
+  }
+
+  if ($Engine -eq 'bicep') {
+    $template = Join-Path $PSScriptRoot 'foundry-network.bicep'
+    $parameters = @(
+      'deployment', 'group', 'what-if',
+      '--name', 'fabric-ai-preview',
+      '--resource-group', $ResourceGroupName,
+      '--subscription', $SubscriptionId,
+      '--template-file', $template,
+      '--parameters', "location=$Location",
+      '--parameters', "vnetAddressPrefix=$VnetAddressPrefix",
+      '--parameters', "agentSubnetPrefix=$AgentSubnetPrefix",
+      '--parameters', "privateEndpointSubnetPrefix=$PrivateEndpointSubnetPrefix"
+    )
+    Invoke-CheckedCommand -Command $azPath -Arguments $parameters
+
+    if ($Apply) {
+      $parameters[2] = 'create'
+      $parameters[4] = 'fabric-ai-deploy'
+      Invoke-CheckedCommand -Command $azPath -Arguments $parameters
+    }
+  }
+  else {
+    $terraform = Get-Command terraform -ErrorAction SilentlyContinue
+    if (-not $terraform) {
+      $terraformRoot = Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages'
+      $terraformPath = Get-ChildItem -LiteralPath $terraformRoot -Filter terraform.exe -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+      if ($terraformPath) {
+        $terraformCommand = $terraformPath.FullName
+      }
+      else {
+        throw 'Terraform was not found. Install Terraform and open a new PowerShell session.'
+      }
+    }
+    else {
+      $terraformCommand = $terraform.Source
+    }
+
+    $workingDirectory = Join-Path $PSScriptRoot 'terraform'
+    Push-Location $workingDirectory
+    try {
+      Invoke-CheckedCommand -Command $terraformCommand -Arguments @('init', '-input=false')
+
+      $planPath = Join-Path $workingDirectory 'deployment.tfplan'
+      $planArguments = @(
+        'plan', '-input=false', "-out=$planPath",
+        "-var=subscription_id=$SubscriptionId",
+        "-var=resource_group_name=$ResourceGroupName",
+        "-var=location=$Location",
+        "-var=vnet_address_prefix=$VnetAddressPrefix",
+        "-var=agent_subnet_prefix=$AgentSubnetPrefix",
+        "-var=private_endpoint_subnet_prefix=$PrivateEndpointSubnetPrefix"
+      )
+      Invoke-CheckedCommand -Command $terraformCommand -Arguments $planArguments
+
+      if ($Apply) {
+        Invoke-CheckedCommand -Command $terraformCommand -Arguments @('apply', '-input=false', '-auto-approve', $planPath)
+      }
+
+      if (Test-Path -LiteralPath $planPath) {
+        Remove-Item -LiteralPath $planPath -Force
+      }
+    }
+    finally {
+      Pop-Location
+    }
+  }
+
+  if (-not $Apply) {
+    Write-Output 'Preview only: no Foundry resources were created. Review the plan, then re-run with -Apply to deploy.'
+  }
+}
+finally {
+  Pop-Location
+}

@@ -56,3 +56,4 @@ nav:
   - Choose your platform: platform-selection.md
   - Fabric data and MCP: fabric-mcp.md
   - Foundry deep dive: foundry-deep-dive.md
+  - Infrastructure templates: infrastructure.md

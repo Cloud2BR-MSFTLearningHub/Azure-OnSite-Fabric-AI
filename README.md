@@ -19,6 +19,7 @@ Turn curated Fabric data into useful, governed AI experiences. This guide helps 
 | [Choose your platform](docs/platform-selection.md) | Compare Microsoft 365 Copilot, Copilot Studio, Power Platform, and Foundry. |
 | [Fabric data and MCP](docs/fabric-mcp.md) | Publish a Fabric data agent and evaluate supported connection paths. |
 | [Microsoft Foundry deep dive](docs/foundry-deep-dive.md) | Design, build, evaluate, secure, and operate an AI agent. |
+| [Infrastructure templates](docs/infrastructure.md) | Preview and deploy the private Foundry foundation with Bicep or Terraform. |
 
 ## Documentation
 
