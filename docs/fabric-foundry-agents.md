@@ -14,6 +14,8 @@ An agent can use approved tools to retrieve relevant information, reason over a 
 
 This is a conceptual view. Some tools connect directly to a supported Fabric item; a Fabric data agent is one option, not a prerequisite for every Fabric integration. Each connection has its own identity, licensing, networking, and feature requirements.
 
+For the latest Microsoft IQ, Fabric, Foundry, and agent governance announcements, see [Ignite 2026 updates](ignite-2026.md).
+
 ## Topic 1: What Microsoft Fabric does
 
 **Key message:** Fabric helps organizations centralize and manage their enterprise data so it can be used for analytics, reporting, and AI applications.

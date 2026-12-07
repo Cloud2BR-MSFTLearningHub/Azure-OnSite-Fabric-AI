@@ -26,7 +26,7 @@ An application calls a Foundry agent. The agent uses the **Fabric IQ tool (previ
 
 ### Copilot or ChatGPT as an MCP client
 
-A compatible MCP client can call the published data-agent endpoint when it supports **streamable HTTP** and can obtain and send an appropriate Fabric bearer token. For example, Microsoft documents a VS Code client. ChatGPT custom MCP support is plan- and workspace-dependent; **direct compatibility with this Fabric endpoint is not established by this guide**. Authentication limitations can prevent a direct connection. See [the client compatibility checklist](fabric-mcp.md#route-c-a-direct-mcp-client-including-chatgpt).
+A compatible MCP client can call the published data-agent endpoint when it supports **streamable HTTP** and can obtain and send an appropriate Fabric bearer token. For example, Microsoft documents a VS Code client. The separate [Fabric IQ plugin for ChatGPT](https://learn.microsoft.com/en-us/fabric/iq/connectors/openai-chatgpt) is in public preview for Power BI reports and semantic models; it does not establish direct compatibility with the data-agent endpoint. See [the client compatibility checklist](fabric-mcp.md#route-c-a-direct-mcp-client-including-chatgpt) and [Ignite updates](ignite-2026.md#chatgpt-two-different-fabric-paths).
 
 ## 3. Understand agent-to-agent versus MCP
 

@@ -30,6 +30,14 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
     [View architecture](reference-architecture.md)
 
+-   **Ignite 2026 updates**
+
+    ---
+
+    See how Microsoft IQ and the latest agent announcements fit this architecture.
+
+    [Explore the updates](ignite-2026.md)
+
 -   **Choose your platform**
 
     ---

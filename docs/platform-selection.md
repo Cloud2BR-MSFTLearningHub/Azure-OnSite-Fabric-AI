@@ -2,6 +2,8 @@
 
 Start with the business outcome, audience, required integrations, and operating team. These products can work together; selecting one does not exclude the others. Here, **Copilot** means Microsoft 365 Copilot unless another product is named.
 
+For Ignite announcements about reusable context and Fabric apps, see [Ignite 2026 updates](ignite-2026.md).
+
 | Choice | Start here when... | Typical owner | Considerations |
 | --- | --- | --- | --- |
 | **Microsoft 365 Copilot / Agent Builder** | Employees need assistance in Microsoft 365 and a simple agent grounded in approved organizational content. | Business user or maker, with IT governance | Check licensing, knowledge permissions, available agent capabilities, and supported deployment surfaces. |
