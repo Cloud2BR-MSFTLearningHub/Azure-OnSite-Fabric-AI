@@ -8,75 +8,50 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
 </div>
 
-## Follow the data, choose the experience
-
-```mermaid
-flowchart LR
-    S["Operational sources"] --> D["Fabric: ingest and curate"]
-    D --> G["Governed data products"]
-    G --> A["Published Fabric data agent"]
-    A --> M["MCP endpoint or supported integration"]
-    M --> C["Copilot Studio agent"]
-    M --> F["Foundry agent"]
-    M --> X["Compatible MCP client"]
-    C --> U["Supported user channels"]
-    F --> U
-```
-
-The arrows represent **alternative integration paths**, not a guarantee of interoperability or a single mandatory chain. Fabric permissions, connection identity, client compatibility, product licensing, and network configuration must be checked for each path.
+## Start with the Suddath workshop
 
 <div class="grid cards" markdown>
+
+-   **From Enterprise Data to Intelligent AI Agents**
+
+    ---
+
+    A Suddath-focused session showing how existing Fabric data can become the foundation for governed AI applications.
+
+    [Open the workshop guide](suddath-fabric-foundry.md)
 
 -   **Fabric, Foundry, and AI agents**
 
     ---
 
-    Understand each platform, how they work together, and a practical business scenario.
+    Understand each platform and how they work together.
 
-    [Start the session guide](fabric-foundry-agents.md)
+    [Start the technical guide](fabric-foundry-agents.md)
 
 -   **Architecture overview**
 
     ---
 
-    Explore the medallion foundation, data products, MCP, and agent collaboration.
+    Explore the data foundation, MCP, Copilot Studio, and Foundry.
 
     [View architecture](reference-architecture.md)
-
--   **Choose your platform**
-
-    ---
-
-    Compare Microsoft 365 Copilot, Copilot Studio, Power Platform, and Foundry.
-
-    [Make a choice](platform-selection.md)
 
 -   **Fabric data and MCP**
 
     ---
 
-    Prepare a data agent, connect supported clients, and test authorization.
+    Prepare a data agent and evaluate supported connection paths.
 
     [Follow the integration guide](fabric-mcp.md)
-
--   **Microsoft Foundry deep dive**
-
-    ---
-
-    Design, build, evaluate, secure, and operate an AI agent.
-
-    [Explore Foundry](foundry-deep-dive.md)
 
 </div>
 
 ## How to use this guide
 
-1. Start with a business question and a data product owner.
-2. Select the user experience and delivery platform that match the audience and skills.
-3. Use the architecture and hands-on checklist to plan a small, read-only pilot.
-4. Validate results and security with real tenant settings before considering production.
+1. Start with Suddath's business priorities and existing Fabric estate.
+2. Select a first scenario that has trusted data and a clear owner.
+3. Use the architecture and discovery questions to create a proof of value.
+4. Validate identity, permissions, results, cost, and data handling before expansion.
 
 !!! note "Scope and currency"
-    This is an educational guide, not a deployed solution. Reviewed December 7, 2026. Features, interfaces, licensing, regional availability, and preview status can change. Follow the linked product documentation and validate the specific configuration in your tenant. Preview capabilities have separate terms and may not be suitable for production.
-
-**Next:** [Architecture overview](reference-architecture.md) | [Fabric MCP Agent-to-Agent reference repository](https://github.com/Cloud2BR-MSFTLearningHub/Fabric-MCP-Agent2Agent)
+    This is an educational guide, not a deployed solution or a claim about Suddath's current systems. Reviewed December 7, 2026. Confirm current Microsoft features and tenant configuration before a live demonstration.
