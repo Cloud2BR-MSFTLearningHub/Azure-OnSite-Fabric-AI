@@ -1,34 +1,67 @@
 import argparse
 import asyncio
+import csv
 import json
+from pathlib import Path
 
 
-MOCK_MOVES = [
-    {
-        "move_id": "M-1042",
-        "status": "At risk",
-        "destination": "Atlanta, GA",
-        "reason": "Destination delivery window is not confirmed",
-    },
-    {
-        "move_id": "M-1178",
-        "status": "At risk",
-        "destination": "Jacksonville, FL",
-        "reason": "Carrier milestone is delayed",
-    },
-]
+def load_sample_moves() -> list[dict[str, str]]:
+    data_path = Path(__file__).parent / "data" / "sample_moves.csv"
+    with data_path.open(newline="", encoding="utf-8") as data_file:
+        return list(csv.DictReader(data_file))
 
 
 def mock_response(question: str) -> dict:
     return {
         "source": "synthetic workshop data",
         "question": question,
-        "result": MOCK_MOVES,
+        "result": load_sample_moves(),
         "note": "This response is not from Azure or Microsoft Fabric.",
     }
 
 
-async def query_fabric(workspace_id: str, data_agent_id: str, question: str) -> str:
+def select_question_tool(tools, requested_name: str | None = None):
+    matching_tools = []
+    available_names = [tool.name for tool in tools]
+
+    for tool in tools:
+        if requested_name and tool.name != requested_name:
+            continue
+
+        properties = tool.inputSchema.get("properties", {})
+        question_keys = [
+            key
+            for key in properties
+            if any(word in key.lower() for word in ("question", "query", "prompt"))
+        ]
+        if question_keys:
+            matching_tools.append((tool, question_keys[0]))
+
+    if len(matching_tools) == 1:
+        return matching_tools[0]
+    if len(matching_tools) > 1:
+        names = ", ".join(tool.name for tool, _ in matching_tools)
+        raise RuntimeError(
+            f"Multiple question tools are available ({names}); choose one with --tool-name."
+        )
+
+    if requested_name:
+        raise RuntimeError(
+            f"Tool '{requested_name}' is unavailable or has no question/query/prompt input. "
+            f"Available tools: {', '.join(available_names)}"
+        )
+    raise RuntimeError(
+        "No tool exposes a question/query/prompt input. "
+        f"Available tools: {', '.join(available_names)}"
+    )
+
+
+async def query_fabric(
+    workspace_id: str,
+    data_agent_id: str,
+    question: str,
+    requested_tool_name: str | None = None,
+) -> str:
     from azure.identity import AzureCliCredential
     from mcp import ClientSession
     from mcp.client.streamable_http import streamablehttp_client
@@ -53,21 +86,7 @@ async def query_fabric(workspace_id: str, data_agent_id: str, question: str) -> 
             if not tools.tools:
                 raise RuntimeError("The MCP server did not expose any tools.")
 
-            tool = tools.tools[0]
-            properties = tool.inputSchema.get("properties", {})
-            question_keys = [
-                key
-                for key in properties
-                if "question" in key.lower() or "query" in key.lower() or "prompt" in key.lower()
-            ]
-            if question_keys:
-                argument = question_keys[0]
-            elif len(properties) == 1:
-                argument = next(iter(properties))
-            else:
-                raise RuntimeError(
-                    f"Could not identify the question argument. Tool schema: {tool.inputSchema}"
-                )
+            tool, argument = select_question_tool(tools.tools, requested_tool_name)
 
             result = await session.call_tool(tool.name, {argument: question})
             parts = []
@@ -88,6 +107,10 @@ def main() -> None:
     parser.add_argument("--workspace-id", help="Fabric workspace ID")
     parser.add_argument("--data-agent-id", help="Published Fabric data-agent ID")
     parser.add_argument(
+        "--tool-name",
+        help="Explicitly choose a question/query/prompt tool when the agent exposes more than one",
+    )
+    parser.add_argument(
         "--question",
         default="Which moves need attention today?",
         help="Question to ask the data agent",
@@ -104,7 +127,12 @@ def main() -> None:
         )
 
     answer = asyncio.run(
-        query_fabric(args.workspace_id, args.data_agent_id, args.question)
+        query_fabric(
+            args.workspace_id,
+            args.data_agent_id,
+            args.question,
+            args.tool_name,
+        )
     )
     print(answer)
 

@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1220" viewBox="0 0 1900 1220">
+  <rect width="1900" height="1220" fill="#F4F7FB"/>
+  <text x="950" y="58" text-anchor="middle" fill="#102D4E" font-family="Segoe UI, Arial" font-size="38" font-weight="700">Zero Trust Demo: Microsoft Fabric + Microsoft Foundry</text>
+  <text x="950" y="98" text-anchor="middle" fill="#4B6078" font-family="Segoe UI, Arial" font-size="20">Read-only move exception assistant | conceptual target, not a live tenant screenshot</text>
+
+  <rect x="40" y="145" width="500" height="725" rx="20" fill="#FFFFFF" stroke="#0B5CAB" stroke-width="3"/>
+  <text x="290" y="188" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="25" font-weight="700">Microsoft Fabric</text>
+  <rect x="65" y="220" width="210" height="70" rx="12" fill="#EAF1F8" stroke="#A9B9C9"/>
+  <text x="170" y="250" text-anchor="middle" fill="#183B5B" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Synthetic sources</text>
+  <text x="170" y="274" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="15">Synthetic move CSV</text>
+  <rect x="305" y="220" width="210" height="70" rx="12" fill="#DCEEFF" stroke="#7BA9D3"/>
+  <text x="410" y="250" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="20" font-weight="700">OneLake</text>
+  <text x="410" y="274" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="15">Unified logical data foundation</text>
+
+  <text x="290" y="326" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Optional medallion pattern</text>
+  <g font-family="Segoe UI, Arial">
+    <rect x="65" y="345" width="140" height="105" rx="12" fill="#F1E5D2" stroke="#C9A97D" stroke-width="2"/>
+    <text x="135" y="382" text-anchor="middle" fill="#754B1B" font-size="20" font-weight="700">Bronze</text>
+    <text x="135" y="414" text-anchor="middle" fill="#5C4B37" font-size="15">Raw / landed</text>
+    <rect x="220" y="345" width="140" height="105" rx="12" fill="#E8EDF2" stroke="#A8B5C2" stroke-width="2"/>
+    <text x="290" y="382" text-anchor="middle" fill="#40566B" font-size="20" font-weight="700">Silver</text>
+    <text x="290" y="414" text-anchor="middle" fill="#40566B" font-size="15">Validated</text>
+    <rect x="375" y="345" width="140" height="105" rx="12" fill="#F8E8B8" stroke="#D3AE53" stroke-width="2"/>
+    <text x="445" y="382" text-anchor="middle" fill="#765500" font-size="20" font-weight="700">Gold</text>
+    <text x="445" y="414" text-anchor="middle" fill="#5C4B20" font-size="15">Curated</text>
+  </g>
+  <g fill="none" stroke="#0B5CAB" stroke-width="4" marker-end="url(#blueArrow)">
+    <path d="M275 255 H305"/>
+    <path d="M205 398 H220"/>
+    <path d="M360 398 H375"/>
+  </g>
+
+  <text x="290" y="486" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Fabric IQ business context</text>
+  <rect x="65" y="505" width="215" height="100" rx="12" fill="#E4F2FF" stroke="#73A8D4" stroke-width="2"/>
+  <text x="172" y="540" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Semantic model</text>
+  <text x="172" y="568" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Measures, RLS/OLS*</text>
+  <text x="172" y="589" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="13">where supported</text>
+  <rect x="300" y="505" width="215" height="100" rx="12" fill="#E9E4F7" stroke="#9A8BC4" stroke-width="2"/>
+  <text x="407" y="540" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Ontology (preview)</text>
+  <text x="407" y="568" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="14">Entities, relationships,</text>
+  <text x="407" y="589" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="14">rules, and metrics</text>
+
+  <rect x="65" y="620" width="450" height="50" rx="10" fill="#FFF2E8" stroke="#D27A36" stroke-width="2"/>
+  <text x="290" y="641" text-anchor="middle" fill="#8B3E08" font-family="Segoe UI, Arial" font-size="14" font-weight="700">Fabric IQ semantic-model tool is currently public-network only.</text>
+  <text x="290" y="659" text-anchor="middle" fill="#8B3E08" font-family="Segoe UI, Arial" font-size="13">Do not claim this route is all-private.</text>
+
+  <rect x="65" y="690" width="450" height="105" rx="12" fill="#DCEEFF" stroke="#7BA9D3" stroke-width="2"/>
+  <text x="290" y="726" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Published, read-only Fabric data agent</text>
+  <text x="290" y="754" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="15">MCP endpoint queries approved items and sources</text>
+  <text x="290" y="779" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">User/OBO identity and source permissions are checked</text>
+  <rect x="65" y="810" width="450" height="42" rx="9" fill="#EEF5FB" stroke="#8AAECC"/>
+  <text x="290" y="837" text-anchor="middle" fill="#294D6B" font-family="Segoe UI, Arial" font-size="14" font-weight="700">Workspace-specific Private Link for supported data-agent paths</text>
+
+  <rect x="560" y="145" width="490" height="725" rx="20" fill="#E9F0F7" stroke="#527597" stroke-width="3"/>
+  <text x="805" y="188" text-anchor="middle" fill="#173B5E" font-family="Segoe UI, Arial" font-size="25" font-weight="700">Customer VNet</text>
+  <text x="805" y="215" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="15">Private DNS, routes, and explicit egress</text>
+  <rect x="585" y="235" width="205" height="180" rx="12" fill="#FFFFFF" stroke="#9BB1C7" stroke-width="2"/>
+  <text x="687" y="270" text-anchor="middle" fill="#173B5E" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Agent runtime subnet</text>
+  <text x="687" y="302" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Delegated to Microsoft.App</text>
+  <text x="687" y="325" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">environments service</text>
+  <text x="687" y="359" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Dedicated /27 or larger;</text>
+  <text x="687" y="382" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">network injection not enabled</text>
+
+  <rect x="810" y="235" width="215" height="180" rx="12" fill="#FFFFFF" stroke="#9BB1C7" stroke-width="2"/>
+  <text x="917" y="270" text-anchor="middle" fill="#173B5E" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Private endpoint subnet</text>
+  <text x="917" y="302" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Foundry inbound + Fabric</text>
+  <text x="917" y="325" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">workspace endpoint</text>
+  <text x="917" y="359" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Search, Storage, Cosmos,</text>
+  <text x="917" y="382" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Key Vault as required</text>
+
+  <rect x="585" y="445" width="440" height="70" rx="12" fill="#FFFFFF" stroke="#9BB1C7"/>
+  <text x="805" y="475" text-anchor="middle" fill="#173B5E" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Private DNS and resolution</text>
+  <text x="805" y="497" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Test from the injected runtime and client network</text>
+  <rect x="585" y="535" width="440" height="100" rx="12" fill="#FFFFFF" stroke="#9BB1C7"/>
+  <text x="805" y="570" text-anchor="middle" fill="#173B5E" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Egress is explicit</text>
+  <text x="805" y="598" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Allow only required service endpoints</text>
+  <text x="805" y="620" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Private paths do not grant data permission</text>
+  <text x="805" y="690" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14" font-weight="700">Foundry agent -> injected subnet -></text>
+  <text x="805" y="713" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14" font-weight="700">Fabric workspace private endpoint</text>
+
+  <rect x="1070" y="145" width="510" height="725" rx="20" fill="#EEF5FB" stroke="#0B5CAB" stroke-width="3"/>
+  <text x="1325" y="188" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="25" font-weight="700">Microsoft Foundry</text>
+  <rect x="1095" y="220" width="460" height="90" rx="12" fill="#FFFFFF" stroke="#8AAECC" stroke-width="2"/>
+  <text x="1325" y="255" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Account and project</text>
+  <text x="1325" y="284" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="15">Public access off; local key auth off</text>
+
+  <rect x="1095" y="350" width="210" height="180" rx="12" fill="#0B4F8A"/>
+  <text x="1200" y="386" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Move assistant design</text>
+  <text x="1200" y="420" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="14">Model deployment required</text>
+  <text x="1200" y="445" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="14">Read-only Fabric tool</text>
+  <text x="1200" y="478" text-anchor="middle" fill="#D9ECFF" font-family="Segoe UI, Arial" font-size="13">Human review for action</text>
+  <text x="1200" y="503" text-anchor="middle" fill="#D9ECFF" font-family="Segoe UI, Arial" font-size="13">No write-capable tools</text>
+
+  <rect x="1330" y="350" width="225" height="180" rx="12" fill="#F0EBFA" stroke="#9A8BC4" stroke-width="2"/>
+  <text x="1442" y="386" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Foundry IQ</text>
+  <text x="1442" y="418" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="14">Knowledge base (planned)</text>
+  <text x="1442" y="444" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="14">Agentic retrieval + citations</text>
+  <text x="1442" y="475" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="13">Approved docs / ontology source</text>
+  <text x="1442" y="501" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="13">Fabric ontology is preview + OBO</text>
+
+  <rect x="1095" y="560" width="460" height="155" rx="12" fill="#FFFFFF" stroke="#8AAECC" stroke-width="2"/>
+  <text x="1325" y="595" text-anchor="middle" fill="#0B4F8A" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Standard Agent dependencies (not deployed)</text>
+  <text x="1325" y="628" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">BYO Storage + Cosmos DB + Foundry IQ/Search</text>
+  <text x="1325" y="653" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Key Vault, capability settings, managed identity</text>
+  <text x="1325" y="682" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Each endpoint, DNS zone, and role is separate</text>
+  <text x="1325" y="770" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14" font-weight="700">Foundry inbound PE and agent outbound</text>
+  <text x="1325" y="793" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14" font-weight="700">network injection are separate controls</text>
+
+  <rect x="1600" y="145" width="260" height="725" rx="20" fill="#EAF1F8" stroke="#9BB1C7" stroke-width="3"/>
+  <text x="1730" y="188" text-anchor="middle" fill="#173B5E" font-family="Segoe UI, Arial" font-size="23" font-weight="700">Entra + client</text>
+  <rect x="1620" y="235" width="220" height="120" rx="12" fill="#FFFFFF" stroke="#9BB1C7"/>
+  <text x="1730" y="273" text-anchor="middle" fill="#173B5E" font-family="Segoe UI, Arial" font-size="17" font-weight="700">User identity</text>
+  <text x="1730" y="304" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">MFA / Conditional Access</text>
+  <text x="1730" y="330" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Scoped app access</text>
+  <rect x="1620" y="390" width="220" height="130" rx="12" fill="#FFFFFF" stroke="#9BB1C7"/>
+  <text x="1730" y="430" text-anchor="middle" fill="#173B5E" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Approved client</text>
+  <text x="1730" y="462" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Private access to Foundry</text>
+  <text x="1730" y="488" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">No direct data-plane bypass</text>
+  <rect x="1620" y="555" width="220" height="230" rx="12" fill="#FFFFFF" stroke="#9BB1C7"/>
+  <text x="1730" y="592" text-anchor="middle" fill="#173B5E" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Verify each hop</text>
+  <text x="1640" y="628" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">• Entra user / app</text>
+  <text x="1640" y="656" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">• Foundry project role</text>
+  <text x="1640" y="684" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">• MCP connection identity</text>
+  <text x="1640" y="712" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">• Fabric item / source ACLs</text>
+  <text x="1730" y="750" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="13">Location alone is not trust.</text>
+
+  <g fill="none" stroke="#204B75" stroke-width="4" marker-end="url(#blueArrow)">
+    <path d="M790 340 H810"/>
+    <path d="M1025 380 H1060 V750 H515"/>
+    <path d="M1305 440 H1330"/>
+  </g>
+  <text x="805" y="737" text-anchor="middle" fill="#204B75" font-family="Segoe UI, Arial" font-size="13" font-weight="700">VNet-injected egress to Fabric private link</text>
+
+  <rect x="40" y="900" width="1820" height="280" rx="18" fill="#102D4E"/>
+  <text x="950" y="941" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="22" font-weight="700">Zero Trust controls: verify explicitly | least privilege | assume breach</text>
+  <text x="950" y="977" text-anchor="middle" fill="#E2ECF6" font-family="Segoe UI, Arial" font-size="16">Entra identity and consent | Fabric item/source permissions | Azure RBAC | Purview labels/DLP/audit where supported</text>
+  <text x="950" y="1010" text-anchor="middle" fill="#E2ECF6" font-family="Segoe UI, Arial" font-size="16">Private route requires VNet injection + workspace-specific Fabric PE + working DNS; Foundry inbound PE alone is not enough.</text>
+  <text x="950" y="1043" text-anchor="middle" fill="#FFE3A6" font-family="Segoe UI, Arial" font-size="15" font-weight="700">Fabric IQ semantic-model route is public-only today; Foundry IQ Fabric Ontology is preview, OBO, and needs separate path/residency review.</text>
+  <text x="950" y="1076" text-anchor="middle" fill="#E2ECF6" font-family="Segoe UI, Arial" font-size="15">Resource-group snapshot: Foundry/network foundation only; no model, injection, Standard Agent dependencies, or Fabric workspace/items.</text>
+  <text x="950" y="1109" text-anchor="middle" fill="#E2ECF6" font-family="Segoe UI, Arial" font-size="15">No new cloud resources applied. Fabric capacity, model inference, Search, Cosmos, Storage, and security licensing require cost approval.</text>
+
+  <defs>
+    <marker id="blueArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#204B75"/>
+    </marker>
+  </defs>
+</svg>

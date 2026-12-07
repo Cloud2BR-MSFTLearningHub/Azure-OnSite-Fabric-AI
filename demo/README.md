@@ -1,6 +1,6 @@
 # Fabric MCP workshop demonstration
 
-This demonstration connects to a **published Microsoft Fabric data agent MCP endpoint** or runs in synthetic mock mode for presentation rehearsal.
+This demonstration connects to a **published Microsoft Fabric data agent MCP endpoint** or runs against the included synthetic move data. The live path is read-only and requires a separately configured Fabric workspace and identity.
 
 ## Requirements
 
@@ -9,6 +9,12 @@ This demonstration connects to a **published Microsoft Fabric data agent MCP end
 - A published Fabric data agent on a supported paid capacity
 - Workspace and data-agent IDs
 - Permission to the agent and underlying data sources
+
+## Sample use case
+
+The move-exception assistant identifies records that need human review. The [synthetic CSV](data/sample_moves.csv) can be uploaded to a Fabric lakehouse and organized into Bronze, Silver, and Gold layers before building a semantic model or data agent. The rows contain no customer or operational data.
+
+Use the [Foundry agent instructions](foundry-agent-instructions.md) with a read-only agent. Do not attach tools that create, update, cancel, or dispatch records.
 
 ## Install
 
@@ -25,6 +31,12 @@ python demo/query_fabric_mcp.py --mock \
 
 Mock mode never connects to Azure or Fabric.
 
+Run the same tests used for the sample tool-selection safety checks:
+
+```bash
+python -m unittest discover -s demo
+```
+
 ## Live Fabric MCP mode
 
 ```bash
@@ -37,7 +49,9 @@ python demo/query_fabric_mcp.py \
   --question "Which moves need attention today?"
 ```
 
-The script requests a bearer token for `https://api.fabric.microsoft.com/.default`, initializes an MCP session, lists tools, and calls the first question-capable tool.
+The script requests a bearer token for `https://api.fabric.microsoft.com/.default`, initializes an MCP session, and calls a tool with a question/query/prompt input. If multiple compatible tools are exposed, select the reviewed read-only tool explicitly with `--tool-name`. It will not guess by calling the first available tool.
+
+For a Zero Trust deployment path, network limitations, and the current resource inventory, see the [Zero Trust Fabric and Foundry demo guide](../docs/zero-trust-demo.md).
 
 ## Safety
 

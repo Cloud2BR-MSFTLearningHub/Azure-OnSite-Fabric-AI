@@ -53,6 +53,7 @@ nav:
   - Ignite 2026 updates: ignite-2026.md
   - Architecture overview: reference-architecture.md
   - Security architecture: security-architecture.md
+  - Zero Trust demo: zero-trust-demo.md
   - Choose your platform: platform-selection.md
   - Fabric data and MCP: fabric-mcp.md
   - Foundry deep dive: foundry-deep-dive.md

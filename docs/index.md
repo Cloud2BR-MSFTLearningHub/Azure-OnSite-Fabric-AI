@@ -54,6 +54,14 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
     [Explore security](security-architecture.md)
 
+-   **Zero Trust demo**
+
+    ---
+
+    Build a read-only Fabric and Foundry demo with explicit identities, private paths, and tested boundaries.
+
+    [Explore the demo design](zero-trust-demo.md)
+
 -   **Fabric data and MCP**
 
     ---

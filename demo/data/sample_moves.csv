@@ -1,0 +1,5 @@
+move_id,status,destination,reason,last_milestone,scheduled_date
+M-1042,At risk,"Atlanta, GA",Destination delivery window is not confirmed,Arrived at regional hub,2026-12-07
+M-1178,At risk,"Jacksonville, FL",Carrier milestone is delayed,In transit,2026-12-07
+M-1233,At risk,"Nashville, TN",Temperature telemetry has not refreshed,Departed origin,2026-12-08
+M-1305,On track,"Charlotte, NC",Pickup and delivery windows are confirmed,Picked up,2026-12-08

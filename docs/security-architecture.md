@@ -4,9 +4,13 @@
 
 Protect an existing Fabric data foundation while enabling an approved AI agent to use it. This guide describes a **conceptual target**, not a deployed environment or a guarantee of end-to-end private connectivity. Work with the data owner, network team, identity administrator, AI platform team, and security operations before enabling a path.
 
+![Zero Trust architecture for a Fabric and Foundry AI use case](assets/images/zero-trust-fabric-foundry.png)
+
 ![Security architecture for Fabric, Foundry, MCP, and AI agents](assets/images/security-architecture.png)
 
-[Download the editable diagram](assets/images/security-architecture.svg).
+[Download the editable Zero Trust diagram](assets/images/zero-trust-fabric-foundry.svg) or [the network-focused diagram](assets/images/security-architecture.svg).
+
+For a concrete, read-only move-exception use case, current environment inventory, and Zero Trust deployment sequence, see the [Zero Trust Fabric and Foundry demo guide](zero-trust-demo.md).
 
 ## 1. Understand the boundaries
 
