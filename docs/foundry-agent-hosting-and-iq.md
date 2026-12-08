@@ -257,6 +257,103 @@ The Microsoft quickstart for [Foundry IQ hosted-agent retrieval](https://learn.m
 
 References: [What is Foundry IQ?](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq), [What is Toolbox?](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview), [Web IQ overview](https://learn.microsoft.com/en-us/web-iq/overview), and [Use Web IQ MCP](https://learn.microsoft.com/en-us/web-iq/integrations/mcp).
 
+## Fabric ontology: why the business meaning layer matters
+
+Fabric ontology is a **preview** item in **Fabric IQ**. It is a shared, machine-understandable business context layer, not a replacement for a lakehouse, warehouse, eventhouse, semantic model, or real-time engine. It defines business concepts and their relationships, then binds those definitions to supported Fabric data sources.
+
+```mermaid
+flowchart LR
+  S[Source data] --> B[Data bindings]
+  B --> E[Entity types and properties]
+  E --> R[Relationships and hierarchies]
+  R --> M[Rules and metrics]
+  M --> A[Dashboards and AI agents]
+  SM[Power BI semantic model] --> M
+  LH[Lakehouse / warehouse / eventhouse] --> B
+```
+
+| Ontology concept | Example | Why it matters |
+| --- | --- | --- |
+| Entity type | `Store`, `Product`, `Shipment`, `Refrigeration Unit` | Gives consumers a reusable business name for a concept instead of requiring them to understand source table names. |
+| Property | Store region, product cost, shipment arrival time | Connects a business characteristic to one or more source columns. |
+| Relationship | `Shipment deliversTo Store`; `Store stockedAt Product` | Makes paths and dependencies explicit for agents and graph-style questions. |
+| Metric | Net sales, gross margin, on-shelf availability | Reuses source-owned DAX measures instead of asking every agent to recreate the formula. |
+| Rule | "Below safety stock" or "temperature exception" | Gives business logic a shared definition and reduces duplicated natural-language instructions. |
+| Namespace / hierarchy / inheritance | Retail > Frozen Product > Perishable Product | Organizes domain ownership and avoids repeating common concepts. |
+| Data binding | Entity property maps to a lakehouse, warehouse, eventhouse, SQL, or semantic-model column | Keeps data in its owning system while ontology supplies meaning and source mappings. |
+
+Ontology is important because it prevents three common failures:
+
+1. **Every agent sees a different vocabulary.** A prompt can call the same data "net revenue," "sales," or "income," while an ontology points consumers to the governed metric and source.
+2. **Relationships remain implicit.** Tables can contain keys, but only a reviewed model explains that a shipment reaches a store, a refrigeration unit operates in that store, or a product is stocked there.
+3. **Business rules become prompt duplication.** Rules such as safety stock, temperature exception, or an approval threshold can exist once in an ontology and remain available to supported experiences rather than being copied into many agent instructions.
+
+Ontology is not automatically a knowledge graph instance database. It stores and serves definitions and bindings. Graph execution is an optional preview layer for relationship paths such as reachability, dependencies, or shortest paths. It does not materialize instance data by default. Routine aggregation, lookup, and metric work should continue to execute against the appropriate bound source.
+
+### Ontology versus semantic model versus Foundry IQ
+
+| Layer | Primary responsibility | Does not mean |
+| --- | --- | --- |
+| **Lakehouse / warehouse / eventhouse** | Stores and processes enterprise data. | No shared business concept or agent context by itself. |
+| **Power BI semantic model** | Defines a logical data domain, relationships, measures, and queryable data for analytics. | It is not necessarily a cross-domain entity and relationship ontology. |
+| **Fabric ontology** | Adds entity types, relationships, rules, metrics, namespaces, hierarchies, source bindings, and versioned business context. | It does not copy and replace all source data or automatically enforce every downstream permission. |
+| **Foundry IQ knowledge base** | Plans and retrieves grounded answers across configured indexes and remote sources. | It is not the ontology model itself. |
+| **Fabric Ontology knowledge source for Foundry IQ** | Uses live ontology context and bound Fabric data as an agentic retrieval source with OBO query-time permissions. | It is public preview and may process/query outside some assumptions; review cross-region, tenant, residency, and licensing boundaries. |
+
+Generate an ontology from a Power BI semantic model when existing tables, relationships, and DAX measures already express the business domain. Microsoft creates entity types, properties, bindings, relationship types, and metrics from the semantic model. The designer must still review keys, time-series bindings, relationship bindings, names, and completeness.
+
+### Preview status and migration
+
+- Ontology is preview. Review preview terms, known issues, tenant settings, tenant/region support, capacity/licensing, and the [Fabric ontology overview](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview).
+- The old ontology experience retires January 31, 2027. Do not add new old-experience instances. Existing customers should use the new experience and create a copy/migration review rather than assuming a copy updates downstream agents or dashboards automatically.
+- Reconnect downstream agents, dashboards, and integrations to the new item after migration. Recreate preview rules and Activator alerts as needed.
+- Named versions let owners create checkpoints and restore a known ontology definition. A restore changes the ontology definition; downstream source permissions and live data remain separate.
+- Microsoft supports importing/exporting selected RDF, Turtle, and OWL definitions. Review automatically adjusted or unsupported elements rather than assuming a lossless migration.
+
+## Step-by-step: create an ontology from a semantic model
+
+1. Enable **Users can create ontology (preview) items** and **Users can create Fabric items** in the Fabric tenant settings. A Fabric administrator should approve preview enablement.
+2. Place the Gold semantic model or synthetic sales model in a Fabric workspace with an approved Fabric capacity.
+3. Confirm the model owner has both Read and Build permissions on every source semantic model. Permission to open the workspace does not automatically grant this.
+4. Open the semantic model, or use its actions menu, and select **Generate Ontology**.
+5. Enter a clear ontology name and location. Keep one ontology name per business domain until the design has stabilized.
+6. Review generated entity types and properties. Confirm every entity has a defensible business key, especially for multi-key scenarios.
+7. Review relationships. Confirm join keys, cardinality, and direction match the source model and the business meaning.
+8. Review metrics. The ontology carries source-owned DAX measures as metrics; do not claim that the ontology owns or rewrites the DAX.
+9. Add or review time-series bindings for event or telemetry data.
+10. Rename concepts to the approved business vocabulary. Add descriptions, namespaces, hierarchies, shared properties, and inheritance only when they improve reuse.
+11. Bind rules only after a business owner approves the natural-language statement and the underlying conditions.
+12. Open **Ontology agent** in Act mode if the tenant supports it. Ask it to propose, not silently apply, additional semantic models or relationships.
+13. Review every proposed addition for duplicate entities, wrong source bindings, invented metrics, and unintended cross-domain joins.
+14. Test known-answer questions, negative questions, missing relationships, denied users, and ambiguous business terms.
+15. Publish a named version after review. Reconnect agents and dashboards, and retain source DAX/semantic-model tests.
+
+Use the Microsoft [Lakeshore Retail ontology tutorial](https://learn.microsoft.com/en-us/fabric/iq/ontology/tutorial-0-introduction) for a complete lakehouse, eventhouse, and semantic-model example.
+
+## Step-by-step: connect ontology to Foundry IQ
+
+Use this path only after both preview approval and the same-Microsoft-tenant requirement are confirmed.
+
+1. Create the Fabric ontology item and a bound Fabric workspace.
+2. Create or reuse a Foundry IQ/Azure AI Search service in a region that supports agentic retrieval.
+3. Confirm the Foundry IQ service and Fabric workspace are in the same Microsoft Entra tenant.
+4. Configure keyless/RBAC access or an approved API key for knowledge-source administration.
+5. Create a `fabricOntology` knowledge source with the Fabric workspace ID and ontology ID.
+6. Add the knowledge source to a Foundry IQ knowledge base.
+7. Use `low` or `medium` retrieval reasoning effort. The Fabric ontology knowledge source does not support `minimal`.
+8. When retrieving, pass the end-user access token through the documented `x-ms-user-identity` or preview OBO mechanism. The source uses an end-user token to query Fabric at retrieval time.
+9. Grant only the source and ontology permissions required for the signed-in user. Do not assume the service principal or knowledge-base identity grants data access.
+10. Test allowed and denied users, RLS/CLS, missing sources, cross-region behavior, citations, blank answers, and audit records.
+
+Do not present live OBO retrieval as an authorization guarantee. Workspace/item permissions and bound source controls remain separate. For private-only designs, confirm current tenant, region, network, public-preview, and processing support rather than assuming private networking applies to every Fabric/Foundry IQ path.
+
+References:
+
+- [What is ontology in Fabric?](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview)
+- [Generate ontology from semantic models](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-generate-from-semantic-models)
+- [Ontology tutorial](https://learn.microsoft.com/en-us/fabric/iq/ontology/tutorial-0-introduction)
+- [Fabric Ontology knowledge source for Foundry IQ](https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-fabric-ontology)
+
 ## PTU sizing and model updates
 
 Provisioned Throughput Units (PTUs) reserve predictable model capacity. Start with the **Foundry capacity calculator** and then validate the deployment under representative traffic. The workload's model, deployment type, context, cache hit rate, output volume, image work, scale increment, region, and latency target determine the result.

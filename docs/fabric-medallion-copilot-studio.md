@@ -176,17 +176,40 @@ The report is a validation baseline, not proof that the agent has the same effec
 
 ## Step 6: Add Fabric ontology only when needed
 
-Fabric ontology is a preview capability and should be enabled only when entity and relationship context provides value.
+Fabric ontology is a **preview** item in Fabric IQ. It provides a shared business vocabulary and relationship model over enterprise data. It is not a replacement for the lakehouse, warehouse, eventhouse, Power BI semantic model, or a general-purpose query engine.
 
-1. Confirm tenant eligibility, region, licensing, privacy, and preview terms.
-2. Open the supported Fabric IQ or ontology experience.
-3. Define entities, properties, relationships, rules, and metrics.
-4. Bind the ontology to supported live or curated sources.
-5. Validate live identity/OBO behavior and source permissions.
-6. Test denied entities and fields.
-7. Record the network and processing limitations.
+```mermaid
+flowchart LR
+  LH[Lakehouse / warehouse / eventhouse] --> B[Ontology data bindings]
+  SM[Power BI semantic model and DAX] --> B
+  B --> E[Entity types and properties]
+  E --> R[Relationships and rules]
+  R --> M[Metrics and business context]
+  M --> A[Fabric and Foundry agents]
+```
 
-Do not enable ontology merely to complete the diagram. It is separate from RLS and separate from Foundry IQ.
+Use ontology when separate systems describe customers, products, stores, orders, shipments, assets, or sites differently and a shared business context improves agent and dashboard answers. Do not enable it merely to complete an architecture diagram.
+
+1. A Fabric administrator enables **Users can create ontology (preview) items** and **Users can create Fabric items** only after preview, license, tenant, and data-processing approval.
+2. Confirm the workspace uses an approved Fabric capacity and that the data source owners approve the proposed bindings.
+3. Create a Gold semantic model and approved lakehouse/warehouse or eventhouse sources.
+4. Open the semantic model, select its actions or ribbon, and choose **Generate Ontology**. The ontology is generated from the model's tables, columns, relationships, calculated columns, and DAX measures.
+5. Review all generated entity types, properties, keys, relationships, bindings, and metrics. Generation is not a final data or business-definition review.
+6. Add time-series bindings, friendly names, namespaces, hierarchies, shared properties, or inheritance only when the business model needs them.
+7. Define rules only after the business owner validates the natural-language logic.
+8. Test known questions, denied fields, missing relationships, RLS/OLS/CLS, and cross-domain joins.
+9. Publish a named ontology version after owner review.
+10. For a [Fabric Ontology knowledge source in Foundry IQ](https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-fabric-ontology), require same-tenant Fabric/Foundry IQ resources and an end-user OBO token at retrieval time. Test that access.
+
+Ontology is separate from RLS and separate from Foundry IQ:
+
+- RLS/CLS/OLS is enforced through the actual bound source and effective identity.
+- Fabric ontology provides business meaning and live source bindings; it does not grant workspace or data access.
+- Foundry IQ retrieves information through a knowledge base; its Fabric Ontology source is a public-preview live OBO integration.
+- Graph is an optional preview execution layer for relationship paths. It does not materialize every ontology instance automatically.
+- The old ontology experience retires January 31, 2027. Create and maintain the new experience, not a new old-experience item.
+
+Review [What is ontology?](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview), [generate ontology from a semantic model](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-generate-from-semantic-models), and [the Lakeshore Retail tutorial](https://learn.microsoft.com/en-us/fabric/iq/ontology/tutorial-0-introduction).
 
 ## Step 7: Publish the Fabric data agent
 
