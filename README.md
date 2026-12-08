@@ -102,7 +102,7 @@ The Terraform profile has been applied to the demo resource group in the connect
 | Azure AI Search Basic | East US | Public access and local authentication are disabled; private endpoint approved. East US 2 lacked capacity during provisioning, so Search was deployed in East US while its private endpoint remains in the VNet region. |
 | Azure Cosmos DB for NoSQL | East US 2 | Serverless; public access and local authentication are disabled; private endpoint approved. |
 | Azure Key Vault | East US 2 | Azure RBAC, purge protection, and public access disabled; private endpoint approved. |
-| Microsoft Fabric capacity F16 | Opt-in | Terraform and Bicep templates create an F16 capacity only; the workspace, medallion, semantic model, RLS, ontology, and data agent remain tenant/Fabric configuration steps. |
+| Microsoft Fabric capacity F16 | Opt-in; not yet deployed | Terraform and Bicep templates support F16, but the tenant is not currently recognized by Microsoft Fabric. The workspace, medallion, semantic model, RLS, ontology, and data agent remain tenant/Fabric configuration steps. |
 | Private networking | Global DNS zones linked to the East US 2 VNet | All five private endpoints report `Succeeded`/`Approved`; all seven private DNS links report `Completed`. |
 
 This is a provisioned foundation, not a fully connected agent demo. There is no model deployment, Foundry agent/capability host, Search knowledge base, or resource connection yet. Fabric capacity, workspaces, data agents, semantic models, and Fabric IQ items are SaaS/tenant configuration and are not provisioned here. Do not treat the target architecture above as proof these integrations are live.

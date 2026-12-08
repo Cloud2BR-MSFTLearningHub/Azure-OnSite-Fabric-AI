@@ -37,6 +37,10 @@ The architecture follows these boundaries:
 
 Confirm regional availability and licensing before creation. F16 capacity and Copilot Studio, Foundry, Fabric, Search, Storage, or model usage can incur charges.
 
+## Current environment status
+
+The Azure subscription has `Microsoft.Fabric` registered and the resource templates can preview F16. F16 creation is currently blocked because the Microsoft Fabric tenant is not recognized until Fabric is activated for the tenant. Complete tenant signup and capacity-eligibility checks before running `-Apply`. The existing Azure foundation and private Agent dependencies are deployed; no F16 capacity, Fabric workspace, medallion items, semantic model, ontology, or data agent is currently deployed.
+
 ## Step 1: Create or preview the F16 capacity
 
 The repository wrapper supports an F16 Fabric capacity preview.

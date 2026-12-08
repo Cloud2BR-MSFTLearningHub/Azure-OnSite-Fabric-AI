@@ -28,6 +28,10 @@ The wrapper uses the current Entra user's object ID as the capacity administrato
 
 The ARM templates do **not** create Fabric workspaces, lakehouses, warehouses, medallion items, semantic models, RLS rules, ontology items, or data-agent endpoints. Those require tenant/Fabric experiences, APIs, capacity assignment, workspace roles, and service-specific configuration after the F16 capacity exists. The medallion architecture is the data-organization and semantic-model design that must be built in Fabric; it is not deployed by Azure Resource Manager.
 
+### Current deployment status
+
+The Azure subscription has the `Microsoft.Fabric` resource provider registered. F16 deployment was attempted in `rg-fabric-ai-foundry`, but Azure returned that the current Fabric tenant is not recognized and requires Microsoft Fabric tenant signup/activation. The F16 capacity is therefore not currently deployed. Existing Foundry, VNet, private endpoint/DNS, Search, Storage, Cosmos DB, and Key Vault resources remain deployed and Terraform reports no drift.
+
 The optional profile is **not enabled by default** because Azure AI Search Basic, private endpoints, Cosmos DB usage, storage, and Key Vault can incur recurring charges. It creates private resource foundations; it does not connect them to the existing Foundry project, create capability hosts/connections, deploy a model, or enable agent network injection. Foundry capability hosts are immutable after creation, and standard setup can affect agent data storage; review the [Standard Agent setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup) and [capability host constraints](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/capability-hosts) before wiring resources to a project.
 
 Azure AI Search is placed in `eastus` by default, independently of the Foundry/network region (`eastus2` by default), so it can be moved if a region lacks capacity. Its private endpoint remains in the VNet region. Override the Search location with `-AgentSearchLocation` when using the deployment wrapper.
@@ -64,6 +68,7 @@ The agent subnet is only network groundwork. The Foundry account's public access
 
 - Azure CLI and an authenticated identity with permission to deploy the account, project, network, private DNS, and private endpoint.
 - An Azure subscription with Microsoft.CognitiveServices and Microsoft.Network registered.
+- If using Fabric capacity, register `Microsoft.Fabric` and activate Microsoft Fabric for the tenant.
 - For Terraform: Terraform 1.5 or later; provider plugins are installed by `terraform init`.
 - For Bicep: Azure CLI's Bicep integration.
 - A non-overlapping VNet address range and a Foundry-supported region. The default region is `eastus2`; verify current service availability and policy in the target subscription.
