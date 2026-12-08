@@ -176,12 +176,19 @@ The repository scripts and API runs created and verified:
 | Lakehouses | `Bronze`, `Silver`, and `Gold` |
 | Gold Delta tables | `BronzeMoveEvents`, `SilverMoveEvents`, and `GoldMoveSummary` |
 | Direct Lake semantic model | `FabricAIMedallionSemanticModel` |
+| Executive report | `Fabric Move Exception Report`, connected to the live Direct Lake semantic model |
 | Notebook and Environment | `Fabric AI Medallion ML` attached to `Fabric AI Environment` and Gold lakehouse for Spark execution |
 | ML experiment/model | `MoveExceptionExperiment` and `IsolationForest` |
 | Foundry model | `gpt41mini-demo`, `gpt-4.1-mini`, Running |
 | Data Agent | `FabricAIMedallionDataAgent`, staging definition and published description updated |
 
-Power BI report creation is not completed by a generic empty Report API call. Use the repository [report specification](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/powerbi/report-spec.json), [DAX measures](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/powerbi/measures.dax), and [RLS roles](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/powerbi/rls-roles.dax) to create the live Direct Lake report from `FabricAIMedallionSemanticModel`.
+The live `Fabric Move Exception Report` is connected to `FabricAIMedallionSemanticModel`. Repeat the Fabric workspace, lakehouse, semantic-model, and report provisioning with:
+
+```powershell
+.\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricDemo -Apply
+```
+
+The script is idempotent and reads or creates the named Fabric artifacts. Repository source specifications are stored in [report-spec.json](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/powerbi/report-spec.json), [measures.dax](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/powerbi/measures.dax), and [rls-roles.dax](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/powerbi/rls-roles.dax). Semantic-model measures and RLS require tenant-level XMLA/semantic-model configuration or the approved Fabric UI; the files document the intended model and access rules but do not replace a live DAX/RLS deployment.
 
 ### Purview account and Fabric DLP policy
 

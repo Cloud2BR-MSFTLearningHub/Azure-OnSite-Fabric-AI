@@ -46,6 +46,12 @@ After reviewing the preview, add `-Apply` to create the resource group and deplo
 
 Optional switches include `-IncludeAgentDependencies`, `-IncludeFabricCapacity`, `-IncludeFabricWorkspace`, `-IncludeFoundryModel`, `-IncludeFoundryAgent`, and `-IncludePurview`. See the [Terraform deployment README](terraform-infrastructure/README.md) for direct Terraform commands and state guidance.
 
+Add `-IncludeFabricDemo` after the approved Fabric workspace exists to create or verify the lakehouses, Direct Lake semantic model, `Fabric Move Exception Report`, Data Agent, notebook, Environment, and ML items:
+
+```powershell
+.\infra\deploy.ps1 -Engine terraform -SubscriptionId $env:AZURE_SUBSCRIPTION_ID -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricDemo -FabricWorkspaceName "Fabric AI Demo" -Apply
+```
+
 To allow the active public IPv4 address of the laptop running the deployment to reach supported public endpoints, add `-IncludeClientIpAllowlist`:
 
 ```powershell
@@ -171,6 +177,7 @@ The Terraform profile has been applied to the demo resource group in the connect
 | Foundry gpt-4.1-mini deployment | Running | Deployment `gpt41mini-demo` is live in East US 2 with Global Standard capacity 1 and public network access disabled. |
 | Foundry prompt agent | Active | `FabricAIMedallionDemo` version 1 uses `gpt41mini-demo`, Responses protocol, and a managed agent instance identity. A live test completed. |
 | Fabric semantic model | Live | `FabricAIMedallionSemanticModel` is a Direct Lake model over the Gold `goldmovesummary` table. |
+| Fabric report | Live | `Fabric Move Exception Report` is connected to `FabricAIMedallionSemanticModel` and uses the repository report specification. |
 | Fabric Data Agent | Published | `FabricAIMedallionDataAgent` has a staging/Gold semantic-model source definition and published description. |
 | Purview | Live account | `pv-4de67ff8b9f58` is provisioned with public network disabled. Fabric DLP policy activation remains a Purview-portal tenant step. |
 | Private networking | Global DNS zones linked to the East US 2 VNet | All five private endpoints report `Succeeded`/`Approved`; all seven private DNS links report `Completed`. |

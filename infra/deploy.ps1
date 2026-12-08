@@ -42,6 +42,8 @@ param(
 
   [switch] $IncludeClientIpAllowlist,
 
+  [switch] $IncludeFabricDemo,
+
   [string] $ClientIpAddress,
 
   [switch] $Apply
@@ -424,6 +426,12 @@ try {
     & (Join-Path $PSScriptRoot 'create-foundry-agent.ps1') `
       -SubscriptionId $SubscriptionId `
       -ResourceGroupName $ResourceGroupName
+  }
+
+  if ($Apply -and $IncludeFabricDemo.IsPresent) {
+    & (Join-Path $PSScriptRoot 'create-fabric-demo.ps1') `
+      -SubscriptionId $SubscriptionId `
+      -WorkspaceName $(if ([string]::IsNullOrWhiteSpace($FabricWorkspaceName)) { 'Fabric AI Demo' } else { $FabricWorkspaceName })
   }
 
   if ($Apply -and $IncludeClientIpAllowlist.IsPresent) {

@@ -102,7 +102,7 @@ else {
     description = 'Direct Lake semantic model for the synthetic Gold move-exception data'
     creationPayload = @{ oneLakeTables = @($goldTableUrl) }
   } | ConvertTo-Json -Compress -Depth 8
-  $semanticOperation = Invoke-WebRequest -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/semanticModels" -Headers $headers -Method Post -Body $semanticBody
+  $semanticOperation = Invoke-WebRequest -UseBasicParsing -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/semanticModels" -Headers $headers -Method Post -Body $semanticBody
   $operationId = $semanticOperation.Headers.'x-ms-operation-id'
   if ($operationId) {
     do {
@@ -119,6 +119,42 @@ else {
     throw 'Semantic model provisioning completed but the item was not found.'
   }
   Write-Host "Created: $($semanticModel.displayName) (SemanticModel)"
+}
+
+$reports = @($items.value | Where-Object { $_.type -eq 'Report' })
+$report = $reports | Where-Object { $_.displayName -eq 'Fabric Move Exception Report' } | Select-Object -First 1
+if ($report) {
+  Write-Host "Exists: $($report.displayName) (Report)"
+}
+else {
+  $reportBody = @{
+    displayName = 'Fabric Move Exception Report'
+    description = 'Executive Direct Lake report for the synthetic Gold move-exception semantic model'
+    creationPayload = @{
+      semanticModelReference = @{
+        referenceType = 'ById'
+        itemId = $semanticModel.id
+        workspaceId = $workspaceId
+      }
+    }
+  } | ConvertTo-Json -Compress -Depth 8
+  $reportOperation = Invoke-WebRequest -UseBasicParsing -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/reports" -Headers $headers -Method Post -Body $reportBody
+  $operationId = $reportOperation.Headers.'x-ms-operation-id'
+  if ($operationId) {
+    do {
+      Start-Sleep -Seconds 20
+      $operation = Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/operations/$operationId" -Headers $headers -Method Get
+    } while ($operation.status -in @('NotStarted', 'Running'))
+    if ($operation.status -ne 'Succeeded') {
+      throw "Report provisioning failed: $($operation.error.message)"
+    }
+  }
+  $items = Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/items" -Headers $headers -Method Get
+  $report = @($items.value | Where-Object { $_.type -eq 'Report' -and $_.displayName -eq 'Fabric Move Exception Report' } | Select-Object -First 1)[0]
+  if (-not $report) {
+    throw 'Report provisioning completed but the item was not found.'
+  }
+  Write-Host "Created: $($report.displayName) (Report)"
 }
 
 $dataAgents = @($items.value | Where-Object { $_.type -eq 'DataAgent' })
@@ -245,7 +281,7 @@ if ($RunNotebook) {
     }
   } | ConvertTo-Json -Compress -Depth 8
 
-  $runResponse = Invoke-WebRequest -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/notebooks/$($notebook.id)/jobs/execute/instances?beta=false&jobType=RunNotebook" -Headers $headers -Method Post -Body $runBody
+  $runResponse = Invoke-WebRequest -UseBasicParsing -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/notebooks/$($notebook.id)/jobs/execute/instances?beta=false&jobType=RunNotebook" -Headers $headers -Method Post -Body $runBody
   $jobId = $runResponse.Headers.'x-ms-job-id'
   Write-Output "Started notebook job: $jobId"
 
