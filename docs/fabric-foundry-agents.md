@@ -178,7 +178,7 @@ Developers can build a declarative **prompt agent** or use a **hosted agent** wh
 
 ### Foundry Autopilot code samples
 
-An Autopilot is a hosted-agent blueprint whose approved instances have an agent identity and an agent user account. Explore Microsoft's Python examples, including Teams Hello World and Foundry Toolbox, in the [Autopilot code samples and deployment guide](foundry-autopilot-samples.md). Deployment, Microsoft 365 publication, administrator approval, and Teams instance creation are separate steps.
+An Autopilot is a hosted-agent blueprint whose approved instances have an agent identity and an agent user account. Explore the Microsoft Learn C# and Python quickstart samples, plus Teams Hello World and Foundry Toolbox, in the [Autopilot code samples and deployment guide](foundry-autopilot-samples.md). Deployment, Microsoft 365 publication, administrator approval, and Teams instance creation are separate steps.
 
 ### Managed compute for hosted agents
 

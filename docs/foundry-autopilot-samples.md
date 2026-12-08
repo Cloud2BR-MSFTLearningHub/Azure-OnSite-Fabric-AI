@@ -10,6 +10,48 @@ flowchart LR
   A --> T[Teams instance]
 ```
 
+## Microsoft Learn quickstart: choose C# or Python
+
+The [Build your first autopilot quickstart](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/agent-365#choose-a-code-sample) uses either of these equivalent language choices:
+
+| Quickstart sample | Where to start | What to customize |
+| --- | --- | --- |
+| **C#** | [Foundry Autopilot agent for C#](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/csharp/foundry-autopilot-agent) | Agent instructions and tool manifest in the sample's `src` directory. |
+| **Python** | [Foundry Autopilot agent for Python](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/foundry-autopilot-agent) | Agent instructions, tool manifest, and the sample's Foundry Toolbox configuration. |
+
+Both samples include code, infrastructure, and scripts to build a containerized hosted agent and publish its blueprint. Choose your team's language and follow **that sample's** README. These are different samples from the direct-code Python Hello World walkthrough below: do not mix their deployment commands, hooks, requirements, or cleanup instructions.
+
+### Prerequisites and ownership
+
+- **Tenant and licenses:** Enroll in [Frontier](https://learn.microsoft.com/en-us/microsoft-agent-365/frontier), accept the Agent 365 terms, and verify an available Agent 365 Frontier seat before hiring. The quickstart describes a 25-seat preview subscription for eligible enrolled tenants and one seat per instance. The Frontier enrollment page and quickstart describe qualifying licenses differently, so have an administrator confirm current tenant eligibility and seat availability.
+- **Tools and region:** Install Azure CLI, Azure Developer CLI, and Docker with its engine running. Check each sample's language prerequisites and use a [region supporting hosted agents](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents#region-availability), model availability, and quota.
+- **Azure permissions:** The quickstart specifies Owner, or Contributor plus Role Based Access Control Administrator, at resource-group scope for provisioning and role assignments; Foundry User at project scope and registry push permissions for building; and Foundry User for publishing. The sample READMEs can specify broader access, so confirm the actual template and effective permissions before deployment.
+- **Microsoft 365 permissions:** A Global Administrator or AI Administrator approves the blueprint. A user must be included in the administrator's hiring scope to create an instance. A published blueprint is not yet an approved or hired agent.
+
+### Provision, approve, and hire
+
+1. Obtain the [Foundry samples repository](https://github.com/microsoft-foundry/foundry-samples) and open **either** `samples\csharp\foundry-autopilot-agent` **or** `samples\python\foundry-autopilot-agent` in a terminal. Read its `azure.yaml`, infrastructure, scripts, tool permissions, and README before running anything.
+2. Authenticate both CLIs and preview the planned infrastructure:
+
+    ```powershell
+    az login --tenant <tenant-id>
+    azd auth login --tenant <tenant-id>
+    azd provision --preview
+    ```
+
+    Replace `<tenant-id>` with the intended tenant. Confirm the subscription, region, resource group, costs, and role assignments. The quickstart's provisioning also runs hooks that build and publish the blueprint; a preview of infrastructure is not a substitute for reviewing those scripts and their side effects.
+3. If approved, run `azd provision` from that sample folder. The quickstart describes provisioning a Foundry account and project, model deployment, container registry, Application Insights, Log Analytics, and role assignments, followed by building the agent image and submitting publication. Check the sample's current templates for additional resources and costs. Run `azd env get-values` to inspect deployment identifiers; treat environment output as potentially sensitive.
+4. An administrator opens the [Microsoft 365 admin center requests](https://admin.cloud.microsoft/?#/agents/all/requested), selects the pending blueprint, reviews the publish audience and hiring scope, applies a policy template, reviews requested permissions and grants consent, then publishes. Confirm the blueprint is **Available** in the registry. Consent to a tool's permissions does not itself grant access to a team's data.
+5. A user in the hiring scope opens Teams **Apps > Agents for your team**, selects the blueprint, and creates an instance with a name, alias, domain, and manager. Creation is asynchronous. Each instance has its own agent identity and agent user account, consumes a seat, and should be tested with only approved access and synthetic data.
+
+If publication or hiring fails, check tenant enrollment, free seats, administrator approval, hiring scope, registry push permissions, Docker, and region support. Azure resources may remain after a partial failure; inspect them rather than retrying blindly. Do not run `azd down` on shared environments such as `rg-fabric-ai-foundry`: it can remove resources. Deleting Azure resources also does not retire already-hired instances or the blueprint.
+
+### What publishing means
+
+The quickstart's [publish API](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/agent-365#the-publish-api) uses `publishAsAutopilot: true` and `publishScope: "Tenant"` to submit a tenant blueprint, along with required display and developer metadata. This is different from publishing a regular agent to an agent store. The sample scripts handle the call; for custom automation, follow the current preview API schema and never store tokens or secrets in publication metadata.
+
+The blueprint defines the code and available capabilities; each approved instance has separate identity and access. An agent version updates runtime behavior, while publishing manages the blueprint and user-facing metadata. Review versions, consent, policies, and downstream authorization separately. This workflow does not automatically grant Fabric access or configure Purview end-user attribution.
+
 ## Choose an official Python sample
 
 | Sample | What it demonstrates |
