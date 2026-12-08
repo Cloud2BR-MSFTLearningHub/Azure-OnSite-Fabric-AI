@@ -189,7 +189,11 @@ The Terraform profile has been applied to the demo resource group in the connect
 
 ![Live current Foundry model deployments](docs/assets/images/foundry-current-model-deployments.png)
 
-[Watch the holistic infrastructure walkthrough](docs/assets/videos/foundry-live-deployments-guide.webm) | [Replay script](docs/assets/videos/foundry-live-deployments-guide.py)
+<video controls preload="metadata" width="100%">
+  <source src="./docs/assets/videos/foundry-live-deployments-guide.webm" type="video/webm">
+</video>
+
+[Open the holistic walkthrough](docs/assets/videos/foundry-live-deployments-guide.webm) | [Replay script](docs/assets/videos/foundry-live-deployments-guide.py)
 
 This is a working foundation with live Azure dependencies, an F16 capacity/workspace, Fabric demo items, and live `gpt6luna-demo` and `text-embedding-3-large` model deployments. Semantic models/reports, Fabric data agents, ontology, Purview policies, Foundry agents/tool connections, Copilot Studio, and Fabric IQ/Foundry IQ knowledge bases remain tenant or service configuration. Do not treat the target architecture above as proof these remaining integrations are live.
 

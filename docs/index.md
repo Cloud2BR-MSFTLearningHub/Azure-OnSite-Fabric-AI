@@ -8,6 +8,14 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
 </div>
 
+## Holistic demo walkthrough
+
+<video controls preload="metadata" width="100%">
+  <source src="assets/videos/foundry-live-deployments-guide.webm" type="video/webm">
+</video>
+
+The walkthrough covers the trusted-data architecture, Fabric medallion demo, private security boundaries, Azure and SaaS resource inventory, and the Terraform teardown.
+
 ## Follow the data, choose the experience
 
 ![Enterprise data to intelligent AI agents](assets/images/enterprise-data-to-ai-agents.png)
