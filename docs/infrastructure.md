@@ -100,6 +100,13 @@ Use the same `-IncludeAgentDependencies` option with `-Engine terraform`. Omit i
 
 Use the equivalent Terraform path with `-Engine terraform`. The wrapper checks the selected subscription, creates the resource group only when it is absent, and passes the subscription ID in memory to Terraform. The ID is not embedded in either template or committed configuration. On Windows, the wrapper keeps Terraform state outside the clone at `%LOCALAPPDATA%\TerraformState\Azure-OnSite-Fabric-AI\terraform.tfstate`, so deleting or recloning the repository does not discard the deployed-resource state. Keep this local state protected and backed up; do not publish state or plan files. For a shared team deployment, configure a secured remote state backend instead.
 
+The deployment wrapper also:
+
+- Registers the required Azure resource providers during `-Apply`; preview mode does not change provider registration.
+- Registers `Microsoft.Fabric` automatically when `-IncludeFabricCapacity` is used.
+- Prevents `-Engine bicep -Apply` from targeting a resource group already managed by this repository's Terraform local state.
+- For `-IncludeFabricCapacity`, asks Azure AD for the signed-in user's object ID in Bicep mode; Terraform uses the provider identity or the optional `-FabricCapacityAdminMember` value.
+
 The existing resource group's location and tags are not modified. The `-Location` value is used for resources created by this deployment and for a resource group only when the wrapper creates it. Change the default address prefixes before deployment if they overlap an existing network. The wrapper's default behavior is preview-only; `-Apply` is the explicit deployment switch.
 
 ## Bicep demo approach

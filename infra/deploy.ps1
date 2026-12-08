@@ -44,6 +44,28 @@ function Invoke-CheckedCommand {
   }
 }
 
+function Register-ProviderIfNeeded {
+  param(
+    [Parameter(Mandatory)]
+    [string] $Namespace
+  )
+
+  $registrationState = & $azPath provider show --namespace $Namespace --subscription $SubscriptionId --query registrationState --output tsv
+  if ($LASTEXITCODE -ne 0) {
+    throw "Unable to inspect resource provider '$Namespace'."
+  }
+  if ($registrationState -ne 'Registered') {
+    Write-Output "Registering resource provider '$Namespace'..."
+    Invoke-CheckedCommand -Command $azPath -Arguments @(
+      'provider', 'register',
+      '--namespace', $Namespace,
+      '--subscription', $SubscriptionId,
+      '--wait',
+      '--output', 'none'
+    )
+  }
+}
+
 if ([string]::IsNullOrWhiteSpace($SubscriptionId)) {
   throw 'Set AZURE_SUBSCRIPTION_ID or pass -SubscriptionId. The subscription ID is not stored in this repository.'
 }
@@ -69,10 +91,17 @@ try {
     throw 'Azure CLI returned a different subscription than the one requested.'
   }
 
-  if ($IncludeFabricCapacity.IsPresent -and [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
-    $FabricCapacityAdminMember = & $azPath ad signed-in-user show --query id --output tsv 2>$null
-    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
-      throw 'Fabric capacity creation requires an Entra user or service-principal object ID. Pass -FabricCapacityAdminMember explicitly.'
+  if ($Apply) {
+    Register-ProviderIfNeeded -Namespace 'Microsoft.CognitiveServices'
+    Register-ProviderIfNeeded -Namespace 'Microsoft.Network'
+    if ($IncludeAgentDependencies.IsPresent) {
+      Register-ProviderIfNeeded -Namespace 'Microsoft.Storage'
+      Register-ProviderIfNeeded -Namespace 'Microsoft.Search'
+      Register-ProviderIfNeeded -Namespace 'Microsoft.DocumentDB'
+      Register-ProviderIfNeeded -Namespace 'Microsoft.KeyVault'
+    }
+    if ($IncludeFabricCapacity.IsPresent) {
+      Register-ProviderIfNeeded -Namespace 'Microsoft.Fabric'
     }
   }
 
@@ -98,6 +127,22 @@ try {
   }
 
   if ($Engine -eq 'bicep') {
+    if ($IncludeFabricCapacity.IsPresent -and [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
+      $FabricCapacityAdminMember = & $azPath ad signed-in-user show --query id --output tsv 2>$null
+      if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
+        throw 'Fabric capacity creation requires an Entra user or service-principal object ID. Pass -FabricCapacityAdminMember explicitly.'
+      }
+    }
+
+    if ($Apply) {
+      $stateDirectory = Join-Path $env:LOCALAPPDATA 'TerraformState\Azure-OnSite-Fabric-AI'
+      $statePath = Join-Path $stateDirectory 'terraform.tfstate'
+      if ((Test-Path -LiteralPath $statePath) -and
+          ((Get-Content -LiteralPath $statePath -Raw) -match [regex]::Escape($ResourceGroupName))) {
+        throw "This resource group is Terraform-managed in the local state. Use -Engine terraform or a separate resource group for Bicep; the script prevented a duplicate Bicep deployment."
+      }
+    }
+
     $repositoryRoot = Split-Path $PSScriptRoot -Parent
     $template = Join-Path $repositoryRoot 'bicep-infrastructure\src\main.bicep'
     $parameters = @(
