@@ -39,7 +39,7 @@ Use these steps before choosing or changing a hosting option.
     terraform -chdir=terraform-infrastructure/src state list
     ```
 
-4. Verify the live F16 capacity in Azure Resource Manager:
+4. Verify the live configured Fabric capacity in Azure Resource Manager:
 
     ```powershell
     az resource show --resource-group rg-fabric-ai-foundry --name fabric4de67ff8b9f58 --resource-type Microsoft.Fabric/capacities

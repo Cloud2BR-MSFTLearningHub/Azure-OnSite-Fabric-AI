@@ -38,7 +38,7 @@ $headers = @{
 $workspaces = Invoke-RestMethod -Uri 'https://api.fabric.microsoft.com/v1/workspaces' -Headers $headers -Method Get
 $workspace = @($workspaces.value | Where-Object { $_.displayName -eq $WorkspaceName } | Select-Object -First 1)
 if ($workspace.Count -eq 0) {
-  throw "Fabric workspace '$WorkspaceName' was not found. Create and assign the F16 capacity first."
+  throw "Fabric workspace '$WorkspaceName' was not found. Create and assign the selected Fabric capacity first."
 }
 $workspaceId = $workspace[0].id
 Write-Output "Using workspace '$WorkspaceName' [$workspaceId]."

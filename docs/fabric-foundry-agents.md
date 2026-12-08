@@ -200,7 +200,7 @@ A Foundry Hosted agent is containerized custom code running on Microsoft-managed
 - **Identity:** a dedicated agent Entra identity; interactive OBO and autonomous managed-identity access are separate modes.
 - **Tools:** use the Foundry Toolbox MCP endpoint for Foundry-managed tools and approved downstream services.
 
-Managed compute is not F16 Fabric capacity and is not the same as BYO or Microsoft-managed VNet network injection. It is a separate hosted-agent runtime boundary.
+Managed compute is not a Microsoft Fabric capacity and is not the same as BYO or Microsoft-managed VNet network injection. It is a separate hosted-agent runtime boundary.
 
 Use [Foundry Evals](foundry-deep-dive.md#5-foundry-evals) to measure an agent against test datasets, individual responses, multi-turn conversations, and supported production traces. Select turn- or conversation-level evaluation, combine a task-specific rubric with relevant built-in evaluators, and test authorization separately; evaluation scores do not enforce access controls.
 

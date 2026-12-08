@@ -51,9 +51,20 @@ variable "fabric_capacity_location" {
 }
 
 variable "deploy_fabric_capacity" {
-  description = "Deploy an optional Microsoft Fabric F16 capacity. This incurs Fabric capacity charges."
+  description = "Deploy an optional Microsoft Fabric capacity SKU. This incurs Fabric capacity charges."
   type        = bool
   default     = false
+}
+
+variable "fabric_capacity_sku" {
+  description = "Microsoft Fabric capacity SKU, for example F2, F4, F8, F16, F32, F64, or a currently supported higher/lower F SKU."
+  type        = string
+  default     = "F16"
+
+  validation {
+    condition     = can(regex("^F([0-9]+)$", var.fabric_capacity_sku))
+    error_message = "Fabric capacity SKU must use the F<number> format, for example F16."
+  }
 }
 
 variable "deploy_fabric_workspace" {

@@ -13,6 +13,9 @@ param(
 
   [string] $FabricCapacityLocation,
 
+  [ValidatePattern('^F[0-9]+$')]
+  [string] $FabricCapacitySku = 'F16',
+
   [string[]] $FabricCapacityLocations = @('centralus', 'eastus', 'eastus2', 'westus2', 'westus3'),
 
   [string] $VnetAddressPrefix = '10.80.0.0/16',
@@ -36,6 +39,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+
+$FabricCapacitySku = $FabricCapacitySku.ToUpperInvariant()
 
 function Invoke-CheckedCommand {
   param(
@@ -198,6 +203,7 @@ try {
       '--parameters', "location=$Location",
       '--parameters', "agentSearchLocation=$AgentSearchLocation",
       '--parameters', "fabricCapacityLocation=$FabricCapacityLocation",
+      '--parameters', "fabricCapacitySku=$FabricCapacitySku",
       '--parameters', "vnetAddressPrefix=$VnetAddressPrefix",
       '--parameters', "agentSubnetPrefix=$AgentSubnetPrefix",
       '--parameters', "privateEndpointSubnetPrefix=$PrivateEndpointSubnetPrefix",
@@ -247,19 +253,23 @@ try {
       $fabricCapacityLocationForPlan = 'eastus'
 
       if ($IncludeFabricCapacity.IsPresent) {
-        $liveCapacityLocations = & $azPath resource list `
+        $liveCapacityJson = & $azPath resource list `
           --resource-group $ResourceGroupName `
           --resource-type Microsoft.Fabric/capacities `
           --subscription $SubscriptionId `
-          --query '[].location' `
-          --output tsv
+          --query '[].{location:location,sku:sku.name}' `
+          --output json
 
         if ($LASTEXITCODE -ne 0) {
-          $liveCapacityLocations = @()
+          $liveCapacityJson = '[]'
         }
 
-        if ($liveCapacityLocations) {
-          $liveLocationDisplay = ($liveCapacityLocations | Select-Object -First 1).Trim()
+        $liveCapacityMatches = @($liveCapacityJson | ConvertFrom-Json | Where-Object {
+          ([string]$_.sku).ToUpperInvariant() -eq $FabricCapacitySku.ToUpperInvariant()
+        })
+
+        if ($liveCapacityMatches.Count -gt 0) {
+          $liveLocationDisplay = ([string]$liveCapacityMatches[0].location).Trim()
           $normalizedLiveLocation = switch ($liveLocationDisplay.ToLowerInvariant()) {
             'east us' { 'eastus' }
             'east us 2' { 'eastus2' }
@@ -271,7 +281,19 @@ try {
           $fabricCapacityLocationForPlan = $normalizedLiveLocation
         }
 
-        if ($Apply -and -not $liveCapacityLocations) {
+        if (-not [string]::IsNullOrWhiteSpace($FabricCapacityLocation)) {
+          $explicitLocation = $FabricCapacityLocation.Trim().ToLowerInvariant()
+          $fabricCapacityLocationForPlan = switch ($explicitLocation) {
+            'east us' { 'eastus' }
+            'east us 2' { 'eastus2' }
+            'central us' { 'centralus' }
+            'west us 2' { 'westus2' }
+            'west us 3' { 'westus3' }
+            default { $explicitLocation.Replace(' ', '') }
+          }
+        }
+
+        if ($Apply -and $liveCapacityMatches.Count -eq 0) {
           $candidateLocations = @($FabricCapacityLocations)
           if (-not [string]::IsNullOrWhiteSpace($FabricCapacityLocation)) {
             $candidateLocations = @($FabricCapacityLocation)
@@ -282,7 +304,7 @@ try {
               continue
             }
 
-            Write-Output "Trying Microsoft Fabric F16 in region '$candidateLocation'..."
+            Write-Output "Trying Microsoft Fabric $FabricCapacitySku in region '$candidateLocation'..."
             $candidatePlanArguments = @(
               'plan', '-input=false', "-out=$planPath",
               "-var=subscription_id=$SubscriptionId",
@@ -295,7 +317,8 @@ try {
               "-var=deploy_agent_dependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())",
               '-var=deploy_fabric_capacity=true',
               '-var=deploy_fabric_workspace=false',
-              "-var=fabric_capacity_location=$candidateLocation"
+              "-var=fabric_capacity_location=$candidateLocation",
+              "-var=fabric_capacity_sku=$FabricCapacitySku"
             )
 
             if (-not [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
@@ -321,14 +344,14 @@ try {
               if ($applyExitCode -eq 0 -or $createdCapacity) {
                 $fabricCapacityLocationForPlan = $candidateLocation
                 $capacityFallbackApplied = $true
-                Write-Output "Microsoft Fabric F16 is available in region '$candidateLocation'."
+                Write-Output "Microsoft Fabric $FabricCapacitySku is available in region '$candidateLocation'."
                 break
               }
             }
           }
 
           if (-not $capacityFallbackApplied) {
-            throw 'Microsoft Fabric F16 could not be created in the configured fallback regions. Verify regional quota and tenant eligibility, then retry with -FabricCapacityLocation.'
+            throw "Microsoft Fabric $FabricCapacitySku could not be created in the configured fallback regions. Verify regional quota, SKU support, and tenant eligibility, then retry with -FabricCapacityLocation and -FabricCapacitySku."
           }
         }
       }
@@ -346,6 +369,7 @@ try {
         "-var=deploy_fabric_capacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_fabric_workspace=$($IncludeFabricWorkspace.IsPresent.ToString().ToLowerInvariant())",
         "-var=fabric_capacity_location=$fabricCapacityLocationForPlan",
+        "-var=fabric_capacity_sku=$FabricCapacitySku",
         "-var=fabric_workspace_name=$FabricWorkspaceName"
       )
       if (-not [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {

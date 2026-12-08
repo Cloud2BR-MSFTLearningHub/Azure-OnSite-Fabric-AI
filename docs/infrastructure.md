@@ -15,24 +15,27 @@ The deployment script can also create optional private Foundry Agent Service dep
 - Azure Key Vault using Azure RBAC and purge protection.
 - A private endpoint and linked private DNS zone for each dependency.
 
-## Optional Microsoft Fabric F16 capacity
+## Optional Microsoft Fabric capacity
 
-Use `-IncludeFabricCapacity` to add an F16 Microsoft Fabric capacity through the same Bicep or Terraform profile. F16 is an Azure Resource Manager capacity resource; it provides the paid Fabric compute capacity on which a workspace can later be assigned.
+Fabric SKU selection is workload-based, not a fixed requirement for every demo or production platform. F16 is only this repository's current live example; the workload, concurrency, data volume, refresh pattern, Spark/notebook use, streaming, Power BI, and cost target determine whether F2, F4, F8, F16, F32, F64, or another currently supported F SKU is appropriate.
+
+Use `-IncludeFabricCapacity` and `-FabricCapacitySku` to add a Microsoft Fabric capacity through the same Bicep or Terraform profile. A capacity is an Azure Resource Manager resource; it provides paid Fabric compute capacity on which a workspace can later be assigned.
 
 ```powershell
 .\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity
 .\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -Apply
+.\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -FabricCapacitySku F64 -Apply
 ```
 
 The wrapper uses the current Entra user's object ID as the capacity administrator unless `-FabricCapacityAdminMember` supplies a different Entra user or service-principal object ID. Fabric capacity creation incurs recurring charges and may require tenant/subscription eligibility and quota. Verify current capacity availability and pricing before applying.
 
-Add `-IncludeFabricWorkspace` only after the signed-in Fabric user has an active license and Fabric tenant entitlement. The workspace is optional and separate from the F16 capacity:
+Add `-IncludeFabricWorkspace` only after the signed-in Fabric user has an active license and Fabric tenant entitlement. The workspace is optional and separate from the selected Fabric capacity:
 
 ```powershell
-.\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -IncludeFabricWorkspace -FabricCapacityLocation centralus -FabricWorkspaceName "Fabric AI Demo" -Apply
+.\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -FabricCapacitySku F16 -IncludeFabricWorkspace -FabricCapacityLocation centralus -FabricWorkspaceName "Fabric AI Demo" -Apply
 ```
 
-The deployment wrapper now preflights Microsoft Graph before workspace creation. In the initial environment, the tenant account had no assigned Microsoft 365/Fabric licenses and Microsoft Fabric redirected it to free-license signup. After successful trial signup, Microsoft Graph reports the Fabric free-trial SKU. This is not the same as Azure subscription access or F16 capacity administration.
+The deployment wrapper now preflights Microsoft Graph before workspace creation. In the initial environment, the tenant account had no assigned Microsoft 365/Fabric licenses and Microsoft Fabric redirected it to free-license signup. After successful trial signup, Microsoft Graph reports the Fabric free-trial SKU. This is not the same as Azure subscription access or Fabric capacity administration.
 
 The live demo workspace is `Fabric AI Demo`, assigned to F16 capacity `fabric4de67ff8b9f58` in Central US. The live workspace contains Bronze, Silver, and Gold lakehouses, an Environment, a Medallion ML notebook, an ML experiment, and an ML model. The notebook was uploaded and its Spark job completed through the Fabric Job Scheduler.
 
@@ -72,7 +75,7 @@ The confirmation step can be documented without exposing the signed-in username:
 
 ### Repeat the Fabric demo item creation
 
-After the workspace exists and is assigned to F16 or a trial capacity, use:
+After the workspace exists and is assigned to the selected Fabric SKU or a trial capacity, use:
 
 ```powershell
 .\infra\create-fabric-demo.ps1 `
@@ -98,15 +101,15 @@ The Fabric capacity location is separate from the Azure Foundry/network location
 .\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -FabricCapacityLocation centralus
 ```
 
-For Terraform applies without an explicit `-FabricCapacityLocation`, the wrapper uses this known fallback order: Central US, East US, East US 2, West US 2, and West US 3. It stops at the first region where F16 is found or successfully created. This is not a duplicate-capacity strategy: an existing live capacity is detected and reused. Central US currently hosts the active F16 in this demo, so the wrapper does not create another regional capacity.
+For Terraform applies without an explicit `-FabricCapacityLocation`, the wrapper uses this known fallback order: Central US, East US, East US 2, West US 2, and West US 3. It stops at the first region where the selected Fabric SKU is found or successfully created. This is not a duplicate-capacity strategy: an existing live capacity is detected and reused. Central US currently hosts the active F16 in this demo, so the wrapper does not create another regional capacity.
 
-The Bicep template and ARM template create Azure infrastructure only; they do not create a Fabric workspace or Fabric items. The Terraform profile additionally follows the proven AzureAD/Fabric Terraform provider pattern: it can create F16 and a Fabric workspace after capacity activation. Lakehouses, warehouses, medallion items, semantic models, RLS rules, ontology items, and data-agent endpoints remain tenant/Fabric configuration steps.
+The Bicep template and ARM template create Azure infrastructure only; they do not create a Fabric workspace or Fabric items. The Terraform profile additionally follows the proven AzureAD/Fabric Terraform provider pattern: it can create the selected Fabric SKU and a Fabric workspace after capacity activation. Lakehouses, warehouses, medallion items, semantic models, RLS rules, ontology items, and data-agent endpoints remain tenant/Fabric configuration steps.
 
 ### Current deployment status
 
-The Azure subscription has the `Microsoft.Fabric` resource provider registered. Terraform follows the proven reference pattern: resolve the active identity to a UPN, create F16, wait for an Active capacity, and optionally create the `ws-fabric-ai-<suffix>` workspace.
+The Azure subscription has the `Microsoft.Fabric` resource provider registered. Terraform follows the proven reference pattern: resolve the active identity to a UPN, create the selected Fabric SKU, wait for an Active capacity, and optionally create the `ws-fabric-ai-<suffix>` workspace.
 
-F16 `fabric4de67ff8b9f58` is live in Central US and imported into Terraform state. East US 2 and East US quota attempts did not create a capacity, while Central US succeeded. Workspace creation is blocked by `UserNotLicensed` until the signed-in Fabric user has the required tenant/license entitlement. Existing Foundry, VNet, private endpoint/DNS, Search, Storage, Cosmos DB, and Key Vault resources remain deployed and Terraform has no drift outside the licensed workspace step.
+F16 `fabric4de67ff8b9f58` is the current live example in Central US and is imported into Terraform state. East US 2 and East US quota attempts did not create a capacity, while Central US succeeded. The workspace step is now separated from Azure capacity creation and requires the signed-in Fabric tenant identity to have active entitlement. Existing Foundry, VNet, private endpoint/DNS, Search, Storage, Cosmos DB, and Key Vault resources remain deployed.
 
 The optional profile is **not enabled by default** because Azure AI Search Basic, private endpoints, Cosmos DB usage, storage, and Key Vault can incur recurring charges. It creates private resource foundations; it does not connect them to the existing Foundry project, create capability hosts/connections, deploy a model, or enable agent network injection. Foundry capability hosts are immutable after creation, and standard setup can affect agent data storage; review the [Standard Agent setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup) and [capability host constraints](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/capability-hosts) before wiring resources to a project.
 

@@ -13,7 +13,7 @@ Turn curated Fabric data into useful, governed AI experiences. This guide helps 
 | Start here | What you will learn |
 | --- | --- |
 | [Fabric, Foundry, and AI agents](docs/fabric-foundry-agents.md) | Understand the data foundation, agent platform, integration, and a business scenario. |
-| [Fabric medallion, F16, and Copilot Studio workshop](docs/fabric-medallion-copilot-studio.md) | Build the Bronze/Silver/Gold, semantic-model/RLS, Fabric data-agent, Foundry, and Copilot Studio demo step by step. |
+| [Fabric medallion, configurable capacity, and Copilot Studio workshop](docs/fabric-medallion-copilot-studio.md) | Build the Bronze/Silver/Gold, semantic-model/RLS, Fabric data-agent, Foundry, and Copilot Studio demo step by step. |
 | [Fabric Apps with Rayfin](docs/fabric-rayfin.md) | Build TypeScript data APIs, RLS, Functions, storage, Fabric SSO, connectors, static hosting, and deploy an app to Fabric. |
 | [Ignite 2026 updates](docs/ignite-2026.md) | Connect the latest Microsoft IQ, Fabric, Foundry, and agent governance announcements to this architecture. |
 | [Architecture overview](docs/reference-architecture.md) | Follow the journey from data products to agents and client experiences. |
@@ -56,7 +56,7 @@ The Zero Trust view below highlights the identity, network, and data boundaries 
 
 The infrastructure templates provision the Azure foundation for Microsoft Foundry, including its project, virtual network, private endpoint, and private DNS. An optional dependency profile adds private Storage, Azure AI Search, Cosmos DB, Key Vault, and the supporting private endpoints and DNS links. The profile is opt-in because some components have recurring charges.
 
-The templates provision an optional **F16 Fabric capacity**, but they do **not** provision Fabric workspaces, data agents, semantic models, Fabric IQ items, a Foundry model deployment, or a configured Foundry IQ knowledge base. Those require tenant/Fabric or Foundry service configuration. The optional Azure dependencies are infrastructure building blocks and are not automatically connected to the Foundry project.
+The templates provision an optional **Microsoft Fabric capacity** with a configurable SKU. F16 is the current live demo example, not a universal requirement. Select the SKU from workload size, concurrency, Spark/notebook use, refresh/report demand, latency, region/quotas, and cost. The templates do **not** provision Fabric workspaces, data agents, semantic models, Fabric IQ items, a Foundry model deployment, or a configured Foundry IQ knowledge base. Those require tenant/Fabric or Foundry service configuration. The optional Azure dependencies are infrastructure building blocks and are not automatically connected to the Foundry project.
 
 ### Row-level security
 
@@ -78,9 +78,9 @@ Azure API Management is an optional control plane for model and MCP traffic. Use
 
 ### Microsoft Fabric capacity, medallion, semantic model, and ontology
 
-The infrastructure profiles include an opt-in **Microsoft Fabric F16 capacity** for tenant-scale Fabric workloads. F16 is a capacity resource, not a complete workspace or data platform. Add the capacity by previewing or applying with `-IncludeFabricCapacity`; the wrapper assigns the current Entra identity as an administrator unless `-FabricCapacityAdminMember` is supplied.
+The infrastructure profiles include an opt-in **Microsoft Fabric capacity** for tenant-scale Fabric workloads. Choose `-FabricCapacitySku F16`, `F64`, or another currently supported SKU based on workload and cost. The capacity is a compute resource, not a complete workspace or data platform. Add the capacity by previewing or applying with `-IncludeFabricCapacity`; the wrapper assigns the current Entra identity as an administrator unless `-FabricCapacityAdminMember` is supplied.
 
-After capacity creation, Fabric administration must assign the capacity to an approved workspace and create the medallion foundation (Bronze, Silver, Gold), OneLake or warehouse/lakehouse items, Power BI semantic model, RLS, and ontology/ontology-source items as appropriate. Azure Resource Manager templates do not create these tenant/Fabric objects. F16 capacity can incur significant recurring charges.
+After capacity creation, Fabric administration must assign the capacity to an approved workspace and create the medallion foundation (Bronze, Silver, Gold), OneLake or warehouse/lakehouse items, Power BI semantic model, RLS, and ontology/ontology-source items as appropriate. Azure Resource Manager templates do not create these tenant/Fabric objects. Fabric capacity incurs recurring charges that vary by SKU.
 
 Repository-ready synthetic demo assets are included:
 

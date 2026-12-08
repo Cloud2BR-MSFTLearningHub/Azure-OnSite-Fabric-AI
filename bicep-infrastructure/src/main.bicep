@@ -21,8 +21,11 @@ param agentSearchLocation string = 'eastus'
 @description('Fabric capacity region; choose a region with available Fabric capacity quota and tenant support.')
 param fabricCapacityLocation string = 'centralus'
 
-@description('Deploy an optional Microsoft Fabric F16 capacity. This incurs Fabric capacity charges.')
+@description('Deploy an optional Microsoft Fabric capacity. This incurs Fabric capacity charges.')
 param deployFabricCapacity bool = false
+
+@description('Microsoft Fabric capacity SKU, for example F2, F4, F8, F16, F32, F64, or another supported F SKU.')
+param fabricCapacitySku string = 'F16'
 
 @description('Entra user or service-principal object ID that administers the Fabric capacity.')
 param fabricCapacityAdminMember string = ''
@@ -55,7 +58,7 @@ resource fabricCapacity 'Microsoft.Fabric/capacities@2025-01-15-preview' = if (d
   name: fabricCapacityName
   location: fabricCapacityLocation
   sku: {
-    name: 'F16'
+    name: fabricCapacitySku
     tier: 'Fabric'
   }
   properties: {

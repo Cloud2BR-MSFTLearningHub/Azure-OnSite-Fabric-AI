@@ -24,7 +24,7 @@ Fabric Apps does not remove the need for workspace and item permissions. A user 
 
 - Microsoft Fabric access.
 - A Fabric workspace where you have Contributor, Member, or Admin permission.
-- A workspace with F16 or an active supported Fabric trial/capacity, or a Power BI Pro experience workspace where allowed.
+- A workspace with an active Fabric trial/capacity such as F16 or another workload-sized SKU, or a Power BI Pro experience workspace where allowed.
 - Node.js and npm.
 - Tenant administration that enables the **Fabric Apps** workload when required.
 

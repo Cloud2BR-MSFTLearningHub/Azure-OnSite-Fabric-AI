@@ -66,7 +66,7 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
     ---
 
-    Build the F16, Bronze/Silver/Gold, semantic-model/RLS, Fabric data-agent, Foundry, and Copilot Studio flow in `rg-fabric-ai-foundry`.
+    Build the configurable-Fabric-SKU, Bronze/Silver/Gold, semantic-model/RLS, Fabric data-agent, Foundry, and Copilot Studio flow in `rg-fabric-ai-foundry`.
 
     [Follow the step-by-step guide](fabric-medallion-copilot-studio.md)
 

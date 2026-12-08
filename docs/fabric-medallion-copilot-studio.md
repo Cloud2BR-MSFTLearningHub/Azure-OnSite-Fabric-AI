@@ -1,8 +1,8 @@
-# Fabric medallion workshop: F16, data agent, Foundry, and Copilot Studio
+# Fabric medallion workshop: configurable Fabric capacity, data agent, Foundry, and Copilot Studio
 
-**Atlanta, USA** | F16 Fabric capacity and AI-agent walkthrough
+**Atlanta, USA** | Configurable Fabric capacity and AI-agent walkthrough
 
-This guide builds the complete architecture in the existing Azure resource group `rg-fabric-ai-foundry`. The Azure templates may create the F16 Fabric capacity, but a Fabric workspace, lakehouse or warehouse, medallion items, semantic model, ontology, data agent, and Copilot Studio agent are tenant-level Fabric/Power Platform configuration.
+This guide builds the complete architecture in the existing Azure resource group `rg-fabric-ai-foundry`. The Azure templates may create a configurable Microsoft Fabric capacity, but a Fabric workspace, lakehouse or warehouse, medallion items, semantic model, ontology, data agent, and Copilot Studio agent are tenant-level Fabric/Power Platform configuration.
 
 ## Target architecture
 
@@ -28,7 +28,7 @@ The architecture follows these boundaries:
 
 - Azure subscription `<subscription-id>` for the demo.
 - Azure resource group `rg-fabric-ai-foundry`.
-- Microsoft Fabric capacity eligible for F16 and a tenant/Fabric administrator.
+- A Microsoft Fabric capacity SKU selected for the actual workload and a tenant/Fabric administrator. F16 is the current live demo example, not a required SKU.
 - Fabric workspace, Data Engineering and/or Data Warehouse capabilities, and required licenses.
 - Microsoft Foundry project already represented in the resource group.
 - Copilot Studio environment, tenant feature permissions, and any required Power Platform licensing.
@@ -41,9 +41,11 @@ Confirm regional availability and licensing before creation. F16 capacity and Co
 
 The Azure subscription has `Microsoft.Fabric` registered. Terraform uses the AzureAD/Fabric provider pattern. F16 `fabric4de67ff8b9f58` is live and Active in Central US. After successful Fabric free-trial signup, the workspace `Fabric AI Demo` was created and assigned to the F16 capacity. Live workspace items include the Bronze, Silver, and Gold lakehouses, a Fabric Environment, an uploaded Isolation Forest notebook, an ML experiment, and an ML model. The notebook run was submitted through Fabric Jobs and completed successfully. A semantic model, Power BI report, ontology, Purview policy, Copilot Studio agent, and Foundry model/tool connection remain tenant-level follow-up items.
 
-## Step 1: Create or preview the F16 capacity
+## Step 1: Create or preview the Fabric capacity
 
-The repository wrapper supports an F16 Fabric capacity preview.
+Fabric capacity is sized by workload. Consider the data volume, refresh concurrency, Spark/notebook use, streaming, semantic-model size, expected users, report and API concurrency, latency, and cost. F2/F4/F8 may suit a small or low-concurrency proof, F16 is the current live demo, and F32/F64 or higher SKUs may suit heavier production workloads. Confirm currently supported SKUs and quotas for the selected region.
+
+The repository wrapper supports a configurable Fabric capacity preview. F16 is the current live default and example.
 
 ```powershell
 $env:AZURE_SUBSCRIPTION_ID = "<subscription-id>"
@@ -51,7 +53,8 @@ $env:AZURE_SUBSCRIPTION_ID = "<subscription-id>"
 .\infra\deploy.ps1 `
   -Engine terraform `
   -ResourceGroupName rg-fabric-ai-foundry `
-  -IncludeFabricCapacity
+  -IncludeFabricCapacity `
+  -FabricCapacitySku F16
 ```
 
 Choose the Fabric capacity region explicitly when a known capacity exists. If a region reports quota or availability limits, use another supported Fabric region:
@@ -61,18 +64,19 @@ Choose the Fabric capacity region explicitly when a known capacity exists. If a 
   -Engine terraform `
   -ResourceGroupName rg-fabric-ai-foundry `
   -IncludeFabricCapacity `
-  -FabricCapacityLocation centralus
+  -FabricCapacityLocation centralus `
+  -FabricCapacitySku F16
 ```
 
-The Terraform wrapper can also use a candidate fallback list when no region is explicit: Central US, East US, East US 2, West US 2, then West US 3. It stops after the first successful or existing F16. Central US is the known live region for this demo; East US 2 and East US returned no usable capacity for the subscription.
+The Terraform wrapper can also use a candidate fallback list when no region is explicit: Central US, East US, East US 2, West US 2, then West US 3. It stops after the first successful or existing selected SKU. Central US is the known live region for this demo; East US 2 and East US returned no usable capacity for the subscription.
 
 Review the Terraform plan. It should create a resource similar to:
 
 ```text
 Microsoft.Fabric/capacities/fabric<suffix>
-SKU: F16
+SKU: the selected `-FabricCapacitySku`, with F16 shown as the current live example
 Tier: Fabric
-Location: eastus2
+Location: the selected capacity region
 ```
 
 To deploy it:
@@ -82,6 +86,7 @@ To deploy it:
   -Engine terraform `
   -ResourceGroupName rg-fabric-ai-foundry `
   -IncludeFabricCapacity `
+  -FabricCapacitySku F16 `
   -Apply
 ```
 
@@ -92,6 +97,7 @@ You can also supply an explicit capacity administrator Entra object ID:
   -Engine bicep `
   -ResourceGroupName rg-fabric-ai-foundry `
   -IncludeFabricCapacity `
+  -FabricCapacitySku F16 `
   -FabricCapacityAdminMember "<entra-object-id>"
 ```
 
@@ -125,7 +131,7 @@ To activate a trial:
 4. Review and select an approved trial capacity region.
 5. Verify the trial capacity starts under the account manager or **OneLake catalog > Govern > Capacities**.
 6. Create `Fabric AI Demo` or a similarly descriptive workspace and assign it to the trial capacity.
-7. Remember that the standard trial lasts 60 days unless canceled. Before expiry, assign the workspace to the F16 or another supported paid F/P capacity; otherwise non-Power BI Fabric items follow trial expiration and retention rules.
+7. Remember that the standard trial lasts 60 days unless canceled. Before expiry, assign the workspace to F16 or another supported paid F/P SKU selected for the workload; otherwise non-Power BI Fabric items follow trial expiration and retention rules.
 8. If the tenant disables trials or the trial button is missing, ask the Microsoft 365/Fabric administrator to enable the tenant setting or assign a supported Fabric/Power BI entitlement.
 
 Verify the workspace reports the F16 capacity as its capacity source.

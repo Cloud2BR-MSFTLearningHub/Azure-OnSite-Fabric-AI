@@ -31,7 +31,7 @@ resource "azurerm_fabric_capacity" "demo" {
   administration_members = local.fabric_capacity_admin_members
 
   sku {
-    name = "F16"
+    name = var.fabric_capacity_sku
     tier = "Fabric"
   }
 }

@@ -36,7 +36,7 @@ Use **Hosted agents** when the agent needs custom code and framework control rat
 | **Observability** | Protocol libraries emit OpenTelemetry by default and can send traces to the linked Application Insights resource. |
 | **Toolbox** | Hosted agents use a Foundry project Toolbox MCP endpoint to access models, Foundry IQ, OpenAPI/MCP/A2A tools, and approved downstream services. |
 
-Managed compute is separate from Microsoft Fabric capacity F16 and from customer-VNet network injection. F16 provides Fabric data capacity. Hosted-agent compute provides agent runtime infrastructure. BYO VNet or Microsoft-managed VNet isolation for Foundry Agent Service is an additional private-network design choice.
+Managed compute is separate from Microsoft Fabric capacity and from customer-VNet network injection. Fabric capacity SKU selection provides data capacity for the selected workload; Hosted-agent compute provides agent runtime infrastructure. BYO VNet or Microsoft-managed VNet isolation for Foundry Agent Service is an additional private-network design choice.
 
 Do not place secrets in the container image or environment variables. Use Key Vault connections and managed identities, minimize uploaded content, review non-Microsoft tool data flows, and test session resume, idle eviction, 30-day state behavior, and image-size storage limits.
 
