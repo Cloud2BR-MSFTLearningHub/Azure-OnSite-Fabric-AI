@@ -12,6 +12,14 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "~> 4.0"
     }
+    azuread = {
+      source  = "hashicorp/azuread"
+      version = "~> 3.0"
+    }
+    fabric = {
+      source  = "microsoft/fabric"
+      version = "0.1.0-beta.7"
+    }
   }
 }
 
@@ -21,3 +29,5 @@ provider "azurerm" {
 }
 
 provider "azapi" {}
+
+provider "fabric" {}

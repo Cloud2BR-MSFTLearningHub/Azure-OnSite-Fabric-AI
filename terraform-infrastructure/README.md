@@ -38,4 +38,4 @@ For deployments, prefer the repository wrapper so it verifies the subscription a
 
 Set `deploy_fabric_capacity=true` to create an F16 Microsoft Fabric capacity in the target resource group. The capacity is opt-in because it incurs recurring Fabric capacity charges. Administrators default to the Terraform identity's Entra object ID; set `fabric_capacity_admin_members` to an explicit list of Entra user or service-principal object IDs.
 
-The Terraform module creates only the Azure capacity resource. It does not create a Fabric workspace, medallion/lakehouse/warehouse items, semantic model, RLS, ontology, or data-agent endpoint. Configure those separately in Microsoft Fabric after assigning the capacity to a workspace.
+The Terraform module follows the proven AzureAD/Fabric Terraform provider pattern. It creates F16 and a Fabric workspace through `microsoft/fabric`, waits for the capacity to become Active, and assigns the workspace to the capacity. It does not create medallion/lakehouse/warehouse items, semantic models, RLS, ontology, or data-agent endpoints. Configure those separately in Microsoft Fabric after capacity quota and tenant activation are available.
