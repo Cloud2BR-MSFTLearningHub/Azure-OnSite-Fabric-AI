@@ -17,6 +17,8 @@ Microsoft Foundry is a platform for building and operating AI applications with 
 
 Available models, runtimes, network options, and features differ by region, model, and setup. Check the [availability overview](https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability) rather than assuming all capabilities share one release status.
 
+For the broader deployment conversation, see [Foundry agent hosting, gateways, IQ, and capacity](foundry-agent-hosting-and-iq.md). It compares Foundry-managed hosting, ACA and AKS, private AI gateways, Foundry/Work/Web/Fabric IQ, Toolbox versus knowledge-base retrieval, PTU sizing, Flex and AI Flex commitments, image workloads, and the Microsoft Copilot harness.
+
 ## Managed compute for hosted agents
 
 ![Foundry hosted agent managed compute architecture](assets/images/foundry-managed-compute.png)

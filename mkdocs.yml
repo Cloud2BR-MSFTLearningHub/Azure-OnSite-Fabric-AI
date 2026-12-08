@@ -61,4 +61,5 @@ nav:
   - Choose your platform: platform-selection.md
   - Fabric data and MCP: fabric-mcp.md
   - Foundry deep dive: foundry-deep-dive.md
+  - Foundry hosting, IQ, and capacity: foundry-agent-hosting-and-iq.md
   - Infrastructure templates: infrastructure.md

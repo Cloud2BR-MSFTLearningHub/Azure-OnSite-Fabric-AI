@@ -39,4 +39,4 @@ Sources: [Agent Builder and Copilot Studio](https://learn.microsoft.com/en-us/mi
 - Who owns model quality, approvals, application operations, compliance, and support?
 - Which licenses, capacity, consumption charges, region, and preview restrictions apply to this exact route?
 
-**Next:** [Fabric data and MCP](fabric-mcp.md) | [Foundry deep dive](foundry-deep-dive.md)
+**Next:** [Fabric data and MCP](fabric-mcp.md) | [Foundry deep dive](foundry-deep-dive.md) | [Foundry hosting, IQ, and capacity](foundry-agent-hosting-and-iq.md)

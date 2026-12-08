@@ -180,6 +180,8 @@ Developers can build a declarative **prompt agent** or use a **hosted agent** wh
 
 An Autopilot is a hosted-agent blueprint whose approved instances have an agent identity and an agent user account. Explore the Microsoft Learn C# and Python quickstart samples, plus Teams Hello World and Foundry Toolbox, in the [Autopilot code samples and deployment guide](foundry-autopilot-samples.md). Deployment, Microsoft 365 publication, administrator approval, and Teams instance creation are separate steps.
 
+For the wider hosting decision, see [Foundry agent hosting, gateways, IQ, and capacity](foundry-agent-hosting-and-iq.md). It compares Foundry-managed hosting, ACA, bring-your-own-AKS, private AI gateways, Foundry/Web/Work/Fabric IQ, Toolbox versus knowledge-base retrieval, PTU sizing, Flex and AI Flex commitments, image workloads, and the Microsoft Copilot harness.
+
 ### Managed compute for hosted agents
 
 ![Foundry hosted agent managed compute architecture](assets/images/foundry-managed-compute.png)

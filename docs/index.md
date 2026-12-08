@@ -54,6 +54,14 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
     [Explore identity tracking](foundry-purview-identity.md)
 
+-   **Foundry hosting, IQ, and capacity**
+
+    ---
+
+    Compare managed hosting and BYO-AKS, private gateways, IQ grounding, PTUs, Flex, and the Copilot harness.
+
+    [Explore the platform choices](foundry-agent-hosting-and-iq.md)
+
 -   **Fabric medallion and Copilot Studio workshop**
 
     ---
