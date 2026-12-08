@@ -40,6 +40,45 @@ Do not place secrets in the container image or environment variables. Use Key Va
 
 See [Hosted agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents), [manage hosted-agent session compute](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/manage-hosted-agent-compute), and [networking options](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/networking-options).
 
+## Flex processing for delay-tolerant workloads
+
+![Foundry Flex processing comparison](assets/images/foundry-flex-processing.png)
+
+[Foundry Flex processing](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/flex-processing) is a preview request-processing tier for supported Azure OpenAI models. It is not a separate deployment and does not change the model's underlying output quality. Set `service_tier="flex"` on individual Responses or Chat Completions requests; use `service_tier="default"` for an explicit Standard fallback.
+
+| Decision point | Flex | Standard | Priority/Provisioned | Batch |
+| --- | --- | --- | --- | --- |
+| Latency | Variable; no latency/SLA guarantee | Normal online request target | Faster/guaranteed-throughput options | Asynchronous 24-hour target |
+| Cost | 50% lower input/output token rates than corresponding Standard rates; cache discounts can apply | Standard pay-as-you-go rate | Reserved throughput or priority pricing | 50% lower for batch in supported deployment types |
+| Capacity behavior | HTTP 429 possible when Flex or shared deployment quota is unavailable | Quota and capacity still apply | Reserved or priority capacity | Separate enqueued-token quota |
+| Best for | Evaluations, enrichment, document analysis, background workflows | Interactive and latency-sensitive workloads | Predictable high throughput or latency-sensitive reserved demand | Large offline files and bulk jobs |
+
+Flex and Standard requests share the quota assigned to the deployment. Flex capacity is preemptible and can be temporarily unavailable. A capacity-rejected request is not billed, but the workload should use retry limits and exponential backoff with jitter; it should not retry without bound.
+
+```python
+from openai import RateLimitError
+
+try:
+    response = openai.responses.create(
+        model="<supported-flex-deployment>",
+        input="<delay-tolerant-work>",
+        service_tier="flex",
+    )
+except RateLimitError:
+    response = openai.responses.create(
+        model="<supported-flex-deployment>",
+        input="<delay-tolerant-work>",
+        service_tier="default",
+    )
+```
+
+Only fallback to Standard when a strict latency or completion requirement makes it acceptable. Unsupported models return HTTP 400 and do not automatically fall back.
+
+Public references:
+
+- [Use Flex processing with Azure OpenAI in Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/flex-processing)
+- [Understanding Foundry deployment types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types)
+
 ## Model migration and retirement
 
 Every deployed Foundry model has a retirement date. Migrating means deliberately moving a workload to a replacement or better model without losing quality, tool behavior, latency, cost, or output compatibility.

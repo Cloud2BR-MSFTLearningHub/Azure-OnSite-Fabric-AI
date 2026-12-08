@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+  <title id="title">Microsoft Foundry Flex processing</title>
+  <desc id="desc">Request-level Flex processing is lower cost and delay tolerant, with shared quota, variable availability, and explicit Standard fallback.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#204b75"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="820" fill="#f3f6fa"/>
+  <rect x="45" y="35" width="1510" height="750" rx="24" fill="#ffffff" stroke="#06366f" stroke-width="3"/>
+  <text x="800" y="92" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="34" font-weight="700">Foundry Flex processing</text>
+  <text x="800" y="126" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="18">Lower-cost inference for delay-tolerant workloads; choose it per request</text>
+
+  <rect x="75" y="180" width="460" height="500" rx="20" fill="#e9eff6" stroke="#9eafc1" stroke-width="2"/>
+  <text x="305" y="220" text-anchor="middle" fill="#17324d" font-family="Segoe UI, Arial" font-size="23" font-weight="700">Where it fits</text>
+  <rect x="110" y="260" width="390" height="90" rx="12" fill="#ffffff" stroke="#b6c8da" stroke-width="2"/>
+  <text x="305" y="295" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="19" font-weight="700">Standard / Global Standard</text>
+  <text x="305" y="323" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="15">Default latency-sensitive pay-as-you-go path</text>
+  <rect x="110" y="370" width="390" height="90" rx="12" fill="#fff3d6" stroke="#c59a43" stroke-width="2"/>
+  <text x="305" y="405" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="19" font-weight="700">Flex processing</text>
+  <text x="305" y="433" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="15">50% lower input/output token rate</text>
+  <rect x="110" y="480" width="390" height="90" rx="12" fill="#ffffff" stroke="#b6c8da" stroke-width="2"/>
+  <text x="305" y="515" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="19" font-weight="700">Provisioned throughput / PTU</text>
+  <text x="305" y="543" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="15">Reserved throughput for predictable demand</text>
+  <rect x="110" y="590" width="390" height="65" rx="12" fill="#ffffff" stroke="#b6c8da" stroke-width="2"/>
+  <text x="305" y="618" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Batch processing</text>
+  <text x="305" y="641" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="14">Asynchronous jobs, separate quota, 24-hour target</text>
+
+  <rect x="610" y="180" width="915" height="500" rx="20" fill="#164c7e"/>
+  <text x="1067" y="220" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial" font-size="23" font-weight="700">Request-level Flex decision</text>
+  <rect x="645" y="260" width="370" height="150" rx="12" fill="#dceeff"/>
+  <text x="830" y="295" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="19" font-weight="700">Set service_tier to flex</text>
+  <text x="830" y="325" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Responses API or Chat Completions</text>
+  <text x="830" y="351" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">No separate deployment required</text>
+  <text x="830" y="377" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Same model output quality</text>
+
+  <rect x="1060" y="260" width="430" height="150" rx="12" fill="#ffffff"/>
+  <text x="1275" y="295" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="19" font-weight="700">Flex result</text>
+  <text x="1275" y="325" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Variable latency and capacity</text>
+  <text x="1275" y="351" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">HTTP 429 if capacity/quota is constrained</text>
+  <text x="1275" y="377" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">No latency/SLA promise</text>
+
+  <rect x="645" y="440" width="845" height="210" rx="12" fill="#edf4fa"/>
+  <text x="1067" y="478" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="20" font-weight="700">Use it for delay-tolerant work</text>
+  <text x="1067" y="510" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Evaluations, document analysis, data enrichment, long-running background workflows</text>
+  <text x="1067" y="540" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">For strict latency use Standard, Priority, or provisioned throughput</text>
+  <text x="1067" y="570" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Flex and Standard share deployment quota</text>
+  <text x="1067" y="600" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Retry with backoff; fallback to service_tier=default only when explicitly designed</text>
+
+  <g fill="none" stroke="#204b75" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M535 415 H610"/>
+    <path d="M1015 335 H1060"/>
+  </g>
+</svg>

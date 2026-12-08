@@ -162,6 +162,16 @@ Sources: [Fabric overview](https://learn.microsoft.com/en-us/fabric/fundamentals
 | **Application or channel** | Authenticates users and presents the agent's response where people work. |
 | **Evaluation and operations** | Help teams test quality and safety, monitor behavior, and manage changes. |
 
+### Flex processing for delay-tolerant model work
+
+![Foundry Flex processing](assets/images/foundry-flex-processing.png)
+
+Flex processing is a request-level service tier for supported Azure OpenAI deployments. Set `service_tier="flex"` for evaluations, document analysis, enrichment, and background workflows that can tolerate variable latency and temporary HTTP 429 capacity responses. It provides 50% lower input/output token rates compared with corresponding Standard rates in supported scenarios.
+
+Flex and Standard use the deployment's shared quota. A rejected Flex request can indicate capacity or quota constraints and isn't billed for rejected processing capacity. The service has no latency/SLA promise. Unsupported models return HTTP 400 and do not automatically fall back to Standard. Implement bounded exponential-backoff retries and explicit `service_tier="default"` fallback only for workloads that also accept normal Standard latency and cost.
+
+Use Batch for large asynchronous jobs, Priority processing or provisioned throughput for reserved/latency-sensitive workloads, and Standard/Global Standard for interactive online workloads. Flex is not a separate deployment or a replacement for reserved capacity planning.
+
 Developers can build a declarative **prompt agent** or use a **hosted agent** when they need custom code and supported frameworks. An agent can interact with enterprise systems through configured tools and connections. Depending on the tool and permissions, it can answer questions or support actions such as preparing a case for human review. Access is not automatic: teams must configure identities, network paths, tool permissions, and any approval controls.
 
 ### Managed compute for hosted agents
