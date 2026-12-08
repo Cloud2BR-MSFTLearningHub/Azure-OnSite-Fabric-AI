@@ -14,7 +14,7 @@ From trusted data products to AI experiences: an architecture and workshop guide
   <source src="assets/videos/foundry-live-deployments-guide.mp4" type="video/mp4">
 </video>
 
-The walkthrough covers the trusted-data architecture, Fabric medallion demo, private security boundaries, Azure and SaaS resource inventory, and the Terraform teardown.
+The walkthrough covers the trusted-data architecture, Fabric medallion demo, private security boundaries, and Azure and SaaS resource inventory.
 
 ## Follow the data, choose the experience
 

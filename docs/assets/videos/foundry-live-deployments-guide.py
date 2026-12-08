@@ -34,7 +34,7 @@ def fit_image(image, box):
     return canvas
 
 
-def make_slide(title, subtitle, image_name=None, bullets=None):
+def make_slide(title, subtitle, image_name=None):
     slide = Image.new("RGB", (WIDTH, HEIGHT), (12, 18, 28))
     draw = ImageDraw.Draw(slide)
     draw.rectangle((0, 0, WIDTH, 104), fill=(16, 51, 63))
@@ -47,15 +47,6 @@ def make_slide(title, subtitle, image_name=None, bullets=None):
             image = Image.open(source).convert("RGB")
             image = fit_image(image, (1168, 568))
             slide.paste(image, (56, 128))
-
-    if bullets:
-        panel = Image.new("RGBA", (560, 470), (20, 32, 44, 235))
-        slide.paste(panel, (664, 177), panel)
-        bullet_draw = ImageDraw.Draw(slide)
-        y = 205
-        for bullet in bullets:
-            bullet_draw.text((706, y), bullet, fill=(245, 250, 252), font=font(24))
-            y += 58
 
     return slide
 
@@ -80,17 +71,6 @@ slides = [
         "Infrastructure Inventory",
         "Azure resource group: Foundry, Fabric, Purview, dependencies, and private networking",
         "rg-fabric-ai-foundry-resource-visualizer.png",
-    ),
-    make_slide(
-        "Terraform Teardown and Verification",
-        "The complete live demo was decommissioned",
-        bullets=[
-            "35 Terraform resources destroyed",
-            "Foundry, models, and agent removed",
-            "Fabric capacity removed",
-            "Purview and dependencies removed",
-            "Resource group rg-fabric-ai-foundry deleted",
-        ],
     ),
 ]
 
