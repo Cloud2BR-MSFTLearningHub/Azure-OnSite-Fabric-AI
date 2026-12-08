@@ -2,6 +2,160 @@
 
 This guide connects the Foundry platform choices that often come up together: managed or customer-owned hosting, private AI gateways, Foundry IQ versus direct tools, provisioned throughput, Flex, and the Microsoft Copilot harness.
 
+## Sanitized environment setup screenshots
+
+The following status capture is based on the live Azure CLI inventory for `rg-fabric-ai-foundry`. Subscription and tenant identifiers are intentionally blurred, and no key, password, prompt, endpoint, user object ID, or other end-user data appears in the image.
+
+![Sanitized live Foundry and Fabric environment status](assets/images/foundry-live-environment-sanitized.png)
+
+![Foundry hosting choices visual](assets/images/foundry-hosting-iq-guide-top.png)
+
+![Private gateway visual](assets/images/foundry-hosting-iq-guide-private-gateway.png)
+
+![Foundry IQ and Toolbox visual](assets/images/foundry-iq-toolbox-guide.png)
+
+![PTU, Flex, credits, image models, and Copilot harness visual](assets/images/foundry-ptu-flex-harness-guide.png)
+
+!!! warning "Preview, entitlement, and cost checks"
+    The screenshots document the page or environment state; they do not prove that a preview, license, Agent 365 enrollment, APIM private route, Foundry IQ knowledge base, or Copilot harness is enabled. Stop after the preview or read-only phase unless an owner has approved the resources and charges.
+
+## Step-by-step: verify the existing environment
+
+Use these steps before choosing or changing a hosting option.
+
+1. Open Azure CLI and authenticate to the demo tenant:
+
+    ```powershell
+    az login --tenant <tenant-id>
+    az account set --subscription <subscription-id>
+    az account show --query "{Subscription:id,SubscriptionName:name,Tenant:tenantId}" -o table
+    ```
+
+2. Confirm the resource group is the intended environment:
+
+    ```powershell
+    az group show --name rg-fabric-ai-foundry --query "{Name:name,Location:location,State:properties.provisioningState}" -o table
+    az resource list --resource-group rg-fabric-ai-foundry --query "[].{Name:name,Type:type,Location:location}" -o table
+    ```
+
+    Sanitize output before pasting it into a ticket or screenshot. Replace subscription and tenant values, resource IDs, names, user IDs, endpoints, storage names, and private IP addresses with placeholders.
+
+3. Inspect the verified Terraform foundation:
+
+    ```powershell
+    terraform -chdir=terraform-infrastructure/src output
+    terraform -chdir=terraform-infrastructure/src state list
+    ```
+
+4. Verify the live F16 capacity in Azure Resource Manager:
+
+    ```powershell
+    az resource show --resource-group rg-fabric-ai-foundry --name fabric4de67ff8b9f58 --resource-type Microsoft.Fabric/capacities
+    ```
+
+5. Record the result as a status, not a deployment. Confirm that no workspace, lakehouse, semantic model, ontology, data agent, APIM, model deployment, or Agent 365 instance is inferred from an Azure resource group alone.
+
+## Step-by-step: choose Foundry-managed, ACA, or BYO-AKS
+
+1. Open **Microsoft Foundry** and select the intended project. Do not assume that every project shares the same region, model quota, identity, or network configuration.
+2. Record whether the need is a declarative prompt agent, containerized hosted agent, or a separate application runtime.
+3. Choose **Foundry-managed hosted agent** for the simplest managed container lifecycle.
+4. Choose **ACA/Agent Service VNet** only when the Foundry-hosted prompt or agent runtime must use the dedicated project-network configuration.
+5. Choose **ACA as a separate application runtime** when you are hosting application code yourself and Foundry is invoked or integrated as a service.
+6. Choose **bring your own AKS** only for a qualifying preview scenario that requires customer execution governance.
+7. On AKS, verify the supported cluster, dedicated labeled Kata-enabled node pool, Azure Linux, image registry, storage, subnet, DNS, firewall, UDR, monitoring, and separate hosting/workload identities.
+8. Confirm the shared responsibility table with the cluster, network, security, model, and application owners.
+9. Review `Preview only`, billing, cluster policy, private ingress/egress, and feature limitations.
+10. Deploy nothing until the owner approves region, preview, cost, data movement, cluster policy, and rollback procedures.
+
+When reviewing the AKS service in Azure portal:
+
+1. Open **Kubernetes services** and select the approved cluster.
+2. Open **Node pools** and verify a dedicated agent pool only; do not share the pool for an initial test.
+3. Open **Networking**, **Storage**, **Diagnose and solve problems**, and **Insights** and record private routes, storage, and monitoring.
+4. Open **Identity and security** and identify service identities only; never copy client secrets or keys into the screenshot.
+5. Blur tenant, subscription, client IDs, object IDs, node IP addresses, and connection strings in every image.
+
+## Step-by-step: configure a private AI Gateway or APIM route
+
+1. Determine whether the project needs a gateway for routing, aliases, quotas, caching, safety, private connectivity, or shared APIM operations.
+2. Open the parent Foundry resource and inspect **Manage > Gateways** or **Connections**. The UI rollout can vary, so use the approved Azure AI Gateway portal or APIM resource if the control is unavailable.
+3. For APIM, create or reuse a supported Standard v2, Premium v2, or private Premium VNet pattern. Do not use a public-only gateway to represent a private solution.
+4. In the Foundry resource or project, add a **Model** connection and select **Gateway**, **API Management**, or a supported source.
+5. Enter the complete gateway runtime or base URL. Verify the protocol:
+   - `/openai/v1` for an OpenAI v1 Responses or Chat Completions route.
+   - The documented `/openai` or deployment route for an Azure OpenAI deployment path.
+6. Configure caller authentication:
+   - API key and header: keep the key out of screenshots and source control.
+   - Managed identity: enable project/Foundry identity and grant only runtime gateway access.
+7. Configure provider authentication separately. APIM policies must validate the token audience and allowed managed identity client application ID.
+8. Select project or resource scope and assign only the intended projects.
+9. Test DNS resolution and a non-sensitive known-answer request from an approved network path.
+10. Verify a denied identity, wrong audience, missing scope, and unavailable backend.
+11. Enable approved logging and privacy controls without retaining raw tokens or unnecessary prompts.
+
+Sanitize portal screenshots by blurring the resource ID, identity client ID/object ID, subscription, APIM hostname, endpoint, API key, policy expression values, and user account name. Keep only the menu and configuration shape visible.
+
+## Step-by-step: create and connect Foundry IQ
+
+1. Confirm that Foundry IQ/Azure AI Search, knowledge-source, preview, network, and licensing support the intended tenant and region.
+2. Open the Foundry project and create or reuse a Foundry IQ service.
+3. Enable approved keyless/RBAC access and create a knowledge source for Blob, SharePoint, OneLake, a search index, or web retrieval.
+4. Configure allowed and blocked domains for web knowledge sources.
+5. Create a knowledge base and add only the approved sources.
+6. Select the retrieval effort and test agentic query planning with synthetic or approved public questions.
+7. Create a Foundry Toolbox endpoint or connect the knowledge-base retrieval tool directly.
+8. Grant the **agent instance identity** the approved Search Index Data Reader or equivalent role; do not substitute the developer identity.
+9. Deploy or attach the hosted/prompt agent and test citation, source, denied-source, and missing-source behavior.
+10. Confirm source permissions and user-context behavior. Retrieval grounding is not authorization.
+
+## Step-by-step: decide direct Toolbox or knowledge-base routing
+
+1. If the workload has only one retrieval source and no shared tool collection, test direct knowledge-base retrieval.
+2. If the workload needs several MCP, OpenAPI, A2A, skills, or Web/Fabric/IQ tools, create a Foundry Toolbox.
+3. Name tools and pin only security-critical tools.
+4. Configure centralized Entra/OAuth credentials or identity passthrough.
+5. Assign the consuming agent identity the `Foundry User` or specific retrieval role required by the current quickstart.
+6. Test discovery, tool search, an allowed tool call, a denied tool call, and version promotion.
+7. Add guardrails and approved network egress rules before production use.
+8. Use a knowledge base through Toolbox when multiple agents or runtimes must reuse retrieval and centralized credentials.
+
+## Step-by-step: calculate provisioned throughput
+
+1. Collect a representative 1-hour or 24-hour traffic sample: peak RPM, prompt size, completion size, cache hit rate, image count, resolution, and concurrency.
+2. Select the exact model and deployment type.
+3. Open the [Foundry PTU sizing and capacity calculator guidance](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing).
+4. Enter the current model parameters; do not reuse old PTU values after model or deployment changes.
+5. Use separate text and image calculations where the model and endpoint support images.
+6. Verify the scale increment and region; round only with the current calculator result.
+7. Run load tests with a rollback and latency target.
+8. Re-check cost, quota, regional availability, and model retirement/migration before purchase.
+
+## Step-by-step: configure Flex or compare a commercial commitment
+
+1. For delay-tolerant work, verify the exact model and deployment support `service_tier="flex"`.
+2. Implement bounded retries with exponential backoff and jitter.
+3. Implement an explicit Standard fallback only for workloads that accept normal cost and latency.
+4. Monitor HTTP 429, rejected capacity, timeouts, token usage, and fallback cost.
+5. Do not mix this request-level setting with the enterprise AI Flex Plan.
+6. Ask Microsoft Licensing or the agreement owner to verify the exact Copilot/Foundry/GitHub/Security Copilot eligible meters and commitment terms.
+7. Use the model catalog and PTU calculator for image throughput; do not reuse text-token sizing for FLUX or vision workloads.
+
+## Step-by-step: create a Copilot harness prompt agent
+
+1. Open a project in a supported Foundry region and confirm a reasoning/tool-capable model.
+2. Open **Build > Create an agent**.
+3. Select **Use the Microsoft Copilot harness**.
+4. Define a narrow instruction and response format.
+5. Add only approved toolbox, MCP, knowledge-base, filesystem, shell, web, subagent, or file tools.
+6. Apply Foundry guardrails and network egress rules.
+7. Create the agent version and record the agent instance identity.
+8. Grant the instance identity only the project/Toolbox/knowledge roles required after creation.
+9. Test generated files, shell and web boundaries, long-running behavior, a denied tool, and a consequential-action approval path.
+10. Verify that the prompt harness, its downstream tools, and the M365/Work/Fabric identity controls remain separate.
+
+Before screenshotting the Foundry portal, blur the account, tenant, project ID, project endpoint, model deployment name if sensitive, agent ID, client/object ID, and user principal name. Capture only the menu and control names required for the procedure.
+
 ## Choose the agent hosting boundary
 
 Foundry Agent Service is the management and invocation plane for prompt and hosted agents. The execution target is a separate decision.
