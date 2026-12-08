@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 ASSETS = Path(__file__).resolve().parents[1]
-OUTPUT = Path(__file__).with_name("foundry-live-deployments-guide.webm")
+OUTPUT = Path(__file__).with_name("foundry-live-deployments-guide.mp4")
 WIDTH = 1280
 HEIGHT = 720
 FPS = 30
@@ -98,8 +98,9 @@ writer = imageio.get_writer(
     str(OUTPUT),
     format="FFMPEG",
     fps=FPS,
-    codec="libvpx-vp9",
+    codec="libx264",
     pixelformat="yuv420p",
+    output_params=["-movflags", "+faststart"],
 )
 try:
     for slide in slides:
