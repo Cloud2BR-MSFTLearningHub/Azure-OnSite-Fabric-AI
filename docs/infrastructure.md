@@ -50,6 +50,20 @@ Foundry account `fa-4de67ff8b9f58` and project `fabric-ai-4de67ff8b9f58` are liv
   -Apply
 ```
 
+Live prompt agent `FabricAIMedallionDemo` uses version 1 of `gpt41mini-demo`, the Responses protocol, and a managed agent instance identity. Its repeatable test completed successfully. Deploy or test it with:
+
+```powershell
+.\infra\deploy.ps1 `
+  -Engine terraform `
+  -ResourceGroupName rg-fabric-ai-foundry `
+  -IncludeFoundryAgent `
+  -Apply
+```
+
+The agent script temporarily enables Foundry public network access, creates or finds the agent, tests one Responses request, and restores public network access to Disabled.
+
+![Live Foundry prompt agent status](assets/images/foundry-agent-live-status.png)
+
 Microsoft Purview account `pv-4de67ff8b9f58` is live in East US 2 with public network access disabled. Its DLP policy is not active until configured in the Purview portal and assigned to `Fabric AI Demo`.
 
 ![Fabric + Foundry live demo architecture](assets/images/fabric-ai-demo-live-architecture.png)

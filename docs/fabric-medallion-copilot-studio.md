@@ -39,11 +39,13 @@ Confirm regional availability and licensing before creation. F16 capacity and Co
 
 ## Current environment status
 
-The Azure subscription has `Microsoft.Fabric` registered. Terraform uses the AzureAD/Fabric provider pattern. F16 `fabric4de67ff8b9f58` is live and Active in Central US. The workspace `Fabric AI Demo` is live and assigned to F16. Live items include Bronze, Silver, and Gold lakehouses; Bronze/Silver/Gold Delta tables; a Fabric Environment; an uploaded Isolation Forest notebook; an ML experiment; an ML model; Direct Lake semantic model `FabricAIMedallionSemanticModel`; and published Data Agent `FabricAIMedallionDataAgent`. Spark notebook jobs completed successfully. Foundry account/project and deployment `gpt41mini-demo` (`gpt-4.1-mini`) are live. Microsoft Purview account `pv-4de67ff8b9f58` is live, while the Fabric DLP policy, Power BI report, ontology, Copilot Studio agent, and Foundry tool/agent connection require separate tenant or UI configuration.
+The Azure subscription has `Microsoft.Fabric` registered. Terraform uses the AzureAD/Fabric provider pattern. F16 `fabric4de67ff8b9f58` is live and Active in Central US. The workspace `Fabric AI Demo` is live and assigned to F16. Live items include Bronze, Silver, and Gold lakehouses; Bronze/Silver/Gold Delta tables; a Fabric Environment; an uploaded Isolation Forest notebook; an ML experiment; an ML model; Direct Lake semantic model `FabricAIMedallionSemanticModel`; published Data Agent `FabricAIMedallionDataAgent`; and Foundry prompt agent `FabricAIMedallionDemo`. The agent uses `gpt41mini-demo` and completed a live responses test. Spark notebook jobs completed successfully. Foundry account/project and model deployment are live. Microsoft Purview account `pv-4de67ff8b9f58` is live, while the Fabric DLP policy, Power BI report, ontology, Copilot Studio agent, and Foundry tool publication require separate tenant or UI configuration.
 
 ![Fabric + Foundry live demo architecture](assets/images/fabric-ai-demo-live-architecture.png)
 
 ![Live Fabric workspace items with owner names blurred](assets/images/fabric-ai-workspace-live-items-sanitized.png)
+
+![Live Foundry prompt agent status](assets/images/foundry-agent-live-status.png)
 
 ## Step 1: Create or preview the Fabric capacity
 

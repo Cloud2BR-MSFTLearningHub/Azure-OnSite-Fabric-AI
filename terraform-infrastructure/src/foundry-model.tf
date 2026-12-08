@@ -17,3 +17,9 @@ resource "azurerm_cognitive_deployment" "demo" {
     capacity = var.foundry_model_capacity
   }
 }
+
+resource "azurerm_role_assignment" "foundry_user" {
+  scope                = azapi_resource.project.id
+  role_definition_name = "Foundry User"
+  principal_id         = data.azurerm_client_config.current.object_id
+}

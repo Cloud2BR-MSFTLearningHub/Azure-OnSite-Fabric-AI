@@ -121,6 +121,7 @@ The Terraform profile has been applied to the demo resource group in the connect
 | Azure Key Vault | East US 2 | Azure RBAC, purge protection, and public access disabled; private endpoint approved. |
 | Microsoft Fabric capacity F16 | Active in Central US | F16 `fabric4de67ff8b9f58` is live in Central US and managed in Terraform state. East US 2 and East US quota attempts were unavailable; the module supports `-FabricCapacityLocation` and `-FabricCapacitySku` for another region/SKU. |
 | Foundry gpt-4.1-mini deployment | Running | Deployment `gpt41mini-demo` is live in East US 2 with Global Standard capacity 1 and public network access disabled. |
+| Foundry prompt agent | Active | `FabricAIMedallionDemo` version 1 uses `gpt41mini-demo`, Responses protocol, and a managed agent instance identity. A live test completed. |
 | Fabric semantic model | Live | `FabricAIMedallionSemanticModel` is a Direct Lake model over the Gold `goldmovesummary` table. |
 | Fabric Data Agent | Published | `FabricAIMedallionDataAgent` has a staging/Gold semantic-model source definition and published description. |
 | Purview | Live account | `pv-4de67ff8b9f58` is provisioned with public network disabled. Fabric DLP policy activation remains a Purview-portal tenant step. |

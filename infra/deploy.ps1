@@ -32,6 +32,8 @@ param(
 
   [switch] $IncludeFoundryModel,
 
+  [switch] $IncludeFoundryAgent,
+
   [switch] $IncludePurview,
 
   [string] $FabricCapacityAdminMember,
@@ -412,6 +414,12 @@ try {
       }
       Pop-Location
     }
+  }
+
+  if ($Apply -and $IncludeFoundryAgent.IsPresent) {
+    & (Join-Path $PSScriptRoot 'create-foundry-agent.ps1') `
+      -SubscriptionId $SubscriptionId `
+      -ResourceGroupName $ResourceGroupName
   }
 
   if (-not $Apply) {
