@@ -30,6 +30,14 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
     [View architecture](reference-architecture.md)
 
+-   **Fabric Apps with Rayfin**
+
+    ---
+
+    Build a TypeScript Fabric app with data APIs, RLS, Functions, storage, SSO, connectors, and static hosting.
+
+    [Explore Rayfin](fabric-rayfin.md)
+
 -   **Fabric medallion and Copilot Studio workshop**
 
     ---

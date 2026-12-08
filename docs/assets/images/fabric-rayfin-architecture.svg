@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Microsoft Fabric Apps with Rayfin</title>
+  <desc id="desc">Rayfin turns TypeScript data models, functions, authentication, storage, and static frontend code into managed Fabric app services.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#204b75"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#f3f6fa"/>
+  <rect x="45" y="35" width="1510" height="830" rx="24" fill="#ffffff" stroke="#06366f" stroke-width="3"/>
+  <text x="800" y="92" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="34" font-weight="700">Fabric Apps / Rayfin architecture</text>
+  <text x="800" y="126" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="18">One TypeScript code-first project becomes a hosted Fabric app with data, functions, auth, storage, and a frontend.</text>
+
+  <rect x="75" y="175" width="360" height="590" rx="20" fill="#e9eff6" stroke="#9eafc1" stroke-width="2"/>
+  <text x="255" y="215" text-anchor="middle" fill="#17324d" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Developer project</text>
+  <rect x="110" y="255" width="290" height="92" rx="12" fill="#ffffff" stroke="#b6c8da" stroke-width="2"/>
+  <text x="255" y="292" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="19" font-weight="700">TypeScript data models</text>
+  <text x="255" y="322" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="14">@entity, @role, @text, @uuid</text>
+  <rect x="110" y="370" width="290" height="92" rx="12" fill="#ffffff" stroke="#b6c8da" stroke-width="2"/>
+  <text x="255" y="407" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="19" font-weight="700">Frontend and shared contracts</text>
+  <text x="255" y="437" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="14">React/Vite or supported template</text>
+  <rect x="110" y="485" width="290" height="92" rx="12" fill="#ffffff" stroke="#b6c8da" stroke-width="2"/>
+  <text x="255" y="522" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="19" font-weight="700">Functions and connectors</text>
+  <text x="255" y="552" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="14">Server logic, lakehouse, SQL, semantic model</text>
+  <rect x="110" y="600" width="290" height="120" rx="12" fill="#fff3d6" stroke="#c59a43" stroke-width="2"/>
+  <text x="255" y="637" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Rayfin CLI</text>
+  <text x="255" y="667" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="14">dev / up / db apply / storage / status</text>
+  <text x="255" y="692" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="14">Sends schema and static files to Fabric</text>
+
+  <rect x="510" y="175" width="560" height="590" rx="20" fill="#164c7e"/>
+  <text x="790" y="215" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Rayfin-managed Fabric app</text>
+  <g fill="#dceeff" stroke="#b6c8da" stroke-width="2">
+    <rect x="545" y="255" width="230" height="105" rx="12"/>
+    <rect x="805" y="255" width="230" height="105" rx="12"/>
+    <rect x="545" y="385" width="230" height="105" rx="12"/>
+    <rect x="805" y="385" width="230" height="105" rx="12"/>
+  </g>
+  <g font-family="Segoe UI, Arial" text-anchor="middle" fill="#06366f" font-weight="700">
+    <text x="660" y="292" font-size="19">SQL data service</text>
+    <text x="660" y="320" font-size="14" font-weight="400">Schema and GraphQL APIs</text>
+    <text x="920" y="292" font-size="19">Fabric SSO</text>
+    <text x="920" y="320" font-size="14" font-weight="400">Entra ID authentication</text>
+    <text x="660" y="422" font-size="19">Functions</text>
+    <text x="660" y="450" font-size="14" font-weight="400">Server-side TypeScript</text>
+    <text x="920" y="422" font-size="19">Storage and static host</text>
+    <text x="920" y="450" font-size="14" font-weight="400">OneLake-backed files and frontend</text>
+  </g>
+  <rect x="545" y="525" width="490" height="180" rx="12" fill="#edf4fa"/>
+  <text x="790" y="560" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="20" font-weight="700">Security and authorization</text>
+  <text x="790" y="592" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Fabric SSO and item/workspace permissions</text>
+  <text x="790" y="617" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">@role decorators enforce row-level policies</text>
+  <text x="790" y="642" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Delegated connectors preserve caller access</text>
+  <text x="790" y="667" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Application functions use the app identity for external resources</text>
+
+  <rect x="1145" y="175" width="380" height="590" rx="20" fill="#e9eff6" stroke="#9eafc1" stroke-width="2"/>
+  <text x="1335" y="215" text-anchor="middle" fill="#17324d" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Fabric data sources</text>
+  <g fill="#ffffff" stroke="#b6c8da" stroke-width="2">
+    <rect x="1180" y="255" width="310" height="85" rx="12"/>
+    <rect x="1180" y="365" width="310" height="85" rx="12"/>
+    <rect x="1180" y="475" width="310" height="85" rx="12"/>
+  </g>
+  <g font-family="Segoe UI, Arial" text-anchor="middle" fill="#06366f" font-weight="700">
+    <text x="1335" y="292" font-size="19">Lakehouse or warehouse</text>
+    <text x="1335" y="320" font-size="14" font-weight="400">SQL analytics or warehouse connector</text>
+    <text x="1335" y="402" font-size="19">Semantic model</text>
+    <text x="1335" y="430" font-size="14" font-weight="400">Delegated source permissions</text>
+    <text x="1335" y="512" font-size="19">External APIs</text>
+    <text x="1335" y="540" font-size="14" font-weight="400">Server-side app identity</text>
+  </g>
+  <rect x="1180" y="605" width="310" height="120" rx="12" fill="#fff3d6" stroke="#c59a43" stroke-width="2"/>
+  <text x="1335" y="642" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Deployment result</text>
+  <text x="1335" y="672" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="14">Fabric app URL and item</text>
+  <text x="1335" y="697" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="14">Status, schema, storage, and frontend</text>
+
+  <g fill="none" stroke="#204b75" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M400 490 H510"/>
+    <path d="M1070 490 H1145"/>
+  </g>
+</svg>
