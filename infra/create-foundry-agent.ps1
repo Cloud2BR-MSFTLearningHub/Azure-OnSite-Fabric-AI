@@ -8,7 +8,7 @@ param(
   [string] $FoundryAccountName = 'fa-4de67ff8b9f58',
   [string] $FoundryProjectName = 'fabric-ai-4de67ff8b9f58',
   [string] $AgentName = 'FabricAIMedallionDemo',
-  [string] $ModelDeploymentName = 'gpt41mini-demo'
+  [string] $ModelDeploymentName = 'gpt6luna-demo'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -47,6 +47,21 @@ try {
   }
   catch {
     $agent = $null
+  }
+
+  $currentModel = $null
+  if ($agent -and $agent.versions -and $agent.versions.latest -and $agent.versions.latest.definition) {
+    $currentModel = $agent.versions.latest.definition.model
+  }
+  if ($currentModel -and $currentModel -ne $ModelDeploymentName) {
+    Write-Host "Replacing agent version model '$currentModel' with '$ModelDeploymentName'."
+    try {
+      Invoke-RestMethod -Uri $getUri -Headers $headers -Method Delete -TimeoutSec 120
+      $agent = $null
+    }
+    catch {
+      throw "Unable to replace agent '$AgentName' from model '$currentModel' to '$ModelDeploymentName': $($_.Exception.Message)"
+    }
   }
 
   if (-not $agent) {

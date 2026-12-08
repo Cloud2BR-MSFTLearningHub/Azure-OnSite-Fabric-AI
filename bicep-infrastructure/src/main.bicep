@@ -30,17 +30,17 @@ param fabricCapacitySku string = 'F16'
 @description('Entra user or service-principal object ID that administers the Fabric capacity.')
 param fabricCapacityAdminMember string = ''
 
-@description('Deploy the optional demo Foundry gpt-4.1-mini model deployment.')
+@description('Deploy the optional demo Foundry GPT-6 Luna model deployment.')
 param deployFoundryModel bool = false
 
 @description('Foundry model deployment name.')
-param foundryModelDeploymentName string = 'gpt41mini-demo'
+param foundryModelDeploymentName string = 'gpt6luna-demo'
 
 @description('Foundry model name.')
-param foundryModelName string = 'gpt-4.1-mini'
+param foundryModelName string = 'gpt-6-luna'
 
 @description('Foundry model version.')
-param foundryModelVersion string = '2025-04-14'
+param foundryModelVersion string = '2026-09-22'
 
 @description('Foundry model deployment SKU.')
 param foundryModelSku string = 'GlobalStandard'
@@ -48,14 +48,14 @@ param foundryModelSku string = 'GlobalStandard'
 @description('Foundry model deployment capacity units.')
 param foundryModelCapacity int = 1
 
-@description('Deploy the live text-embedding-3-small serverless deployment.')
+@description('Deploy the live text-embedding-3-large serverless deployment.')
 param deployFoundryEmbedding bool = false
 
 @description('Foundry embedding deployment name.')
-param foundryEmbeddingDeploymentName string = 'text-embedding-3-small'
+param foundryEmbeddingDeploymentName string = 'text-embedding-3-large'
 
 @description('Foundry embedding model name.')
-param foundryEmbeddingModelName string = 'text-embedding-3-small'
+param foundryEmbeddingModelName string = 'text-embedding-3-large'
 
 @description('Foundry embedding model version.')
 param foundryEmbeddingModelVersion string = '1'

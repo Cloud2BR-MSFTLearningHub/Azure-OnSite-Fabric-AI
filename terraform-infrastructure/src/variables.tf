@@ -99,13 +99,13 @@ variable "deploy_foundry_embedding" {
 variable "foundry_embedding_deployment_name" {
   description = "Name of the Foundry embedding model deployment."
   type        = string
-  default     = "text-embedding-3-small"
+  default     = "text-embedding-3-large"
 }
 
 variable "foundry_embedding_model_name" {
   description = "Foundry embedding model name."
   type        = string
-  default     = "text-embedding-3-small"
+  default     = "text-embedding-3-large"
 }
 
 variable "foundry_embedding_model_version" {
@@ -117,19 +117,19 @@ variable "foundry_embedding_model_version" {
 variable "foundry_model_deployment_name" {
   description = "Name of the Foundry model deployment."
   type        = string
-  default     = "gpt41mini-demo"
+  default     = "gpt6luna-demo"
 }
 
 variable "foundry_model_name" {
   description = "Foundry model name."
   type        = string
-  default     = "gpt-4.1-mini"
+  default     = "gpt-6-luna"
 }
 
 variable "foundry_model_version" {
   description = "Foundry model version."
   type        = string
-  default     = "2025-04-14"
+  default     = "2026-09-22"
 }
 
 variable "foundry_model_sku" {

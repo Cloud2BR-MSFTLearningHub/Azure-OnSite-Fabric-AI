@@ -77,7 +77,7 @@ Read the [security architecture guide](security-architecture.md) before configur
 
 ## What is and is not deployed
 
-The existing Terraform and Bicep entry points provision the Foundry/network foundation and optional Fabric, workspace, and model resources. The live demo also has a `gpt41mini-demo` Foundry deployment. They do not automatically create semantic models, reports, ontology items, Fabric IQ/Foundry IQ knowledge bases, Purview policies, Copilot Studio agents, or Defender/Sentinel onboarding.
+The existing Terraform and Bicep entry points provision the Foundry/network foundation and optional Fabric, workspace, and model resources. The live demo also has `gpt6luna-demo` and `text-embedding-3-large` Foundry deployments. They do not automatically create semantic models, reports, ontology items, Fabric IQ/Foundry IQ knowledge bases, Purview policies, Copilot Studio agents, or Defender/Sentinel onboarding.
 
 Run the safe local sample and tool-selection checks from the repository root:
 

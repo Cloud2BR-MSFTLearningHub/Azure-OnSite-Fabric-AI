@@ -40,7 +40,7 @@ The deployment wrapper now preflights Microsoft Graph before workspace creation.
 The live demo workspace is `Fabric AI Demo`, assigned to F16 capacity `fabric4de67ff8b9f58` in Central US. The live workspace contains Bronze, Silver, and Gold lakehouses, an Environment, a Medallion ML notebook, an ML experiment, and an ML model. The notebook was uploaded and its Spark job completed through the Fabric Job Scheduler.
 Microsoft Purview account `pv-4de67ff8b9f58` is live in East US 2 with public network disabled. A Fabric DLP policy and sensitivity labels remain tenant/portal configuration.
 
-Foundry account `fa-4de67ff8b9f58` and project `fabric-ai-4de67ff8b9f58` are live in East US 2 with public network access disabled. Live deployment `gpt41mini-demo` uses `gpt-4.1-mini`, Global Standard SKU, and capacity 1. Deploy or preserve it with:
+Foundry account `fa-4de67ff8b9f58` and project `fabric-ai-4de67ff8b9f58` are live in East US 2 with public network access disabled. Live deployment `gpt6luna-demo` uses `gpt-6-luna`, version `2026-09-22`, Global Standard SKU, and capacity 1. Deploy or preserve it with:
 
 ```powershell
 .\infra\deploy.ps1 `
@@ -50,7 +50,7 @@ Foundry account `fa-4de67ff8b9f58` and project `fabric-ai-4de67ff8b9f58` are liv
   -Apply
 ```
 
-A second live serverless deployment is `text-embedding-3-small`, model version 1, with Standard deployment status and no policy added. Deploy or preserve it through the same IaC entry point with:
+A second live serverless deployment is `text-embedding-3-large`, model version 1, with Standard deployment status and no policy added. Deploy or preserve it through the same IaC entry point with:
 
 ```powershell
 .\infra\deploy.ps1 `
@@ -60,7 +60,7 @@ A second live serverless deployment is `text-embedding-3-small`, model version 1
   -Apply
 ```
 
-Live prompt agent `FabricAIMedallionDemo` uses version 1 of `gpt41mini-demo`, the Responses protocol, and a managed agent instance identity. Its repeatable test completed successfully. Deploy or test it with:
+Live prompt agent `FabricAIMedallionDemo` uses `gpt6luna-demo`, the Responses protocol, and a managed agent instance identity. Deploy or test it with:
 
 ```powershell
 .\infra\deploy.ps1 `
@@ -170,7 +170,7 @@ The Azure subscription has the `Microsoft.Fabric` resource provider registered. 
 
 F16 `fabric4de67ff8b9f58` is the current live example in Central US and is imported into Terraform state. East US 2 and East US quota attempts did not create a capacity, while Central US succeeded. The workspace step is now separated from Azure capacity creation and requires the signed-in Fabric tenant identity to have active entitlement. Existing Foundry, VNet, private endpoint/DNS, Search, Storage, Cosmos DB, and Key Vault resources remain deployed.
 
-The optional profile is **not enabled by default** because Azure AI Search Basic, private endpoints, Cosmos DB usage, storage, and Key Vault can incur recurring charges. It creates private resource foundations. Foundry model deployment `gpt41mini-demo` is managed with `-IncludeFoundryModel`; it is live and imported into Terraform state. Capability hosts/connections and agent network injection remain separate and may be immutable after creation. Review the [Standard Agent setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup) and [capability host constraints](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/capability-hosts) before wiring resources to a project.
+The optional profile is **not enabled by default** because Azure AI Search Basic, private endpoints, Cosmos DB usage, storage, and Key Vault can incur recurring charges. It creates private resource foundations. The current Foundry chat deployment `gpt6luna-demo` is managed with `-IncludeFoundryModel`; the optional embedding deployment `text-embedding-3-large` is managed with `-IncludeFoundryEmbedding`. Capability hosts/connections and agent network injection remain separate and may be immutable after creation. Review the [Standard Agent setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup) and [capability host constraints](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/capability-hosts) before wiring resources to a project.
 
 Azure AI Search is placed in `eastus` by default, independently of the Foundry/network region (`eastus2` by default), so it can be moved if a region lacks capacity. Its private endpoint remains in the VNet region. Override the Search location with `-AgentSearchLocation` when using the deployment wrapper.
 
@@ -189,9 +189,11 @@ The repository scripts and API runs created and verified:
 | Executive report | `Fabric Move Exception Report`, connected to the live Direct Lake semantic model |
 | Notebook and Environment | `Fabric AI Medallion ML` attached to `Fabric AI Environment` and Gold lakehouse for Spark execution |
 | ML experiment/model | `MoveExceptionExperiment` and `IsolationForest` |
-| Foundry model | `gpt41mini-demo`, `gpt-4.1-mini`, Running |
-| Foundry embedding | `text-embedding-3-small`, model version 1, Running |
+| Foundry model | `gpt6luna-demo`, `gpt-6-luna` version `2026-09-22`, Running |
+| Foundry embedding | `text-embedding-3-large`, model version 1, Running |
 | Data Agent | `FabricAIMedallionDataAgent`, staging definition and published description updated |
+
+![Live current Foundry model deployments](assets/images/foundry-current-model-deployments.png)
 
 The live `Fabric Move Exception Report` is connected to `FabricAIMedallionSemanticModel`. Repeat the Fabric workspace, lakehouse, semantic-model, and report provisioning with:
 
