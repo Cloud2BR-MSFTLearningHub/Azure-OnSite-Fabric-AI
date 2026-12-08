@@ -26,6 +26,8 @@
 | [Microsoft Foundry deep dive](docs/foundry-deep-dive.md) | Design, build, evaluate, secure, and operate an AI agent. |
 | [Infrastructure templates](docs/infrastructure.md) | Preview and deploy the private Foundry foundation with Bicep or Terraform. |
 
+See [industry applications](docs/fabric-foundry-agents.md#industry-applications) for examples covering the supplied verticals and categories.
+
 Terraform configuration is organized under [`terraform-infrastructure/`](terraform-infrastructure/README.md).
 Bicep configuration is organized under [`bicep-infrastructure/`](bicep-infrastructure/README.md).
 

@@ -261,23 +261,37 @@ For example, a Foundry agent could call an A2A-compatible specialist that has be
 
 ### Industry applications
 
-The Fabric-to-Foundry pattern can support different tasks when each organization supplies its own curated, permissioned data product and domain rules. These examples are distinct by industry and are illustrative, not deployed integrations or a claim that the same model fits every sector.
+Each organization supplies its own approved data, definitions, and domain rules. For every example, ingest the relevant records into Fabric, curate and validate them through Bronze/Silver/Gold, and expose approved measures or sources through a semantic model or Fabric data agent. Where the connection is supported and configured, a Foundry or Copilot Studio agent can use that data to answer questions and cite available evidence; Power BI can present the same governed metrics. These are illustrative applications, not deployed integrations or automatic business decisions.
 
-| Industry | Fabric data product | Distinct Foundry assistant outcome and boundary |
+The table covers each **unique vertical and category** in the supplied list; repeated rows are consolidated.
+
+| Vertical and category | Fabric data product | Illustrative assistant application and boundary |
 | --- | --- | --- |
-| **Insurance** | Policy, claims, repair, and payment records | Surface suspicious claims or missing evidence for an adjuster; never deny or pay a claim automatically. |
-| **Capital Markets** | Trade, position, settlement, and reference data | Explain settlement breaks and exposure exceptions; do not place orders or give investment advice. |
-| **Banking** | Commercial loans, covenant schedules, and payment history | Flag covenant concerns for a relationship officer; do not make credit or lending decisions. |
-| **Health Provider** | De-identified admissions, beds, staffing, and supply data | Summarize operational capacity constraints; do not diagnose, recommend treatment, or expose patient-level data in a shared demo. |
-| **Oil & Gas** | Asset telemetry, inspection results, and maintenance work orders | Prioritize maintenance investigations; do not control equipment, initiate shutdowns, or override safety systems. |
-| **Transport & Travel** | Flight status, reservations, baggage events, and travel policies | Summarize passenger disruption options; a person confirms itinerary changes, refunds, or rebooking. |
-| **Real Estate** | Building meters, maintenance work orders, occupancy, and lease dates | Rank energy or facilities issues by site; facilities staff approve interventions and retain control of building systems. |
-| **IT Services & Business Advisory** | Service-desk tickets, asset inventory, SLAs, and capacity plans | Identify recurring SLA and capacity issues; do not modify tickets or access production systems. |
-| **Other Professional Services** | Engagement documents, contracts, matter milestones, and approved knowledge content | Retrieve obligations and deadlines with source references; a qualified professional validates the result, which is not legal advice. |
-| **Nonprofit & IGO** | Grant budgets, disbursements, milestones, and program outcomes | Reconcile grant progress and outcome evidence; do not automate beneficiary eligibility or funding decisions. |
-| **Media & Entertainment** | Content metadata, rights windows, campaign delivery, and invoices | Find rights, date, or campaign mismatches; a rights owner confirms clearance before publication. |
+| **Insurance — Other Direct Insurance Carrier** | Policies, claims, repair estimates, and payments | Flag incomplete claim evidence for an adjuster; do not automatically deny or pay claims. |
+| **Insurance — Agents & Brokers** | Approved policy options, coverage dates, and renewal records | Summarize renewal gaps for a broker to review; do not bind coverage or recommend a policy automatically. |
+| **Capital Markets — Investment Banking** | Deal milestones, approved research, and transaction documents | Summarize missing due-diligence items for a deal team; do not place orders or provide investment advice. |
+| **Banking — Commercial Banking** | Commercial loans, covenant schedules, and payment history | Flag covenant concerns for a relationship officer; do not make credit or lending decisions. |
+| **Health Provider — Hospitals** | De-identified admissions, beds, staffing, and supply data | Summarize operational capacity constraints; do not diagnose, recommend treatment, or expose patient records in a shared demo. |
+| **Oil & Gas — Oil & Gas** | Asset telemetry, inspection results, and maintenance work orders | Identify maintenance investigations for engineers; do not control equipment or override safety systems. |
+| **Transport & Travel — Warehousing & Storage** | Inventory, warehouse capacity, shipment events, and dwell times | Explain inventory discrepancies or congestion for a warehouse operator; do not change stock records automatically. |
+| **Transport & Travel — Transport Support Activities** | Shipment milestones, carrier schedules, and exception records | Identify delayed handoffs for a dispatcher; a person approves rerouting or customer commitments. |
+| **Transport & Travel — Other Amusement and Recreation** | Reservations, attendance, staffing, and maintenance schedules | Summarize demand and resource constraints for operators; do not change reservations or safety procedures. |
+| **Real Estate — Construction of Buildings** | Project schedules, budgets, change orders, and inspection milestones | Highlight schedule or cost exceptions for a project manager; do not approve changes or certify building safety. |
+| **IT Services & Business Advisory — Managed Services** | Service-desk tickets, asset inventory, SLAs, and capacity plans | Identify recurring SLA and capacity issues for an operator; do not modify tickets or production systems. |
+| **IT Services & Business Advisory — Management Consulting** | Approved engagement plans, milestones, and deliverables | Summarize delivery risks for a consultant; do not make client decisions or expose another client's material. |
+| **IT Services & Business Advisory — Accounting & Tax Services** | Approved ledgers, reconciliations, filing schedules, and supporting documents | Flag missing reconciliation evidence for an accountant; a qualified professional reviews filings and advice. |
+| **IT Services & Business Advisory — System Integration** | Interface inventories, test results, deployment milestones, and issue logs | Summarize integration-test failures for an engineer; do not deploy changes or access systems without authorization. |
+| **Other Professional Services — Legal** | Approved matter documents, deadlines, and obligations | Retrieve relevant passages with source references for a qualified professional; the output is not legal advice. |
+| **Other Professional Services — Commercial Contractual** | Contract terms, renewal dates, deliverables, and amendments | Flag expiring obligations for contract owners; do not interpret or amend a contract without review. |
+| **Other Professional Services — Consumer Transactional** | Approved transaction records, service requests, and timelines | Summarize missing documents for a case worker; do not complete transactions or disclose another customer's records. |
+| **Other Professional Services — Structural Engineering Svcs** | Inspection reports, drawings, project milestones, and issue logs | Find unresolved design-review items for an engineer; do not certify structural safety or replace engineering judgment. |
+| **Other Professional Services — Architectural Services** | Approved design documents, revisions, requirements, and approvals | Summarize outstanding design coordination items for an architect; do not approve designs or code compliance. |
+| **Nonprofit & IGO — Member Organizations** | Membership records, program participation, and approved communications | Summarize participation trends for program staff; do not automate membership or beneficiary decisions. |
+| **Media & Entertainment — Ad Agencies & Ad Sales/Service** | Campaign bookings, delivery metrics, creative approvals, and rights windows | Flag campaign delivery or rights mismatches for a campaign owner; do not publish or change campaigns automatically. |
 
-The source table also includes `N/A`, `Unknown`, `Not in source`, and `Other - Unsegmented`; these are data-quality or catch-all values, not industries, so they are intentionally not presented as use cases. Apply the [Zero Trust demo controls](zero-trust-demo.md#zero-trust-controls-and-acceptance-checks) to every scenario, including least-privilege access, human review, and service-specific network and data protections.
+`N/A` / `Unknown`, `Not in source`, and `Other - Unsegmented` are incomplete or catch-all classifications, not separate industries. Retain them as data-quality exceptions for an owner to review rather than inferring a category or discarding records.
+
+Apply the [Zero Trust demo controls](zero-trust-demo.md#zero-trust-controls-and-acceptance-checks) to every scenario: use synthetic data for demonstrations, authorize the effective identity at each hop, enforce source and row-level access, protect sensitive prompts and evidence, and test allowed and denied users. A human with the appropriate domain qualifications reviews consequential outcomes. Validate licensing, feature availability, privacy, retention, and any sector-specific requirements before production use.
 
 ### Suggested session flow
 
