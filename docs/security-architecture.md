@@ -94,6 +94,25 @@ Fabric's OneLake catalog supports ownership, discovery, endorsement, and lineage
 4. For AI interaction governance, evaluate [Purview for AI](https://learn.microsoft.com/en-us/purview/ai-microsoft-purview) and the current Foundry integration, licensing, user-context requirements, and coverage. Microsoft's [Defender onboarding guidance](https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-onboarding) notes that its described Purview integration does not include Foundry agent data or context. Do not assume complete agent or MCP visibility.
 5. Before real-data use, review the Fabric IQ warning about processing outside Azure's compliance boundary, geography, model/provider terms, retention, and any downstream client or third-party service. Obtain privacy and security approval.
 
+### Per-request token usage and diagnostic logs
+
+![Foundry per-request token usage diagnostic flow](assets/images/foundry-per-request-token-usage.png)
+
+Enable **Request and Response Logs** and **Azure OpenAI Request Usage** as Foundry diagnostic categories. They provide request-level model/deployment, token, cache, caller-context, and latency evidence in Azure Storage or Log Analytics.
+
+- `promptTokens` and `completionTokens` describe input and output usage.
+- Cache fields show reads and 30-minute/12-hour cache-write usage for supported short-context and long-context requests.
+- `timeToFirstTokenMs` and `timeToLastTokenMs` support latency analysis.
+- `callerObjectId` is available only for supported authenticated caller paths and can be empty.
+- Token fields can be arrays or null, and a record is not guaranteed to be a unique request.
+
+Do not treat diagnostic logging as authorization or DLP. Protect the workspace, storage, logs, retention, and exported prompts/metadata with RBAC and data handling rules. Use a privacy-approved correlation ID and avoid storing unnecessary prompt/response content.
+
+Public references:
+
+- [Enable diagnostic logging for Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/how-to/diagnostic-logging)
+- [Monitoring data reference for Azure OpenAI](https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference)
+
 ## 5. Detect and respond with Defender and optional Sentinel
 
 **Microsoft Defender for Cloud** helps assess supported Azure resource posture and, with the appropriate paid plan, detect threats to Foundry AI workloads. Enable and scope the [AI services threat protection plan](https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-onboarding) at the subscription, review supported resources and alerts, assign an owner, and test the response process. Defender does not replace network isolation, Fabric permissions, or human review. Review whether prompt evidence is enabled, who can see it, its retention, and its downstream integrations. Review [AI security posture licensing](https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-security-posture), including separate Agent 365 requirements for supported agent-level capabilities.

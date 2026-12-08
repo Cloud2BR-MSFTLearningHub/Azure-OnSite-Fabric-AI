@@ -68,6 +68,21 @@ Place the gateway deliberately:
 
 APIM deployment, tier selection, private connectivity, policies, and data handling are workload-specific. Review region support, pricing, backend authentication, logging of prompts and results, private DNS and endpoints, and managed identity. Do not deploy APIM solely for a single direct model call. For current gateway capabilities, see [AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities).
 
+## Per-request token usage in Foundry diagnostics
+
+![Foundry per-request token usage diagnostic flow](assets/images/foundry-per-request-token-usage.png)
+
+Enable a diagnostic setting on the Foundry resource and select **Azure OpenAI Request Usage** plus **Request and Response Logs** where supported. Send records to Log Analytics for KQL and Azure Storage for JSON audit/archive.
+
+The diagnostic record provides model and deployment names, prompt/completion tokens, prompt-cache reads and cache writes, short/long-context fields, streaming mode, latency, and caller object ID where available. Azure OpenAI Request Usage fields are arrays or null and one record is not guaranteed to represent a unique request.
+
+Use diagnostic usage for cost/capacity analysis, cache and latency tuning, deployment/model attribution, and supported caller investigation. Diagnostics do not grant authorization or replace Purview DLP. Restrict log workspace/storage access and retention, and avoid storing unnecessary prompt or response content.
+
+Official reference:
+
+- [Enable diagnostic logging for Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/how-to/diagnostic-logging)
+- [Azure OpenAI monitoring data reference](https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference)
+
 ## Foundry, Purview, and end-user identity correlation
 
 APIM managed identity is a backend authentication identity for the gateway. It is not the signed-in user's identity and cannot by itself create end-user audit records in Foundry or Purview. When the application requires end-user tracking, use a separate design:

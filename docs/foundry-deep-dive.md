@@ -68,6 +68,55 @@ Auto-upgrade behavior depends on deployment type. Standard, Global Standard, Dat
 
 Prepare an evaluation dataset before choosing the target. Freeze the inputs, ground truth, and success criteria, and inventory the model deployment type and existing retirement date. Migrating fine-tuned workloads is outside the base-model auto-upgrade path; re-tuning or retraining may be required.
 
+## Per-request token usage in diagnostic logs
+
+![Foundry per-request token usage diagnostic flow](assets/images/foundry-per-request-token-usage.png)
+
+Microsoft Foundry diagnostic settings can route resource logs to Log Analytics or Azure Storage. Use **Request and Response Logs** for request metadata and **Azure OpenAI Request Usage** for detailed token and latency records. This provides request-level usage without requiring the application to add a separate token-count logger.
+
+| Diagnostic field | Operational use |
+| --- | --- |
+| `promptTokens` / `completionTokens` | Input and output token counts for cost and capacity analysis. |
+| `modelName` / `modelDeploymentName` / `modelVersion` | Identify the model and deployment that handled the request. |
+| `callerObjectId` | Available authenticated-caller context for supported Entra-authenticated requests. It can be empty on some request paths. |
+| `cachedTokens` / cache-write fields | Measure prompt-cache reads and 30-minute or 12-hour cache-write usage. |
+| `timeToFirstTokenMs` / `timeToLastTokenMs` | Measure streaming and response latency. |
+| `CorrelationId` | Join records and correlate requests with application traces. |
+
+Azure OpenAI Request Usage records contain arrays of integers for token fields and short-context or long-context fields, depending on how the request was processed. Token fields can be null when not applicable.
+
+Enable `Audit Logs`, `Request and Response Logs`, `Azure OpenAI Request Usage`, and `AllMetrics` on the Foundry resource. The data can take up to two hours to appear. Configure retention, Azure RBAC, private destinations, and data handling before enabling it.
+
+Example Log Analytics query:
+
+```kusto
+AzureDiagnostics
+| where TimeGenerated > ago(24h)
+| where _ResourceId =~ "<your-foundry-resource-id>"
+| where Category == "AzureOpenAIRequestUsage"
+| extend P = parse_json(properties_s)
+| project
+    TimeGenerated,
+    CorrelationId,
+    ModelDeploymentName = tostring(P.modelDeploymentName),
+    ModelName = tostring(P.modelName),
+    PromptTokens = P.promptTokens,
+    CachedTokens = P.cachedTokens,
+    GeneratedTokens = P.generatedTokens,
+    TimeToFirstTokenMs = todouble(P.timeToFirstTokenMs),
+    TimeToLastTokenMs = todouble(P.timeToLastTokenMs)
+| order by TimeGenerated desc
+| take 100
+```
+
+Diagnostic records are evidence for cost, performance, and caller context. They are not authorization or DLP enforcement. Test retention, caller context, and record visibility before relying on them for chargeback or compliance.
+
+Public references:
+
+- [Enable diagnostic logging for Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/how-to/diagnostic-logging)
+- [Monitoring data reference for Azure OpenAI](https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference)
+- [Monitor model deployments in Microsoft Foundry Models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/monitor-models)
+
 ## 1. Select an agent approach
 
 - **Prompt agent:** define instructions, a model, and tools in the portal or SDK; Foundry hosts the agent. Start here when declarative behavior meets the need.

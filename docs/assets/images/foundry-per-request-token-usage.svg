@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc">
+  <title id="title">Foundry per-request token usage in diagnostic logs</title>
+  <desc id="desc">A Foundry model request emits request metadata and token usage to Azure Monitor diagnostic destinations for cost, latency, cache, and caller analysis.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#204b75"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="760" fill="#f3f6fa"/>
+  <rect x="45" y="35" width="1510" height="690" rx="24" fill="#ffffff" stroke="#06366f" stroke-width="3"/>
+  <text x="800" y="92" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="32" font-weight="700">Per-request token usage in Foundry diagnostic logs</text>
+  <text x="800" y="126" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="17">Request-level visibility for cost, cache, latency, model, deployment, and supported caller context</text>
+
+  <rect x="80" y="185" width="300" height="330" rx="18" fill="#e9eff6" stroke="#9eafc1" stroke-width="2"/>
+  <text x="230" y="225" text-anchor="middle" fill="#17324d" font-family="Segoe UI, Arial" font-size="22" font-weight="700">Model request</text>
+  <rect x="115" y="270" width="230" height="76" rx="12" fill="#ffffff" stroke="#b6c8da" stroke-width="2"/>
+  <text x="230" y="302" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Prompt and context</text>
+  <text x="230" y="327" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="14">User, agent, or service call</text>
+  <rect x="115" y="375" width="230" height="76" rx="12" fill="#ffffff" stroke="#b6c8da" stroke-width="2"/>
+  <text x="230" y="407" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Model response</text>
+  <text x="230" y="432" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="14">Streaming or non-streaming</text>
+
+  <rect x="470" y="185" width="380" height="330" rx="18" fill="#164c7e"/>
+  <text x="660" y="225" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial" font-size="22" font-weight="700">Foundry diagnostic records</text>
+  <rect x="505" y="270" width="310" height="55" rx="10" fill="#dceeff"/>
+  <text x="660" y="304" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Model and deployment metadata</text>
+  <rect x="505" y="340" width="310" height="55" rx="10" fill="#ffffff"/>
+  <text x="660" y="374" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Prompt, completion, cache tokens</text>
+  <rect x="505" y="410" width="310" height="55" rx="10" fill="#ffffff"/>
+  <text x="660" y="444" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="17" font-weight="700">Caller object ID when available</text>
+
+  <rect x="940" y="185" width="610" height="330" rx="18" fill="#e9eff6" stroke="#9eafc1" stroke-width="2"/>
+  <text x="1245" y="225" text-anchor="middle" fill="#17324d" font-family="Segoe UI, Arial" font-size="22" font-weight="700">Observability destinations</text>
+  <rect x="975" y="270" width="250" height="95" rx="12" fill="#ffffff" stroke="#b6c8da" stroke-width="2"/>
+  <text x="1100" y="307" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Log Analytics</text>
+  <text x="1100" y="335" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="14">KQL by request, caller, model</text>
+  <rect x="1265" y="270" width="250" height="95" rx="12" fill="#ffffff" stroke="#b6c8da" stroke-width="2"/>
+  <text x="1390" y="307" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Azure Storage</text>
+  <text x="1390" y="335" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="14">JSON blobs for audit/backup</text>
+  <rect x="975" y="390" width="540" height="95" rx="12" fill="#fff3d6" stroke="#c59a43" stroke-width="2"/>
+  <text x="1245" y="425" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="18" font-weight="700">Azure OpenAI Request Usage</text>
+  <text x="1245" y="452" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="14">Cached/read/write, long context, TTFT, total latency</text>
+
+  <g fill="none" stroke="#204b75" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M380 350 H470"/>
+    <path d="M850 350 H940"/>
+  </g>
+
+  <rect x="80" y="555" width="1470" height="125" rx="16" fill="#102d4e"/>
+  <text x="815" y="590" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial" font-size="20" font-weight="700">Per-request fields do not replace application or data authorization</text>
+  <text x="815" y="620" text-anchor="middle" fill="#dce8f4" font-family="Segoe UI, Arial" font-size="15">A diagnostic row can show tokens, model, deployment, latency, and caller context. It may not contain caller context for every authentication path.</text>
+  <text x="815" y="650" text-anchor="middle" fill="#dce8f4" font-family="Segoe UI, Arial" font-size="15">Logs can contain sensitive metadata; use retention, RBAC, private storage, and approved governance.</text>
+</svg>

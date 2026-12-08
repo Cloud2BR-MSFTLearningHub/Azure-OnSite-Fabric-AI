@@ -74,6 +74,16 @@ Use this split:
 
 Purview can add labeling, DLP, audit, and AI interaction governance only for supported workloads and integrations. Confirm current Foundry/Purview coverage before claiming end-user lineage or prompt/response visibility. Do not log raw access tokens. Redact prompts and tool results unless the data owner and security team approve collection and retention.
 
+### Per-request token usage in Foundry logs
+
+![Per-request Foundry token usage flow](assets/images/foundry-per-request-token-usage.png)
+
+Enable the Foundry **Azure OpenAI Request Usage** and **Request and Response** diagnostic log categories to get request-level model, deployment, caller, token, cache, and latency context. Prompt and completion usage can support cost and capacity review; cached-token fields show prompt-cache reads and cache-write tiers; caller object ID is available only when the authentication/request path exposes it.
+
+Route records to Log Analytics for KQL or Azure Storage for JSON archive. Use Azure RBAC, retention, private destinations, and approved data handling. Diagnostics are observability evidence, not authorization or Purview DLP enforcement.
+
+See [Foundry diagnostic logging](https://learn.microsoft.com/en-us/azure/foundry/how-to/diagnostic-logging) and [Azure OpenAI monitoring data reference](https://learn.microsoft.com/en-us/azure/foundry/openai/monitor-openai-reference).
+
 For the current gateway capabilities and policy samples, see [AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities).
 
 Start with an existing curated Fabric data product and its established semantic model. Add an ontology when shared business entities and relationships improve the scenario. Add Foundry IQ when multi-source retrieval over approved documents or ontology context is needed. Keep data-source permissions, the user's identity, tool connection identity, and agent identity explicit and test their behavior separately.

@@ -34,6 +34,8 @@ The demo separates governed data preparation from AI retrieval and orchestration
 
 ![Foundry hosted agent managed compute](docs/assets/images/foundry-managed-compute.png)
 
+![Foundry per-request token usage diagnostic flow](docs/assets/images/foundry-per-request-token-usage.png)
+
 ![Agentic AI with context: a complete layered building](docs/assets/images/agentic-ai-building-with-context.png)
 
 The intended request path is:
