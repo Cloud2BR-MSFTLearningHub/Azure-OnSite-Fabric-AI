@@ -72,6 +72,21 @@ Live prompt agent `FabricAIMedallionDemo` uses `gpt6luna-demo`, the Responses pr
 
 The agent script temporarily enables Foundry public network access, creates or finds the agent, tests one Responses request, and restores public network access to Disabled.
 
+## Demo public-access profile
+
+For a simple public demo, the Terraform and Bicep templates enable public network access by default for Foundry/Cognitive Services, Storage, Azure AI Search, Cosmos DB, Key Vault, and Purview. Private endpoints and private DNS zones remain documented and provisioned as defense-in-depth dependencies, but public access is not disabled solely to simplify or troubleshoot the demo.
+
+Set `enable_demo_public_access=false` in Terraform or `enableDemoPublicAccess=false` in Bicep to switch to private-only defaults. The laptop-IP allowlist can then be enabled separately with `-IncludeClientIpAllowlist`.
+
+Live demo status:
+
+| Resource | Public demo state |
+| --- | --- |
+| Foundry/Cognitive Services | Public network enabled with `Allow` ACL in the demo profile |
+| Azure AI Search | Public network enabled with no IP restriction in the demo profile |
+| Storage, Cosmos DB, and Key Vault | Azure policy/service state may keep public network access disabled; private endpoints remain the fallback |
+| Purview | Remains private-only; Microsoft tenant or policy returned a blocking 409 for public activation |
+
 ## Laptop public IP allowlist
 
 Use `-IncludeClientIpAllowlist` with the deployment wrapper to detect the laptop's active public IPv4 address and configure supported resource firewalls dynamically:

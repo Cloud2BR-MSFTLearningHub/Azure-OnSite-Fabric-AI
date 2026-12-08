@@ -60,6 +60,8 @@ To allow the active public IPv4 address of the laptop running the deployment to 
 
 The deployment wrapper detects the current public IPv4 address dynamically and passes it into Terraform or Bicep as `laptop_public_ip_address` or `laptopPublicIpAddress`. It is used only in Azure resource network rules and is not written to repository files. Re-run it after reconnecting through a network that changes the public IP.
 
+The demo profile enables public Foundry and Azure AI Search access by default. Storage, Cosmos DB, Key Vault, and Purview may remain private when subscription policy or service configuration blocks public activation; private endpoints remain provisioned. Set `enable_demo_public_access=false` or `enableDemoPublicAccess=false` to choose an explicit private profile.
+
 ## Deploy with Bicep
 
 Sign in to Azure, set the target subscription, and run Azure `what-if` through the repository wrapper:

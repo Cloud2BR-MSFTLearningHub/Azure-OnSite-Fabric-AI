@@ -46,12 +46,12 @@ resource "azapi_resource" "agent_storage" {
       allowSharedKeyAccess         = false
       defaultToOAuthAuthentication = true
       minimumTlsVersion            = "TLS1_2"
-      publicNetworkAccess          = var.enable_laptop_ip_allowlist ? "Enabled" : "Disabled"
+      publicNetworkAccess          = var.enable_demo_public_access || var.enable_laptop_ip_allowlist ? "Enabled" : "Disabled"
       supportsHttpsTrafficOnly     = true
       networkAcls = {
-        bypass              = var.enable_laptop_ip_allowlist ? "AzureServices" : "None"
-        defaultAction       = "Deny"
-        ipRules             = var.enable_laptop_ip_allowlist ? [{ value = var.laptop_public_ip_address, action = "Allow" }] : []
+        bypass              = var.enable_demo_public_access ? "AzureServices" : (var.enable_laptop_ip_allowlist ? "AzureServices" : "None")
+        defaultAction       = var.enable_demo_public_access ? "Allow" : "Deny"
+        ipRules             = var.enable_laptop_ip_allowlist && !var.enable_demo_public_access ? [{ value = var.laptop_public_ip_address, action = "Allow" }] : []
         virtualNetworkRules = []
       }
     }
@@ -69,12 +69,12 @@ resource "azurerm_search_service" "agent" {
   sku                           = "basic"
   replica_count                 = 1
   partition_count               = 1
-  public_network_access_enabled = var.enable_laptop_ip_allowlist
+  public_network_access_enabled = var.enable_demo_public_access || var.enable_laptop_ip_allowlist
   local_authentication_enabled  = false
 }
 
 resource "azapi_update_resource" "agent_search_network" {
-  count = var.deploy_agent_dependencies && var.enable_laptop_ip_allowlist ? 1 : 0
+  count = var.deploy_agent_dependencies && (var.enable_demo_public_access || var.enable_laptop_ip_allowlist) ? 1 : 0
 
   type        = "Microsoft.Search/searchServices@2023-11-01"
   resource_id = azurerm_search_service.agent[0].id
@@ -83,7 +83,7 @@ resource "azapi_update_resource" "agent_search_network" {
     properties = {
       publicNetworkAccess = "enabled"
       networkRuleSet = {
-        ipRules = [{ value = var.laptop_public_ip_address }]
+        ipRules = var.enable_laptop_ip_allowlist && !var.enable_demo_public_access ? [{ value = var.laptop_public_ip_address }] : []
       }
     }
   }
@@ -97,8 +97,8 @@ resource "azurerm_cosmosdb_account" "agent" {
   location                          = var.location
   offer_type                        = "Standard"
   kind                              = "GlobalDocumentDB"
-  public_network_access_enabled     = var.enable_laptop_ip_allowlist
-  ip_range_filter                   = var.enable_laptop_ip_allowlist ? toset([var.laptop_public_ip_address]) : toset([])
+  public_network_access_enabled     = var.enable_demo_public_access || var.enable_laptop_ip_allowlist
+  ip_range_filter                   = var.enable_laptop_ip_allowlist && !var.enable_demo_public_access ? toset([var.laptop_public_ip_address]) : toset([])
   local_authentication_enabled      = false
   automatic_failover_enabled        = false
   is_virtual_network_filter_enabled = false
@@ -129,12 +129,12 @@ resource "azurerm_key_vault" "agent" {
   rbac_authorization_enabled    = true
   purge_protection_enabled      = true
   soft_delete_retention_days    = 90
-  public_network_access_enabled = var.enable_laptop_ip_allowlist
+  public_network_access_enabled = var.enable_demo_public_access || var.enable_laptop_ip_allowlist
 
   network_acls {
-    bypass         = var.enable_laptop_ip_allowlist ? "AzureServices" : "None"
-    default_action = "Deny"
-    ip_rules       = var.enable_laptop_ip_allowlist ? [var.laptop_public_ip_address] : []
+    bypass         = var.enable_demo_public_access ? "AzureServices" : (var.enable_laptop_ip_allowlist ? "AzureServices" : "None")
+    default_action = var.enable_demo_public_access ? "Allow" : "Deny"
+    ip_rules       = var.enable_laptop_ip_allowlist && !var.enable_demo_public_access ? [var.laptop_public_ip_address] : []
   }
 }
 

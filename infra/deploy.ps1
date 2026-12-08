@@ -48,6 +48,8 @@ param(
 
   [string] $ClientIpAddress,
 
+  [bool] $EnableDemoPublicAccess = $true,
+
   [switch] $Apply
 )
 
@@ -246,6 +248,7 @@ try {
       '--parameters', "deployFoundryEmbedding=$($IncludeFoundryEmbedding.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "enableLaptopIpAllowlist=$($IncludeClientIpAllowlist.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "laptopPublicIpAddress=$ClientIpAddress",
+      '--parameters', "enableDemoPublicAccess=$($EnableDemoPublicAccess.ToString().ToLowerInvariant())",
       '--parameters', "deployPurview=$($IncludePurview.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "fabricCapacityAdminMember=$FabricCapacityAdminMember"
     )
@@ -361,6 +364,7 @@ try {
               "-var=deploy_foundry_embedding=$($IncludeFoundryEmbedding.IsPresent.ToString().ToLowerInvariant())",
               "-var=enable_laptop_ip_allowlist=$($IncludeClientIpAllowlist.IsPresent.ToString().ToLowerInvariant())",
               "-var=laptop_public_ip_address=$ClientIpAddress",
+              "-var=enable_demo_public_access=$($EnableDemoPublicAccess.ToString().ToLowerInvariant())",
               "-var=deploy_purview=$($IncludePurview.IsPresent.ToString().ToLowerInvariant())",
               "-var=fabric_capacity_location=$candidateLocation",
               "-var=fabric_capacity_sku=$FabricCapacitySku",
@@ -418,6 +422,7 @@ try {
         "-var=deploy_foundry_embedding=$($IncludeFoundryEmbedding.IsPresent.ToString().ToLowerInvariant())",
         "-var=enable_laptop_ip_allowlist=$($IncludeClientIpAllowlist.IsPresent.ToString().ToLowerInvariant())",
         "-var=laptop_public_ip_address=$ClientIpAddress",
+        "-var=enable_demo_public_access=$($EnableDemoPublicAccess.ToString().ToLowerInvariant())",
         "-var=deploy_purview=$($IncludePurview.IsPresent.ToString().ToLowerInvariant())",
         "-var=fabric_capacity_location=$fabricCapacityLocationForPlan",
         "-var=fabric_capacity_sku=$FabricCapacitySku",

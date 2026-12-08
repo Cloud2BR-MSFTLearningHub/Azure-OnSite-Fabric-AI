@@ -151,3 +151,5 @@ This creates the Azure Fabric capacity only. It does not create a Fabric workspa
 Set `deployFoundryModel=true` to create the default `gpt6luna-demo` deployment using `gpt-6-luna`, version `2026-09-22`, `GlobalStandard`, and capacity `1`. The model deployment is independent of Fabric capacity and can incur inference or throughput charges.
 
 Set `deployFoundryEmbedding=true` to deploy `text-embedding-3-large` as a Standard serverless embedding model. The deployment is independent of Fabric and Foundry chat-model capacity; verify model availability and embedding quota in the selected region.
+
+The Bicep demo profile defaults `enableDemoPublicAccess=true` for simple Foundry and service access. Set it to `false` for private-only deployment; private endpoints and DNS zones remain part of the private foundation. Some subscriptions may reject public activation for Purview or other resources by tenant policy.

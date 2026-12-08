@@ -69,6 +69,9 @@ param enableLaptopIpAllowlist bool = false
 @description('Public IPv4 address of the laptop used by the deployment.')
 param laptopPublicIpAddress string = ''
 
+@description('Enable public network access for the simple demo profile. Set false for private-only services.')
+param enableDemoPublicAccess bool = true
+
 @description('Microsoft Purview account name. A default name is generated if left empty.')
 param purviewAccountName string = ''
 
@@ -160,15 +163,18 @@ resource foundry 'Microsoft.CognitiveServices/accounts@2025-06-01' = {
     allowProjectManagement: true
     customSubDomainName: foundryName
     disableLocalAuth: true
-    publicNetworkAccess: enableLaptopIpAllowlist ? 'Enabled' : 'Disabled'
-    networkAcls: enableLaptopIpAllowlist ? {
+    publicNetworkAccess: enableDemoPublicAccess || enableLaptopIpAllowlist ? 'Enabled' : 'Disabled'
+    networkAcls: enableDemoPublicAccess ? {
+      defaultAction: 'Allow'
+      ipRules: []
+    } : (enableLaptopIpAllowlist ? {
       defaultAction: 'Deny'
       ipRules: [
         {
           value: laptopPublicIpAddress
         }
       ]
-    } : null
+    } : null)
   }
 }
 
@@ -211,7 +217,7 @@ resource purviewAccount 'Microsoft.Purview/accounts@2021-12-01' = if (deployPurv
     type: 'SystemAssigned'
   }
   properties: {
-    publicNetworkAccess: 'Disabled'
+    publicNetworkAccess: enableDemoPublicAccess ? 'Enabled' : 'Disabled'
   }
 }
 
@@ -313,12 +319,12 @@ resource agentStorage 'Microsoft.Storage/storageAccounts@2023-05-01' = if (deplo
     allowSharedKeyAccess: false
     defaultToOAuthAuthentication: true
     minimumTlsVersion: 'TLS1_2'
-    publicNetworkAccess: enableLaptopIpAllowlist ? 'Enabled' : 'Disabled'
+    publicNetworkAccess: enableDemoPublicAccess || enableLaptopIpAllowlist ? 'Enabled' : 'Disabled'
     supportsHttpsTrafficOnly: true
     networkAcls: {
-      bypass: enableLaptopIpAllowlist ? 'AzureServices' : 'None'
-      defaultAction: 'Deny'
-      ipRules: enableLaptopIpAllowlist ? [
+      bypass: enableDemoPublicAccess || enableLaptopIpAllowlist ? 'AzureServices' : 'None'
+      defaultAction: enableDemoPublicAccess ? 'Allow' : 'Deny'
+      ipRules: enableLaptopIpAllowlist && !enableDemoPublicAccess ? [
         {
           value: laptopPublicIpAddress
           action: 'Allow'
@@ -339,9 +345,9 @@ resource agentSearch 'Microsoft.Search/searchServices@2023-11-01' = if (deployAg
     hostingMode: 'default'
     partitionCount: 1
     replicaCount: 1
-    publicNetworkAccess: enableLaptopIpAllowlist ? 'enabled' : 'disabled'
+    publicNetworkAccess: enableDemoPublicAccess || enableLaptopIpAllowlist ? 'enabled' : 'disabled'
     disableLocalAuth: true
-    networkRuleSet: enableLaptopIpAllowlist ? {
+    networkRuleSet: enableLaptopIpAllowlist && !enableDemoPublicAccess ? {
       ipRules: [
         {
           value: laptopPublicIpAddress
@@ -372,8 +378,8 @@ resource agentCosmos 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' = if (de
         name: 'EnableServerless'
       }
     ]
-    publicNetworkAccess: enableLaptopIpAllowlist ? 'Enabled' : 'Disabled'
-    ipRules: enableLaptopIpAllowlist ? [
+    publicNetworkAccess: enableDemoPublicAccess || enableLaptopIpAllowlist ? 'Enabled' : 'Disabled'
+    ipRules: enableLaptopIpAllowlist && !enableDemoPublicAccess ? [
       {
         ipAddressOrRange: laptopPublicIpAddress
       }
@@ -395,11 +401,11 @@ resource agentKeyVault 'Microsoft.KeyVault/vaults@2023-07-01' = if (deployAgentD
     enableRbacAuthorization: true
     enablePurgeProtection: true
     softDeleteRetentionInDays: 90
-    publicNetworkAccess: enableLaptopIpAllowlist ? 'Enabled' : 'Disabled'
+    publicNetworkAccess: enableDemoPublicAccess || enableLaptopIpAllowlist ? 'Enabled' : 'Disabled'
     networkAcls: {
-      bypass: enableLaptopIpAllowlist ? 'AzureServices' : 'None'
-      defaultAction: 'Deny'
-      ipRules: enableLaptopIpAllowlist ? [
+      bypass: enableDemoPublicAccess || enableLaptopIpAllowlist ? 'AzureServices' : 'None'
+      defaultAction: enableDemoPublicAccess ? 'Allow' : 'Deny'
+      ipRules: enableLaptopIpAllowlist && !enableDemoPublicAccess ? [
         {
           value: laptopPublicIpAddress
         }

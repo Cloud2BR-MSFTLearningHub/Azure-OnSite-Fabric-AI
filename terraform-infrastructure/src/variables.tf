@@ -178,6 +178,12 @@ variable "enable_laptop_ip_allowlist" {
   default     = false
 }
 
+variable "enable_demo_public_access" {
+  description = "Enable public network access for the demo profile for simple workshop access. Set false to keep private-only services."
+  type        = bool
+  default     = true
+}
+
 variable "laptop_public_ip_address" {
   description = "Public IPv4 address of the laptop used for deployment. It is supplied at deployment time and should not be committed."
   type        = string

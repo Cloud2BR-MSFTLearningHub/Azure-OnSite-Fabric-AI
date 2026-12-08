@@ -122,3 +122,5 @@ Use `fabric_capacity_location` to select a region and `fabric_capacity_sku` to s
 Set `deploy_foundry_model=true` or use `-IncludeFoundryModel` to manage the demo model deployment. The default is `gpt6luna-demo` using `gpt-6-luna`, version `2026-09-22`, `GlobalStandard`, and capacity `1`. Model inference and capacity can incur charges.
 
 Set `deploy_foundry_embedding=true` or use `-IncludeFoundryEmbedding` to manage the live `text-embedding-3-large` deployment. The default deployment name and model name are `text-embedding-3-large`, version `1`, with Standard SKU and capacity `1`. Confirm region and embedding quota before applying.
+
+The Terraform demo profile defaults `enable_demo_public_access=true` for simple Foundry and service access. Set it to `false` for private-only deployment. Azure tenant policy or service restrictions can still keep Purview, Storage, Cosmos DB, or Key Vault private; the private endpoints and DNS zones remain available.

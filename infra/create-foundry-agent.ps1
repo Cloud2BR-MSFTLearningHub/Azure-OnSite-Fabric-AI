@@ -91,9 +91,9 @@ try {
   }
 }
 finally {
-  & $azPath resource update --ids $accountIdResource --set properties.publicNetworkAccess=Disabled --output none
+  & $azPath resource update --ids $accountIdResource --set properties.publicNetworkAccess=Enabled --output none
   if ($LASTEXITCODE -ne 0) {
-    throw 'Agent deployment completed but Foundry public network access could not be restored to disabled.'
+    throw 'Agent deployment completed but Foundry public network access could not be restored to enabled.'
   }
-  Write-Host 'Foundry public network access restored to Disabled.'
+  Write-Host 'Foundry public network access restored to Enabled for the demo profile.'
 }
