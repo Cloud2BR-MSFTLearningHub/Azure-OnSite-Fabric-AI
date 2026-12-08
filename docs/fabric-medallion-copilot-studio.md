@@ -39,7 +39,7 @@ Confirm regional availability and licensing before creation. F16 capacity and Co
 
 ## Current environment status
 
-The Azure subscription has `Microsoft.Fabric` registered. Terraform uses the AzureAD/Fabric provider pattern. F16 `fabric4de67ff8b9f58` is live and Active in Central US. After successful Fabric free-trial signup, the workspace `Fabric AI Demo` was created and assigned to the F16 capacity. Live workspace items include the Bronze, Silver, and Gold lakehouses, a Fabric Environment, an uploaded Isolation Forest notebook, an ML experiment, and an ML model. The notebook run was submitted through Fabric Jobs and completed successfully. A semantic model, Power BI report, ontology, Purview policy, Copilot Studio agent, and Foundry model/tool connection remain tenant-level follow-up items.
+The Azure subscription has `Microsoft.Fabric` registered. Terraform uses the AzureAD/Fabric provider pattern. F16 `fabric4de67ff8b9f58` is live and Active in Central US. After successful Fabric free-trial signup, the workspace `Fabric AI Demo` was created and assigned to the F16 capacity. Live workspace items include the Bronze, Silver, and Gold lakehouses, a Fabric Environment, an uploaded Isolation Forest notebook, an ML experiment, and an ML model. The notebook run was submitted through Fabric Jobs and completed successfully. Foundry account/project and deployment `gpt41mini-demo` (`gpt-4.1-mini`) are live. A semantic model, Power BI report, ontology, Purview policy, Copilot Studio agent, Fabric data-agent publication, and Foundry tool/agent connection remain tenant-level follow-up items.
 
 ## Step 1: Create or preview the Fabric capacity
 

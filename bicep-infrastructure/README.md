@@ -70,3 +70,5 @@ Bicep and Terraform are alternative ways to provision the same foundation; they 
 Set `deployFabricCapacity=true` and `fabricCapacitySku` to create a Microsoft Fabric capacity. F16 is only the default/current live example. Select F2/F4/F8/F16/F32/F64 or another supported F SKU for the expected workload and concurrency. Pass `fabricCapacityAdminMembers` with Entra user or service-principal object IDs; when omitted, the deployment identity is used.
 
 This creates the Azure Fabric capacity only. It does not create a Fabric workspace, medallion items, lakehouse or warehouse, semantic model, RLS rules, ontology, or data agent. These tenant/Fabric objects must be configured in Fabric after assigning the capacity to a workspace.
+
+Set `deployFoundryModel=true` to create the default `gpt41mini-demo` deployment using `gpt-4.1-mini`, `GlobalStandard`, and capacity `1`. The model deployment is independent of Fabric capacity and can incur inference or throughput charges.

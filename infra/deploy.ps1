@@ -30,6 +30,8 @@ param(
 
   [switch] $IncludeFabricWorkspace,
 
+  [switch] $IncludeFoundryModel,
+
   [string] $FabricCapacityAdminMember,
 
   [string] $FabricWorkspaceName,
@@ -209,6 +211,7 @@ try {
       '--parameters', "privateEndpointSubnetPrefix=$PrivateEndpointSubnetPrefix",
       '--parameters', "deployAgentDependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "deployFabricCapacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())",
+      '--parameters', "deployFoundryModel=$($IncludeFoundryModel.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "fabricCapacityAdminMember=$FabricCapacityAdminMember"
     )
     Invoke-CheckedCommand -Command $azPath -Arguments $parameters
@@ -316,9 +319,11 @@ try {
               "-var=private_endpoint_subnet_prefix=$PrivateEndpointSubnetPrefix",
               "-var=deploy_agent_dependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())",
               '-var=deploy_fabric_capacity=true',
-              '-var=deploy_fabric_workspace=false',
+              "-var=deploy_fabric_workspace=$($IncludeFabricWorkspace.IsPresent.ToString().ToLowerInvariant())",
+              "-var=deploy_foundry_model=$($IncludeFoundryModel.IsPresent.ToString().ToLowerInvariant())",
               "-var=fabric_capacity_location=$candidateLocation",
-              "-var=fabric_capacity_sku=$FabricCapacitySku"
+              "-var=fabric_capacity_sku=$FabricCapacitySku",
+              "-var=fabric_workspace_name=$FabricWorkspaceName"
             )
 
             if (-not [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
@@ -368,6 +373,7 @@ try {
         "-var=deploy_agent_dependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_fabric_capacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_fabric_workspace=$($IncludeFabricWorkspace.IsPresent.ToString().ToLowerInvariant())",
+        "-var=deploy_foundry_model=$($IncludeFoundryModel.IsPresent.ToString().ToLowerInvariant())",
         "-var=fabric_capacity_location=$fabricCapacityLocationForPlan",
         "-var=fabric_capacity_sku=$FabricCapacitySku",
         "-var=fabric_workspace_name=$FabricWorkspaceName"

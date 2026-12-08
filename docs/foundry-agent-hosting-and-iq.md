@@ -45,7 +45,7 @@ Use these steps before choosing or changing a hosting option.
     az resource show --resource-group rg-fabric-ai-foundry --name fabric4de67ff8b9f58 --resource-type Microsoft.Fabric/capacities
     ```
 
-5. Record the result as a status, not a deployment. Confirm that no workspace, lakehouse, semantic model, ontology, data agent, APIM, model deployment, or Agent 365 instance is inferred from an Azure resource group alone.
+5. Record each result by service. Azure resources do not prove that a Fabric workspace, lakehouse, semantic model, ontology, data agent, APIM route, Foundry model deployment, agent, or Agent 365 instance is live. Verify each item through its own control plane.
 
 ## Step-by-step: choose Foundry-managed, ACA, or BYO-AKS
 

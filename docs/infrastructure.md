@@ -39,6 +39,16 @@ The deployment wrapper now preflights Microsoft Graph before workspace creation.
 
 The live demo workspace is `Fabric AI Demo`, assigned to F16 capacity `fabric4de67ff8b9f58` in Central US. The live workspace contains Bronze, Silver, and Gold lakehouses, an Environment, a Medallion ML notebook, an ML experiment, and an ML model. The notebook was uploaded and its Spark job completed through the Fabric Job Scheduler.
 
+Foundry account `fa-4de67ff8b9f58` and project `fabric-ai-4de67ff8b9f58` are live in East US 2 with public network access disabled. Live deployment `gpt41mini-demo` uses `gpt-4.1-mini`, Global Standard SKU, and capacity 1. Deploy or preserve it with:
+
+```powershell
+.\infra\deploy.ps1 `
+  -Engine terraform `
+  -ResourceGroupName rg-fabric-ai-foundry `
+  -IncludeFoundryModel `
+  -Apply
+```
+
 To resolve it:
 
 1. Confirm whether the intended Microsoft 365/Fabric license belongs to the personal Microsoft 365 profile, the MngEnv tenant account, or another tenant.
@@ -111,11 +121,11 @@ The Azure subscription has the `Microsoft.Fabric` resource provider registered. 
 
 F16 `fabric4de67ff8b9f58` is the current live example in Central US and is imported into Terraform state. East US 2 and East US quota attempts did not create a capacity, while Central US succeeded. The workspace step is now separated from Azure capacity creation and requires the signed-in Fabric tenant identity to have active entitlement. Existing Foundry, VNet, private endpoint/DNS, Search, Storage, Cosmos DB, and Key Vault resources remain deployed.
 
-The optional profile is **not enabled by default** because Azure AI Search Basic, private endpoints, Cosmos DB usage, storage, and Key Vault can incur recurring charges. It creates private resource foundations; it does not connect them to the existing Foundry project, create capability hosts/connections, deploy a model, or enable agent network injection. Foundry capability hosts are immutable after creation, and standard setup can affect agent data storage; review the [Standard Agent setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup) and [capability host constraints](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/capability-hosts) before wiring resources to a project.
+The optional profile is **not enabled by default** because Azure AI Search Basic, private endpoints, Cosmos DB usage, storage, and Key Vault can incur recurring charges. It creates private resource foundations. Foundry model deployment `gpt41mini-demo` is managed with `-IncludeFoundryModel`; it is live and imported into Terraform state. Capability hosts/connections and agent network injection remain separate and may be immutable after creation. Review the [Standard Agent setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup) and [capability host constraints](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/capability-hosts) before wiring resources to a project.
 
 Azure AI Search is placed in `eastus` by default, independently of the Foundry/network region (`eastus2` by default), so it can be moved if a region lacks capacity. Its private endpoint remains in the VNet region. Override the Search location with `-AgentSearchLocation` when using the deployment wrapper.
 
-Fabric capacity, workspaces, data agents, semantic models, and Fabric IQ items are not provisioned by these Azure Resource Manager templates. Fabric is a separate SaaS configuration path with its own tenant, capacity, identity, and licensing requirements. Foundry IQ functionality also needs explicit Search/knowledge-base configuration.
+Fabric capacity/workspaces, lakehouses, notebooks, semantic models, reports, data agents, and Fabric IQ items are mixed SaaS/Azure resources. The live demo currently includes F16, the Fabric workspace, lakehouses, Environment, notebook, ML experiment/model items, and Spark notebook runs. Semantic models, reports, ontology, data-agent publication, and Copilot Studio agents require separate tenant/Fabric configuration. Foundry IQ functionality also needs explicit Search/knowledge-base configuration.
 
 ## Azure AI Gateway with Azure API Management
 

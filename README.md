@@ -119,10 +119,11 @@ The Terraform profile has been applied to the demo resource group in the connect
 | Azure AI Search Basic | East US | Public access and local authentication are disabled; private endpoint approved. East US 2 lacked capacity during provisioning, so Search was deployed in East US while its private endpoint remains in the VNet region. |
 | Azure Cosmos DB for NoSQL | East US 2 | Serverless; public access and local authentication are disabled; private endpoint approved. |
 | Azure Key Vault | East US 2 | Azure RBAC, purge protection, and public access disabled; private endpoint approved. |
-| Microsoft Fabric capacity F16 | Active in Central US | F16 `fabric4de67ff8b9f58` is live in Central US and managed in Terraform state. East US 2 and East US quota attempts were unavailable; the module supports `-FabricCapacityLocation` for another region. Fabric workspace creation is blocked until the tenant/user has Microsoft Fabric licensing. |
+| Microsoft Fabric capacity F16 | Active in Central US | F16 `fabric4de67ff8b9f58` is live in Central US and managed in Terraform state. East US 2 and East US quota attempts were unavailable; the module supports `-FabricCapacityLocation` and `-FabricCapacitySku` for another region/SKU. |
+| Foundry gpt-4.1-mini deployment | Running | Deployment `gpt41mini-demo` is live in East US 2 with Global Standard capacity 1 and public network access disabled. |
 | Private networking | Global DNS zones linked to the East US 2 VNet | All five private endpoints report `Succeeded`/`Approved`; all seven private DNS links report `Completed`. |
 
-This is a provisioned foundation, not a fully connected agent demo. There is no model deployment, Foundry agent/capability host, Search knowledge base, or resource connection yet. Fabric capacity, workspaces, data agents, semantic models, and Fabric IQ items are SaaS/tenant configuration and are not provisioned here. Do not treat the target architecture above as proof these integrations are live.
+This is a working foundation with live Azure dependencies, an F16 capacity/workspace, Fabric demo items, and a live `gpt41mini-demo` model deployment. Semantic models/reports, Fabric data agents, ontology, Purview policies, Foundry agents/tool connections, Copilot Studio, and Fabric IQ/Foundry IQ knowledge bases remain tenant or service configuration. Do not treat the target architecture above as proof these remaining integrations are live.
 
 The images on this page are architecture diagrams, not portal screenshots. Live Azure identifiers, subscription/tenant details, endpoint addresses, and private IPs are intentionally omitted from this public repository.
 

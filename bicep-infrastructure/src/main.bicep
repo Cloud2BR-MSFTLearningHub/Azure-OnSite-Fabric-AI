@@ -30,6 +30,24 @@ param fabricCapacitySku string = 'F16'
 @description('Entra user or service-principal object ID that administers the Fabric capacity.')
 param fabricCapacityAdminMember string = ''
 
+@description('Deploy the optional demo Foundry gpt-4.1-mini model deployment.')
+param deployFoundryModel bool = false
+
+@description('Foundry model deployment name.')
+param foundryModelDeploymentName string = 'gpt41mini-demo'
+
+@description('Foundry model name.')
+param foundryModelName string = 'gpt-4.1-mini'
+
+@description('Foundry model version.')
+param foundryModelVersion string = '2025-04-14'
+
+@description('Foundry model deployment SKU.')
+param foundryModelSku string = 'GlobalStandard'
+
+@description('Foundry model deployment capacity units.')
+param foundryModelCapacity int = 1
+
 var suffix = uniqueString(subscription().id, resourceGroup().id)
 var agentDependencySuffix = substring(replace(guid(subscription().id, resourceGroup().id, 'agent-dependencies'), '-', ''), 0, 20)
 var foundryName = 'fa-${suffix}'
@@ -118,6 +136,22 @@ resource foundry 'Microsoft.CognitiveServices/accounts@2025-06-01' = {
     customSubDomainName: foundryName
     disableLocalAuth: true
     publicNetworkAccess: 'Disabled'
+  }
+}
+
+resource foundryModel 'Microsoft.CognitiveServices/accounts/deployments@2024-10-01' = if (deployFoundryModel) {
+  parent: foundry
+  name: foundryModelDeploymentName
+  sku: {
+    name: foundryModelSku
+    capacity: foundryModelCapacity
+  }
+  properties: {
+    model: {
+      format: 'OpenAI'
+      name: foundryModelName
+      version: foundryModelVersion
+    }
   }
 }
 

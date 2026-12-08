@@ -41,3 +41,7 @@ Set `deploy_fabric_capacity=true` and `fabric_capacity_sku` to create a Microsof
 The Terraform module follows the proven AzureAD/Fabric Terraform provider pattern. F16 `fabric4de67ff8b9f58` is the current live example in Central US and is imported into state. The module can create a workspace through `microsoft/fabric` when `deploy_fabric_workspace=true`, after active Fabric entitlement is confirmed. The module does not create medallion/lakehouse/warehouse items, semantic models, RLS, ontology, or data-agent endpoints. Configure those separately after workspace creation.
 
 Use `fabric_capacity_location` to select a region and `fabric_capacity_sku` to select the capacity size. Recommended candidate order for constrained subscriptions is Central US, East US, East US 2, West US 2, and West US 3. Treat SKU support, quota, and regional availability as separate checks, and stop when an existing active selected SKU is found instead of creating duplicate capacities.
+
+## Optional Foundry model deployment
+
+Set `deploy_foundry_model=true` or use `-IncludeFoundryModel` to manage the demo model deployment. The default is `gpt41mini-demo` using `gpt-4.1-mini`, `GlobalStandard`, capacity `1`, and `Microsoft.DefaultV2`. Model inference and capacity can incur charges. The live deployment is imported into Terraform state and can be previewed or updated without recreating the existing Foundry account/project.

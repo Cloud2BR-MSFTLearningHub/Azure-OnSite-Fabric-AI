@@ -84,6 +84,47 @@ variable "fabric_workspace_name" {
   }
 }
 
+variable "deploy_foundry_model" {
+  description = "Deploy an opt-in Foundry model deployment. This can incur model inference charges."
+  type        = bool
+  default     = false
+}
+
+variable "foundry_model_deployment_name" {
+  description = "Name of the Foundry model deployment."
+  type        = string
+  default     = "gpt41mini-demo"
+}
+
+variable "foundry_model_name" {
+  description = "Foundry model name."
+  type        = string
+  default     = "gpt-4.1-mini"
+}
+
+variable "foundry_model_version" {
+  description = "Foundry model version."
+  type        = string
+  default     = "2025-04-14"
+}
+
+variable "foundry_model_sku" {
+  description = "Foundry deployment SKU."
+  type        = string
+  default     = "GlobalStandard"
+}
+
+variable "foundry_model_capacity" {
+  description = "Foundry model deployment capacity units."
+  type        = number
+  default     = 1
+
+  validation {
+    condition     = var.foundry_model_capacity >= 1
+    error_message = "Foundry model capacity must be at least 1."
+  }
+}
+
 variable "fabric_capacity_admin_members" {
   description = "Entra user or service-principal object IDs that administer the Fabric capacity. Empty uses the current Terraform identity."
   type        = list(string)
