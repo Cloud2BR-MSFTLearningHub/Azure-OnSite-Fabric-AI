@@ -50,6 +50,7 @@ extra:
 nav:
   - Home: index.md
   - Fabric, Foundry, and AI agents: fabric-foundry-agents.md
+  - Industry applications: https://cloud2br-msftlearninghub.github.io/Azure-OnSite-Fabric-AI/fabric-foundry-agents/#industry-applications
   - Foundry Autopilot code samples: foundry-autopilot-samples.md
   - Foundry, Purview, and APIM identity: foundry-purview-identity.md
   - Fabric medallion, F16, and Copilot Studio: fabric-medallion-copilot-studio.md
