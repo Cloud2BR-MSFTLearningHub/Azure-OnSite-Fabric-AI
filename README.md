@@ -165,7 +165,7 @@ See [Infrastructure templates](docs/infrastructure.md) for deployment steps, cos
 
 ## Azure Demo environment deployed
 
-The Terraform profile has been applied to the demo resource group in the connected Azure subscription. Azure reports **33 resources**, including five private-endpoint network interfaces. The 16 optional Terraform resources were added without replacing the existing Foundry foundation; a subsequent Terraform preview reported no drift.
+The Terraform profile has been applied to the demo resource group in the connected Azure subscription. The Azure resource group contains the Foundry foundation, private agent dependencies, Fabric capacity, Purview, model deployments, private endpoints, private DNS, and supporting network interfaces. The live Terraform preview reported 0 resources to add, 0 resources to destroy, and 4 in-place public-network configuration changes on Storage, Search, Cosmos DB, and Key Vault. A complete resource inventory and teardown procedure are documented in [Infrastructure templates](docs/infrastructure.md).
 
 ![Live Azure resource group visualizer](docs/assets/images/rg-fabric-ai-foundry-resource-visualizer.png)
 
@@ -189,7 +189,7 @@ The Terraform profile has been applied to the demo resource group in the connect
 
 ![Live current Foundry model deployments](docs/assets/images/foundry-current-model-deployments.png)
 
-[Watch the live Foundry deployments walkthrough](docs/assets/videos/foundry-live-deployments-guide.webm) | [Replay script](docs/assets/videos/foundry-live-deployments-guide.js)
+[Watch the holistic infrastructure walkthrough](docs/assets/videos/foundry-live-deployments-guide.webm) | [Replay script](docs/assets/videos/foundry-live-deployments-guide.py)
 
 This is a working foundation with live Azure dependencies, an F16 capacity/workspace, Fabric demo items, and live `gpt6luna-demo` and `text-embedding-3-large` model deployments. Semantic models/reports, Fabric data agents, ontology, Purview policies, Foundry agents/tool connections, Copilot Studio, and Fabric IQ/Foundry IQ knowledge bases remain tenant or service configuration. Do not treat the target architecture above as proof these remaining integrations are live.
 

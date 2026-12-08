@@ -15,6 +15,53 @@ The deployment script can also create optional private Foundry Agent Service dep
 - Azure Key Vault using Azure RBAC and purge protection.
 - A private endpoint and linked private DNS zone for each dependency.
 
+## Live resource inventory
+
+The live Terraform demo resource group is `rg-fabric-ai-foundry` in subscription `430dbb27-8065-46a4-b8f0-e821977b023b`. It contains Azure resources across the following control planes:
+
+| Control plane | Live resources documented |
+| --- | --- |
+| Foundry | Account `fa-4de67ff8b9f58`, project `fabric-ai-4de67ff8b9f58`, private endpoint, model deployments `gpt6luna-demo` and `text-embedding-3-large`, and prompt agent `FabricAIMedallionDemo` |
+| Network and DNS | VNet `vnet-foundry-4de67ff8b9f58`, agent-runtime and private-endpoint subnets, three Foundry DNS zones, and four agent-dependency DNS zones with VNet links |
+| Agent dependencies | Storage `st04dba90dc34d02ec123c`, Search `search-04dba90dc34d02ec123c`, Cosmos DB `cosmos-04dba90dc34d02ec123c`, Key Vault `kv-04dba90dc34d02ec123c`, and private endpoints for each service |
+| Fabric | F16 capacity `fabric4de67ff8b9f58` in Central US and workspace `Fabric AI Demo` |
+| Governance | Purview account `pv-4de67ff8b9f58` in East US 2 |
+
+Tenant/Fabric items are separate from the Azure resource group: Bronze, Silver, and Gold lakehouses, an Environment, Medallion ML notebook and experiment/model, `FabricAIMedallionSemanticModel`, `Fabric Move Exception Report`, and `FabricAIMedallionDataAgent`. Foundry agent identities and role assignments are service configuration and must be reviewed separately from Azure Resource Manager resources.
+
+Before teardown, retain any logs, reports, model outputs, or Fabric items required outside this demo. The final live preview found no drifted resources to add or remove, but it did detect four intended public-network configuration differences in Storage, Search, Cosmos DB, and Key Vault.
+
+## Teardown
+
+Use the existing Terraform state rather than deleting the resource group without a state cleanup:
+
+```powershell
+Set-Location terraform-infrastructure/src
+$statePath = Join-Path $env:LOCALAPPDATA 'TerraformState\Azure-OnSite-Fabric-AI\terraform.tfstate'
+terraform init -input=false -reconfigure -backend-config="path=$statePath"
+terraform plan -destroy -input=false `
+  -var="subscription_id=430dbb27-8065-46a4-b8f0-e821977b023b" `
+  -var="resource_group_name=rg-fabric-ai-foundry" `
+  -var="location=eastus2" `
+  -var="deploy_agent_dependencies=true" `
+  -var="deploy_fabric_capacity=true" `
+  -var="fabric_capacity_location=centralus" `
+  -var="fabric_capacity_sku=F16" `
+  -var="deploy_fabric_workspace=true" `
+  -var="fabric_workspace_name=Fabric AI Demo" `
+  -var="deploy_foundry_model=true" `
+  -var="deploy_foundry_embedding=true" `
+  -var="deploy_purview=true"
+terraform destroy -input=false -auto-approve
+```
+
+Then verify and delete the resource group explicitly if it remains:
+
+```powershell
+az resource list --resource-group rg-fabric-ai-foundry --subscription 430dbb27-8065-46a4-b8f0-e821977b023b --output table
+az group delete --name rg-fabric-ai-foundry --subscription 430dbb27-8065-46a4-b8f0-e821977b023b --yes --no-wait
+```
+
 ## Optional Microsoft Fabric capacity
 
 Fabric SKU selection is workload-based, not a fixed requirement for every demo or production platform. F16 is only this repository's current live example; the workload, concurrency, data volume, refresh pattern, Spark/notebook use, streaming, Power BI, and cost target determine whether F2, F4, F8, F16, F32, F64, or another currently supported F SKU is appropriate.

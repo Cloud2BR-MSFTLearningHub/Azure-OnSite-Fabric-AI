@@ -34,7 +34,7 @@ The demo Foundry project currently reports two serverless deployments:
   <source src="../assets/videos/foundry-live-deployments-guide.webm" type="video/webm">
 </video>
 
-The 12-second walkthrough shows the live Foundry deployment page for `gpt6luna-demo` and `text-embedding-3-large`. Creator identity fields are masked. The replay script is available in [foundry-live-deployments-guide.js](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/docs/assets/videos/foundry-live-deployments-guide.js).
+The 30-second holistic walkthrough covers the data-to-AI architecture, Fabric medallion and demo assets, private-network and identity boundaries, the Azure/Foundry/Fabric/Purview inventory, and Terraform teardown. The reproducible slide script is available in [foundry-live-deployments-guide.py](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/docs/assets/videos/foundry-live-deployments-guide.py).
 
 For the broader deployment conversation, see [Foundry agent hosting, gateways, IQ, and capacity](foundry-agent-hosting-and-iq.md). It compares Foundry-managed hosting, ACA and AKS, private AI gateways, Foundry/Work/Web/Fabric IQ, Toolbox versus knowledge-base retrieval, PTU sizing, Flex and AI Flex commitments, image workloads, and the Microsoft Copilot harness.
 
