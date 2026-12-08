@@ -19,7 +19,7 @@ param deployAgentDependencies bool = false
 param agentSearchLocation string = 'eastus'
 
 @description('Fabric capacity region; choose a region with available Fabric capacity quota and tenant support.')
-param fabricCapacityLocation string = 'eastus'
+param fabricCapacityLocation string = 'centralus'
 
 @description('Deploy an optional Microsoft Fabric F16 capacity. This incurs Fabric capacity charges.')
 param deployFabricCapacity bool = false

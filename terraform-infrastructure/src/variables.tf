@@ -47,7 +47,7 @@ variable "agent_search_location" {
 variable "fabric_capacity_location" {
   description = "Fabric capacity region. Use a region with available Fabric capacity quota and tenant support."
   type        = string
-  default     = "eastus"
+  default     = "centralus"
 }
 
 variable "deploy_fabric_capacity" {

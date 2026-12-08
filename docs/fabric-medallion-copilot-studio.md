@@ -54,7 +54,7 @@ $env:AZURE_SUBSCRIPTION_ID = "430dbb27-8065-46a4-b8f0-e821977b023b"
   -IncludeFabricCapacity
 ```
 
-F16 uses `eastus` by default. If the current capacity region reports quota or availability limits, use another supported Fabric region explicitly:
+Choose the Fabric capacity region explicitly when a known capacity exists. If a region reports quota or availability limits, use another supported Fabric region:
 
 ```powershell
 .\infra\deploy.ps1 `
@@ -63,6 +63,8 @@ F16 uses `eastus` by default. If the current capacity region reports quota or av
   -IncludeFabricCapacity `
   -FabricCapacityLocation centralus
 ```
+
+The Terraform wrapper can also use a candidate fallback list when no region is explicit: Central US, East US, East US 2, West US 2, then West US 3. It stops after the first successful or existing F16. Central US is the known live region for this demo; East US 2 and East US returned no usable capacity for the subscription.
 
 Review the Terraform plan. It should create a resource similar to:
 

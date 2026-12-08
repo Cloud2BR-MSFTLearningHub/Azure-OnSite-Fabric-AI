@@ -11,7 +11,9 @@ param(
 
   [string] $AgentSearchLocation = 'eastus',
 
-  [string] $FabricCapacityLocation = 'eastus',
+  [string] $FabricCapacityLocation,
+
+  [string[]] $FabricCapacityLocations = @('centralus', 'eastus', 'eastus2', 'westus2', 'westus3'),
 
   [string] $VnetAddressPrefix = '10.80.0.0/16',
 
@@ -203,6 +205,96 @@ try {
       )
 
       $planPath = Join-Path $workingDirectory 'deployment.tfplan'
+      $capacityFallbackApplied = $false
+      $fabricCapacityLocationForPlan = 'eastus'
+
+      if ($IncludeFabricCapacity.IsPresent) {
+        $liveCapacityLocations = & $azPath resource list `
+          --resource-group $ResourceGroupName `
+          --resource-type Microsoft.Fabric/capacities `
+          --subscription $SubscriptionId `
+          --query '[].location' `
+          --output tsv
+
+        if ($LASTEXITCODE -ne 0) {
+          $liveCapacityLocations = @()
+        }
+
+        if ($liveCapacityLocations) {
+          $liveLocationDisplay = ($liveCapacityLocations | Select-Object -First 1).Trim()
+          $normalizedLiveLocation = switch ($liveLocationDisplay.ToLowerInvariant()) {
+            'east us' { 'eastus' }
+            'east us 2' { 'eastus2' }
+            'central us' { 'centralus' }
+            'west us 2' { 'westus2' }
+            'west us 3' { 'westus3' }
+            default { $liveLocationDisplay.ToLowerInvariant().Replace(' ', '') }
+          }
+          $fabricCapacityLocationForPlan = $normalizedLiveLocation
+        }
+
+        if ($Apply -and -not $liveCapacityLocations) {
+          $candidateLocations = @($FabricCapacityLocations)
+          if (-not [string]::IsNullOrWhiteSpace($FabricCapacityLocation)) {
+            $candidateLocations = @($FabricCapacityLocation)
+          }
+
+          foreach ($candidateLocation in $candidateLocations) {
+            if ([string]::IsNullOrWhiteSpace($candidateLocation)) {
+              continue
+            }
+
+            Write-Output "Trying Microsoft Fabric F16 in region '$candidateLocation'..."
+            $candidatePlanArguments = @(
+              'plan', '-input=false', "-out=$planPath",
+              "-var=subscription_id=$SubscriptionId",
+              "-var=resource_group_name=$ResourceGroupName",
+              "-var=location=$Location",
+              "-var=agent_search_location=$AgentSearchLocation",
+              "-var=vnet_address_prefix=$VnetAddressPrefix",
+              "-var=agent_subnet_prefix=$AgentSubnetPrefix",
+              "-var=private_endpoint_subnet_prefix=$PrivateEndpointSubnetPrefix",
+              "-var=deploy_agent_dependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())",
+              '-var=deploy_fabric_capacity=true',
+              '-var=deploy_fabric_workspace=false',
+              "-var=fabric_capacity_location=$candidateLocation"
+            )
+
+            if (-not [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
+              $fabricCapacityVarsPath = Join-Path $stateDirectory 'fabric-capacity-admin.tfvars.json'
+              [IO.File]::WriteAllText(
+                $fabricCapacityVarsPath,
+                (ConvertTo-Json @{ fabric_capacity_admin_members = @($FabricCapacityAdminMember) } -Compress),
+                (New-Object System.Text.UTF8Encoding($false))
+              )
+              $candidatePlanArguments += "-var-file=$fabricCapacityVarsPath"
+            }
+
+            & $terraformCommand @candidatePlanArguments
+            if ($LASTEXITCODE -eq 0) {
+              & $terraformCommand apply '-input=false' '-auto-approve' $planPath
+              $applyExitCode = $LASTEXITCODE
+              $createdCapacity = & $azPath resource list `
+                --resource-group $ResourceGroupName `
+                --resource-type Microsoft.Fabric/capacities `
+                --subscription $SubscriptionId `
+                --query '[].location' `
+                --output tsv
+              if ($applyExitCode -eq 0 -or $createdCapacity) {
+                $fabricCapacityLocationForPlan = $candidateLocation
+                $capacityFallbackApplied = $true
+                Write-Output "Microsoft Fabric F16 is available in region '$candidateLocation'."
+                break
+              }
+            }
+          }
+
+          if (-not $capacityFallbackApplied) {
+            throw 'Microsoft Fabric F16 could not be created in the configured fallback regions. Verify regional quota and tenant eligibility, then retry with -FabricCapacityLocation.'
+          }
+        }
+      }
+
       $planArguments = @(
         'plan', '-input=false', "-out=$planPath",
         "-var=subscription_id=$SubscriptionId",
@@ -215,7 +307,7 @@ try {
         "-var=deploy_agent_dependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_fabric_capacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_fabric_workspace=$($IncludeFabricWorkspace.IsPresent.ToString().ToLowerInvariant())",
-        "-var=fabric_capacity_location=$FabricCapacityLocation"
+        "-var=fabric_capacity_location=$fabricCapacityLocationForPlan"
       )
       if (-not [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
         $fabricCapacityVarsPath = Join-Path $stateDirectory 'fabric-capacity-admin.tfvars.json'
@@ -226,9 +318,10 @@ try {
         )
         $planArguments += "-var-file=$fabricCapacityVarsPath"
       }
+
       Invoke-CheckedCommand -Command $terraformCommand -Arguments $planArguments
 
-      if ($Apply) {
+      if ($Apply -and -not $capacityFallbackApplied) {
         Invoke-CheckedCommand -Command $terraformCommand -Arguments @('apply', '-input=false', '-auto-approve', $planPath)
       }
 

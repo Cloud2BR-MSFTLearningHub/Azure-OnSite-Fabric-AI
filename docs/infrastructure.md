@@ -32,12 +32,14 @@ Add `-IncludeFabricWorkspace` only after the signed-in Fabric user has an active
 .\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -IncludeFabricWorkspace -FabricCapacityLocation centralus -Apply
 ```
 
-The Fabric capacity location is separate from the Azure Foundry/network location. It defaults to `eastus` through `-FabricCapacityLocation`. If a region reports quota or availability limits, stop and select another supported Fabric capacity region rather than assuming East US 2 is available:
+The Fabric capacity location is separate from the Azure Foundry/network location. Use `-FabricCapacityLocation` to pin a region. If a region reports quota or availability limits, stop and select another supported Fabric capacity region rather than assuming East US 2 is available:
 
 ```powershell
 .\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -FabricCapacityLocation eastus
 .\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -FabricCapacityLocation centralus
 ```
+
+For Terraform applies without an explicit `-FabricCapacityLocation`, the wrapper uses this known fallback order: Central US, East US, East US 2, West US 2, and West US 3. It stops at the first region where F16 is found or successfully created. This is not a duplicate-capacity strategy: an existing live capacity is detected and reused. Central US currently hosts the active F16 in this demo, so the wrapper does not create another regional capacity.
 
 The Bicep template and ARM template create Azure infrastructure only; they do not create a Fabric workspace or Fabric items. The Terraform profile additionally follows the proven AzureAD/Fabric Terraform provider pattern: it can create F16 and a Fabric workspace after capacity activation. Lakehouses, warehouses, medallion items, semantic models, RLS rules, ontology items, and data-agent endpoints remain tenant/Fabric configuration steps.
 
