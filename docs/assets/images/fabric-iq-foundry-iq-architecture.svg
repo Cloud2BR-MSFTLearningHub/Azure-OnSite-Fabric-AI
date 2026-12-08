@@ -89,8 +89,8 @@
   <text x="1105" y="783" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="14">for example, approved documents or OneLake data</text>
 
   <g fill="none" stroke="#7665A8" stroke-width="4" marker-end="url(#arrowPurple)">
-    <path d="M850 595 H880 V350 H925"/>
-    <path d="M850 732 H880 V700 H925"/>
+    <path d="M850 595 H885 V350 H925"/>
+    <path d="M850 732 H900 V700 H925"/>
   </g>
 
   <rect x="1335" y="145" width="420" height="725" rx="20" fill="#EEF5FB" stroke="#0B5CAB" stroke-width="3"/>
