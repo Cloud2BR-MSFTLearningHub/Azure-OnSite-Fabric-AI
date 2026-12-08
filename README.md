@@ -190,7 +190,7 @@ The Terraform profile has been applied to the demo resource group in the connect
 ![Live current Foundry model deployments](docs/assets/images/foundry-current-model-deployments.png)
 
 <video controls preload="metadata" width="100%">
-  <source src="./docs/assets/videos/foundry-live-deployments-guide.webm" type="video/webm">
+  <source src="https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/raw/refs/heads/main/docs/assets/videos/foundry-live-deployments-guide.webm" type="video/webm">
 </video>
 
 [Open the holistic walkthrough](docs/assets/videos/foundry-live-deployments-guide.webm) | [Replay script](docs/assets/videos/foundry-live-deployments-guide.py)
