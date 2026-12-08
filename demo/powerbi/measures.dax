@@ -1,0 +1,17 @@
+Move Count =
+SUM ( GoldMoveSummary[move_count] )
+
+Exception Count =
+SUM ( GoldMoveSummary[exception_count] )
+
+Exception Rate =
+DIVIDE ( [Exception Count], [Move Count], 0 )
+
+Average Cost USD =
+AVERAGE ( GoldMoveSummary[avg_cost_usd] )
+
+Average Duration =
+AVERAGE ( GoldMoveSummary[avg_duration_hours] )
+
+Average Satisfaction =
+AVERAGE ( GoldMoveSummary[avg_satisfaction] )

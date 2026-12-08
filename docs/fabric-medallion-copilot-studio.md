@@ -111,6 +111,8 @@ Create OneLake data products using a lakehouse or warehouse.
 4. Do not clean or join at this stage.
 5. Record ingestion owner, source, date, and freshness.
 
+Repository handoff: the [synthetic medallion ML notebook](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/fabric_medallion_ml.ipynb) creates the same synthetic Bronze/Silver/Gold structure and an Isolation Forest anomaly flag.
+
 ### Silver
 
 1. Create a notebook or pipeline.
@@ -139,6 +141,8 @@ The medallion pattern is optional in physical layout and is a design pattern, no
 6. Create RLS roles for the demo identities.
 7. Test RLS with permitted and denied synthetic users.
 8. Publish the semantic model.
+
+Use the [Power BI report specification](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/powerbi/report-spec.json), [DAX measures](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/powerbi/measures.dax), and [synthetic RLS roles](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/powerbi/rls-roles.dax) as handoff assets.
 
 Keep the effective identity explicit:
 
@@ -195,6 +199,8 @@ For private use, verify tenant or workspace Private Link support and the support
 7. Test tool discovery and a known-answer prompt.
 8. Deny a synthetic restricted user and confirm the tool or answer is not over-permitted.
 9. Publish to an approved channel.
+
+Use the [Copilot Studio agent instruction starter](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/copilot-studio-agent-instructions.md).
 
 Keep Copilot Studio, Fabric, MCP, Entra, RLS, and data-owner responsibilities separate. The Copilot Studio integration is tool-based collaboration; it is not proof of A2A protocol use.
 

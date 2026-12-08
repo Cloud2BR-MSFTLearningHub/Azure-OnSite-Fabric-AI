@@ -16,6 +16,16 @@ The move-exception assistant identifies records that need human review. The [syn
 
 Use the [Foundry agent instructions](foundry-agent-instructions.md) with a read-only agent. Do not attach tools that create, update, cancel, or dispatch records.
 
+## Complete synthetic Fabric assets
+
+- [Fabric medallion ML notebook](fabric_medallion_ml.ipynb) generates synthetic Bronze, Silver, and Gold move data and trains Isolation Forest anomaly detection.
+- [Power BI report specification](powerbi/report-spec.json) defines the Executive Overview report layout.
+- [Power BI DAX measures](powerbi/measures.dax) define Move Count, Exception Count, Exception Rate, cost, duration, and satisfaction.
+- [Synthetic RLS roles](powerbi/rls-roles.dax) provide Executive, Regional, and Restricted role examples.
+- [Copilot Studio agent instructions](copilot-studio-agent-instructions.md) define read-only tool and response boundaries.
+
+These are repository handoff artifacts. They are not claims that a live Fabric tenant, F16 capacity, workspace, lakehouse, semantic model, report, ontology, data agent, or Copilot Studio agent is already provisioned.
+
 ## Foundry Evals
 
 The [synthetic move-exception evaluation dataset](evaluations/move-exceptions.jsonl) is a starter set for evaluating the Foundry agent. Each JSONL row has a `query`, expected move IDs, and a description of the expected behavior. Use these as inputs to a task-specific rubric and inspect both the agent response and relevant tool calls.

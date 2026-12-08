@@ -1,0 +1,56 @@
+{
+  "name": "Fabric Move Exception Report",
+  "layout": "Direct Lake",
+  "theme": "Fabric / Cloud2BR",
+  "pages": [
+    {
+      "name": "Executive Overview",
+      "visuals": [
+        {
+          "type": "card",
+          "title": "Move Count",
+          "measure": "[Move Count]"
+        },
+        {
+          "type": "card",
+          "title": "Exception Count",
+          "measure": "[Exception Count]"
+        },
+        {
+          "type": "card",
+          "title": "Exception Rate",
+          "measure": "[Exception Rate]"
+        },
+        {
+          "type": "barChart",
+          "title": "Exceptions by Region",
+          "axis": "GoldMoveSummary[region]",
+          "value": "[Exception Count]"
+        },
+        {
+          "type": "lineChart",
+          "title": "Exception Trend",
+          "axis": "GoldMoveSummary[ingested_date]",
+          "value": "[Exception Rate]"
+        },
+        {
+          "type": "table",
+          "title": "Category and Cost Detail",
+          "columns": [
+            "GoldMoveSummary[category]",
+            "GoldMoveSummary[region]",
+            "[Move Count]",
+            "[Exception Count]",
+            "[Average Cost USD]",
+            "[Average Duration]"
+          ]
+        }
+      ]
+    }
+  ],
+  "rlsRoles": [
+    "Executive",
+    "Regional",
+    "Restricted"
+  ]
+}

@@ -1,0 +1,19 @@
+-- Synthetic example only. Replace the region/user mapping with the approved
+-- Fabric semantic-model mapping and test with real or synthetic Entra users.
+
+Regional =
+VAR CurrentUser = LOWER ( USERPRINCIPALNAME () )
+VAR AllowedRegion =
+    LOOKUPVALUE (
+        UserRegionMapping[region],
+        UserRegionMapping[user_email],
+        CurrentUser
+    )
+RETURN
+GoldMoveSummary[region] = AllowedRegion
+
+Executive =
+TRUE ()
+
+Restricted =
+FALSE ()

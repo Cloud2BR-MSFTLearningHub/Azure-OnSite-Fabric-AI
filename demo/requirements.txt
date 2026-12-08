@@ -1,2 +1,6 @@
 azure-identity>=1.19
 mcp>=1.0
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+ipykernel>=6.29

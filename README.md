@@ -73,6 +73,14 @@ The infrastructure profiles include an opt-in **Microsoft Fabric F16 capacity** 
 
 After capacity creation, Fabric administration must assign the capacity to an approved workspace and create the medallion foundation (Bronze, Silver, Gold), OneLake or warehouse/lakehouse items, Power BI semantic model, RLS, and ontology/ontology-source items as appropriate. Azure Resource Manager templates do not create these tenant/Fabric objects. F16 capacity can incur significant recurring charges.
 
+Repository-ready synthetic demo assets are included:
+
+- [Fabric medallion ML notebook](demo/fabric_medallion_ml.ipynb) creates synthetic Bronze/Silver/Gold data and Isolation Forest anomaly flags.
+- [Power BI report specification](demo/powerbi/report-spec.json), [DAX measures](demo/powerbi/measures.dax), and [synthetic RLS roles](demo/powerbi/rls-roles.dax) define the Executive Overview report.
+- [Copilot Studio agent instructions](demo/copilot-studio-agent-instructions.md) define read-only Fabric tool behavior.
+
+These assets are repository deliverables, not evidence that the tenant-level Fabric workspace, capacity, semantic model, report, ontology, data agent, or Copilot Studio agent is live.
+
 ### Model migration and retirement
 
 Every production Foundry model deployment has a lifecycle and retirement date. Migrate through [Microsoft Foundry's six-phase process](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/model-migration#migrate-before-the-retirement-date): **Discover, Assess, Adapt, Validate, Roll out, Retire**.
