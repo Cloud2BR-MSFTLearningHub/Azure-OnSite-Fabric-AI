@@ -263,7 +263,7 @@ For example, a Foundry agent could call an A2A-compatible specialist that has be
 
 Each organization supplies its own approved data, definitions, and domain rules. For every example, ingest the relevant records into Fabric, curate and validate them through Bronze/Silver/Gold, and expose approved measures or sources through a semantic model or Fabric data agent. Where the connection is supported and configured, a Foundry or Copilot Studio agent can use that data to answer questions and cite available evidence; Power BI can present the same governed metrics. These are illustrative applications, not deployed integrations or automatic business decisions.
 
-| Industry | Fabric data product | Example question and validation | Assistant application and boundary |
+| Industry | Example business data | Example question and validation | Assistant application and boundary |
 | --- | --- | --- | --- |
 | **Insurance — Other Direct Insurance Carrier** | Policies, claims, repair estimates, and payments | Which open claims lack a required repair estimate? Check against claim records and the evidence checklist. | Flag incomplete evidence for an adjuster; do not automatically deny or pay claims. |
 | **Insurance — Agents & Brokers** | Approved policy options, coverage dates, and renewal records | Which policies expire in the next 30 days without a recorded renewal? Check expiry dates and renewal status. | Summarize renewal gaps for a broker; do not bind coverage or recommend a policy automatically. |
