@@ -47,7 +47,9 @@ To resolve it:
 
 ### Start the 60-day Microsoft Fabric trial
 
-No signup screenshot is embedded in this repository. The signup form contains private account fields, so the guide uses only text instructions.
+The screenshot below preserves the signup form and lightly blurs only the private account text fields:
+
+![Fabric trial signup with sensitive text blurred](assets/images/fabric-free-trial-signup-sensitive-blur.png)
 
 1. Open [Microsoft Fabric](https://app.fabric.microsoft.com). Sign in with the tenant identity that will own the demo, not with an unrelated personal or Azure-only identity.
 2. Open the account manager in the upper-right area of the Fabric portal.
@@ -63,6 +65,10 @@ No signup screenshot is embedded in this repository. The signup form contains pr
 No credit card is required for the Microsoft Fabric free trial at signup. Trial access, tenant policy, capacity region, OneLake storage, and feature availability still require current verification. Microsoft tenants can disable trials.
 
 Official reference: [Fabric trial capacity](https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial) and [Microsoft Fabric getting started](https://www.microsoft.com/en/microsoft-fabric/getting-started).
+
+The confirmation step can be documented without exposing the signed-in username:
+
+![Fabric trial confirmation with UPN blurred](assets/images/fabric-free-trial-confirmation-sensitive-blur.png)
 
 ### Repeat the Fabric demo item creation
 
