@@ -62,6 +62,23 @@ Live prompt agent `FabricAIMedallionDemo` uses version 1 of `gpt41mini-demo`, th
 
 The agent script temporarily enables Foundry public network access, creates or finds the agent, tests one Responses request, and restores public network access to Disabled.
 
+## Laptop public IP allowlist
+
+Use `-IncludeClientIpAllowlist` with the deployment wrapper to detect the laptop's active public IPv4 address and configure supported resource firewalls dynamically:
+
+```powershell
+.\infra\deploy.ps1 `
+  -Engine terraform `
+  -SubscriptionId $env:AZURE_SUBSCRIPTION_ID `
+  -ResourceGroupName rg-fabric-ai-foundry `
+  -IncludeClientIpAllowlist `
+  -Apply
+```
+
+The script updates supported network rules for Foundry/Cognitive Services, Azure AI Search, Cosmos DB, Key Vault, and Storage. Re-run it after reconnecting to a new network or VPN. Pass `-ClientIpAddress <IPv4>` to override automatic detection. The detected address is not committed to Terraform variables, Bicep parameters, or repository documentation.
+
+The live resource group was configured with the active laptop IP for the supported resources that accepted the update. Purview and private-endpoint resources remain private-only. Cosmos DB may retain an Azure exclusive update lock temporarily; rerun `configure-laptop-ip.ps1` after the lock clears.
+
 ![Live Foundry prompt agent status](assets/images/foundry-agent-live-status.png)
 
 Microsoft Purview account `pv-4de67ff8b9f58` is live in East US 2 with public network access disabled. Its DLP policy is not active until configured in the Purview portal and assigned to `Fabric AI Demo`.

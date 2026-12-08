@@ -40,6 +40,10 @@ param(
 
   [string] $FabricWorkspaceName,
 
+  [switch] $IncludeClientIpAllowlist,
+
+  [string] $ClientIpAddress,
+
   [switch] $Apply
 )
 
@@ -420,6 +424,17 @@ try {
     & (Join-Path $PSScriptRoot 'create-foundry-agent.ps1') `
       -SubscriptionId $SubscriptionId `
       -ResourceGroupName $ResourceGroupName
+  }
+
+  if ($Apply -and $IncludeClientIpAllowlist.IsPresent) {
+    $allowListArguments = @{
+      SubscriptionId = $SubscriptionId
+      ResourceGroupName = $ResourceGroupName
+    }
+    if (-not [string]::IsNullOrWhiteSpace($ClientIpAddress)) {
+      $allowListArguments.ClientIpAddress = $ClientIpAddress
+    }
+    & (Join-Path $PSScriptRoot 'configure-laptop-ip.ps1') @allowListArguments
   }
 
   if (-not $Apply) {

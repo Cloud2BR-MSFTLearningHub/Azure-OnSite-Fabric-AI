@@ -78,6 +78,9 @@ Opt into dependencies and SaaS/Azure features only when approved:
 
 # Deploy the prompt agent after the Foundry model and project are available
 .\infra\deploy.ps1 -Engine terraform -IncludeFoundryModel -IncludeFoundryAgent -Apply
+
+# Detect the active laptop public IPv4 and add it to supported Azure resource firewalls
+.\infra\deploy.ps1 -Engine terraform -IncludeClientIpAllowlist -Apply
 ```
 
 The wrapper verifies the subscription and resource group, creates the resource group only with `-Apply`, keeps Terraform state under `%LOCALAPPDATA%\TerraformState\Azure-OnSite-Fabric-AI\terraform.tfstate`, and displays a preview unless `-Apply` is supplied. Never commit state or plan files.

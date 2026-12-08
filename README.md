@@ -46,6 +46,14 @@ After reviewing the preview, add `-Apply` to create the resource group and deplo
 
 Optional switches include `-IncludeAgentDependencies`, `-IncludeFabricCapacity`, `-IncludeFabricWorkspace`, `-IncludeFoundryModel`, `-IncludeFoundryAgent`, and `-IncludePurview`. See the [Terraform deployment README](terraform-infrastructure/README.md) for direct Terraform commands and state guidance.
 
+To allow the active public IPv4 address of the laptop running the deployment to reach supported public endpoints, add `-IncludeClientIpAllowlist`:
+
+```powershell
+.\infra\deploy.ps1 -Engine terraform -SubscriptionId $env:AZURE_SUBSCRIPTION_ID -ResourceGroupName rg-fabric-ai-foundry -IncludeClientIpAllowlist -Apply
+```
+
+The script detects the current public IPv4 address dynamically. It is sent only to Azure resource firewall configuration and is not written to repository files. Re-run it after reconnecting through a network that changes the public IP.
+
 ## Deploy with Bicep
 
 Sign in to Azure, set the target subscription, and run Azure `what-if` through the repository wrapper:

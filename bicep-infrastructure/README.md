@@ -108,6 +108,21 @@ az deployment group create `
 
 Direct deployments require Fabric and model entitlement, quotas, and permissions to be verified separately. Azure Resource Manager does not create local state, so retain deployment names and deployment outputs for operational tracking.
 
+  ## Dynamic laptop IP allowlist
+
+  Use the deployment wrapper with `-IncludeClientIpAllowlist` to detect the laptop's active public IPv4 address and apply it to supported Azure resource network rules:
+
+  ```powershell
+  .\infra\deploy.ps1 `
+    -Engine bicep `
+    -SubscriptionId $env:AZURE_SUBSCRIPTION_ID `
+    -ResourceGroupName rg-fabric-ai-foundry `
+    -IncludeClientIpAllowlist `
+    -Apply
+  ```
+
+  Pass `-ClientIpAddress` only when an explicit address is required instead of dynamic detection. Re-run after the network or VPN changes the public IP. Purview and private endpoints remain governed by private network and identity controls; the allowlist script does not publish private resources or record the detected IP in the repository.
+
 ## Using Bicep alongside Terraform
 
 Bicep and Terraform are alternative ways to provision the same foundation; they are not intended to be applied together to the same resource group. The two configurations use different deterministic naming suffixes, so applying both to one group can create two independent resource sets. Use separate resource groups when comparing the engines. See [the infrastructure guide](../docs/infrastructure.md) for shared deployment guidance and limitations.
