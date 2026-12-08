@@ -32,11 +32,13 @@ Add `-IncludeFabricWorkspace` only after the signed-in Fabric user has an active
 .\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -IncludeFabricWorkspace -FabricCapacityLocation centralus -FabricWorkspaceName "Fabric AI Demo" -Apply
 ```
 
-The deployment wrapper now preflights Microsoft Graph before workspace creation. In the current environment, Azure CLI signs in as `timnab@MngEnvMCAP582622.onmicrosoft.com`, the tenant reports zero assigned Microsoft 365/Fabric licenses, and Microsoft Fabric redirects that account to free-license signup. This is not the same as Azure subscription access or F16 capacity administration.
+The deployment wrapper now preflights Microsoft Graph before workspace creation. In the initial environment, the tenant account had no assigned Microsoft 365/Fabric licenses and Microsoft Fabric redirected it to free-license signup. After successful trial signup, Microsoft Graph reports the Fabric free-trial SKU. This is not the same as Azure subscription access or F16 capacity administration.
+
+The live demo workspace is `Fabric AI Demo`, assigned to F16 capacity `fabric4de67ff8b9f58` in Central US. The live workspace contains Bronze, Silver, and Gold lakehouses, an Environment, a Medallion ML notebook, an ML experiment, and an ML model. The notebook was uploaded and its Spark job completed through the Fabric Job Scheduler.
 
 To resolve it:
 
-1. Confirm whether the intended Microsoft 365/Fabric license belongs to `timnab@microsoft.com`, `timnab@MngEnvMCAP582622.onmicrosoft.com`, or another tenant.
+1. Confirm whether the intended Microsoft 365/Fabric license belongs to the personal Microsoft 365 profile, the MngEnv tenant account, or another tenant.
 2. If a license belongs to a different tenant or profile, sign in to the browser and Azure CLI to that tenant; do not copy the personal Microsoft 365 identity into Azure role assignments as an assumed guest identity.
 3. Ask the tenant administrator to assign a supported Fabric/Microsoft 365 license to the user who will run and own the workspace.
 4. Open [Microsoft Fabric](https://app.fabric.microsoft.com), sign in with the licensed identity, and complete [Fabric free/trial signup](https://app.fabric.microsoft.com) only if organizational policy and terms permit it.
@@ -60,9 +62,32 @@ The screenshot below shows the account signup step. Email, job title, company, a
 9. Add the required tenant settings and workspace roles. A trial is a capacity for Fabric items; it does not automatically grant Azure subscription administration or Foundry permissions.
 10. Schedule migration before expiration. When a trial ends, workspaces assigned to it are reassigned and non-Power BI Fabric items can become unusable; Microsoft documents a 14-day save window to move content to a paid F or P capacity.
 
+![Sanitized Fabric free-trial confirmation](assets/images/fabric-free-trial-confirmation-sanitized.png)
+
 No credit card is required for the Microsoft Fabric free trial at signup. Trial access, tenant policy, capacity region, OneLake storage, and feature availability still require current verification. Microsoft tenants can disable trials.
 
 Official reference: [Fabric trial capacity](https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial) and [Microsoft Fabric getting started](https://www.microsoft.com/en/microsoft-fabric/getting-started).
+
+### Repeat the Fabric demo item creation
+
+After the workspace exists and is assigned to F16 or a trial capacity, use:
+
+```powershell
+.\infra\create-fabric-demo.ps1 `
+  -SubscriptionId <subscription-id> `
+  -WorkspaceName "Fabric AI Demo"
+```
+
+To upload the notebook and run it on Fabric Spark:
+
+```powershell
+.\infra\create-fabric-demo.ps1 `
+  -SubscriptionId <subscription-id> `
+  -WorkspaceName "Fabric AI Demo" `
+  -RunNotebook
+```
+
+The script is idempotent: it checks existing workspace items and creates only missing lakehouses, Environment, Notebook, ML experiment, and ML model resources. It does not assign Azure RBAC, create Purview policies, create a Power BI report, configure Foundry, or grant RLS/CLS/OLS permissions.
 
 The Fabric capacity location is separate from the Azure Foundry/network location. Use `-FabricCapacityLocation` to pin a region. If a region reports quota or availability limits, stop and select another supported Fabric capacity region rather than assuming East US 2 is available:
 

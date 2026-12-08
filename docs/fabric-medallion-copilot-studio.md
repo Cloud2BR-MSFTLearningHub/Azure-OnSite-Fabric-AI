@@ -39,7 +39,7 @@ Confirm regional availability and licensing before creation. F16 capacity and Co
 
 ## Current environment status
 
-The Azure subscription has `Microsoft.Fabric` registered. Terraform uses the proven AzureAD/Fabric provider pattern. F16 `fabric4de67ff8b9f58` is live in Central US and imported into Terraform state after East US 2 and East US quota attempts. Workspace creation is blocked by `UserNotLicensed` until the signed-in Fabric user has the required tenant/license entitlement. No workspace, medallion items, semantic model, report, ontology, or data agent is live yet.
+The Azure subscription has `Microsoft.Fabric` registered. Terraform uses the AzureAD/Fabric provider pattern. F16 `fabric4de67ff8b9f58` is live and Active in Central US. After successful Fabric free-trial signup, the workspace `Fabric AI Demo` was created and assigned to the F16 capacity. Live workspace items include the Bronze, Silver, and Gold lakehouses, a Fabric Environment, an uploaded Isolation Forest notebook, an ML experiment, and an ML model. The notebook run was submitted through Fabric Jobs and completed successfully. A semantic model, Power BI report, ontology, Purview policy, Copilot Studio agent, and Foundry model/tool connection remain tenant-level follow-up items.
 
 ## Step 1: Create or preview the F16 capacity
 
@@ -99,10 +99,12 @@ Do not apply both Terraform and Bicep to the same resource group.
 
 ## Step 2: Create the Fabric workspace
 
-Before creating the workspace, verify the Fabric user and tenant. The subscription and capacity identity is currently `timnab@MngEnvMCAP582622.onmicrosoft.com`. Microsoft Graph reports no assigned Microsoft 365/Fabric licenses for that tenant account. The Microsoft Fabric browser redirects it to the free-signup flow. A license under `timnab@microsoft.com` may belong to a different profile or tenant and does not automatically apply to this MngEnv tenant.
+Before creating the workspace, verify the Fabric user and tenant. The demo was initially blocked until the licensed tenant account completed Fabric free signup. Microsoft Graph now reports the Fabric free-trial SKU assigned in the MngEnv tenant. Personal Microsoft 365 and tenant profile identities can belong to different identity contexts and are not interchangeable.
+
+![Sanitized Fabric free-trial confirmation](assets/images/fabric-free-trial-confirmation-sanitized.png)
 
 1. Confirm tenant and license ownership with the Microsoft 365 administrator.
-2. Assign the required Fabric/Microsoft 365 entitlement to `timnab@MngEnvMCAP582622.onmicrosoft.com`, or intentionally sign in and run Fabric under the approved licensed tenant identity.
+2. Assign the required Fabric/Microsoft 365 entitlement to the approved tenant identity, or intentionally sign in and run Fabric under that licensed tenant identity.
 3. Open [Microsoft Fabric](https://app.fabric.microsoft.com) using the licensed identity and complete tenant-appropriate signup if needed.
 4. Open **Workspaces**.
 5. Select **New workspace**.

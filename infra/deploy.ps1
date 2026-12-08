@@ -116,6 +116,11 @@ else {
   }
 }
 
+$azDirectory = Split-Path -Parent $azPath
+if (-not ($env:PATH -split ';' | Where-Object { $_ -ieq $azDirectory })) {
+  $env:PATH = "$azDirectory;$env:PATH"
+}
+
 Push-Location $PSScriptRoot
 try {
   $accountId = & $azPath account show --subscription $SubscriptionId --query id --output tsv
