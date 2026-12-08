@@ -63,6 +63,12 @@ param foundryEmbeddingModelVersion string = '1'
 @description('Deploy an optional Microsoft Purview account for governance handoff.')
 param deployPurview bool = false
 
+@description('Enable supported public-network resource firewalls for the laptop used by the deployment.')
+param enableLaptopIpAllowlist bool = false
+
+@description('Public IPv4 address of the laptop used by the deployment.')
+param laptopPublicIpAddress string = ''
+
 @description('Microsoft Purview account name. A default name is generated if left empty.')
 param purviewAccountName string = ''
 
@@ -154,7 +160,15 @@ resource foundry 'Microsoft.CognitiveServices/accounts@2025-06-01' = {
     allowProjectManagement: true
     customSubDomainName: foundryName
     disableLocalAuth: true
-    publicNetworkAccess: 'Disabled'
+    publicNetworkAccess: enableLaptopIpAllowlist ? 'Enabled' : 'Disabled'
+    networkAcls: enableLaptopIpAllowlist ? {
+      defaultAction: 'Deny'
+      ipRules: [
+        {
+          value: laptopPublicIpAddress
+        }
+      ]
+    } : null
   }
 }
 
@@ -299,12 +313,17 @@ resource agentStorage 'Microsoft.Storage/storageAccounts@2023-05-01' = if (deplo
     allowSharedKeyAccess: false
     defaultToOAuthAuthentication: true
     minimumTlsVersion: 'TLS1_2'
-    publicNetworkAccess: 'Disabled'
+    publicNetworkAccess: enableLaptopIpAllowlist ? 'Enabled' : 'Disabled'
     supportsHttpsTrafficOnly: true
     networkAcls: {
-      bypass: 'None'
+      bypass: enableLaptopIpAllowlist ? 'AzureServices' : 'None'
       defaultAction: 'Deny'
-      ipRules: []
+      ipRules: enableLaptopIpAllowlist ? [
+        {
+          value: laptopPublicIpAddress
+          action: 'Allow'
+        }
+      ] : []
       virtualNetworkRules: []
     }
   }
@@ -320,8 +339,15 @@ resource agentSearch 'Microsoft.Search/searchServices@2023-11-01' = if (deployAg
     hostingMode: 'default'
     partitionCount: 1
     replicaCount: 1
-    publicNetworkAccess: 'disabled'
+    publicNetworkAccess: enableLaptopIpAllowlist ? 'enabled' : 'disabled'
     disableLocalAuth: true
+    networkRuleSet: enableLaptopIpAllowlist ? {
+      ipRules: [
+        {
+          value: laptopPublicIpAddress
+        }
+      ]
+    } : null
   }
 }
 
@@ -346,7 +372,12 @@ resource agentCosmos 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' = if (de
         name: 'EnableServerless'
       }
     ]
-    publicNetworkAccess: 'Disabled'
+    publicNetworkAccess: enableLaptopIpAllowlist ? 'Enabled' : 'Disabled'
+    ipRules: enableLaptopIpAllowlist ? [
+      {
+        ipAddressOrRange: laptopPublicIpAddress
+      }
+    ] : []
     disableLocalAuth: true
     enableAutomaticFailover: false
   }
@@ -364,11 +395,15 @@ resource agentKeyVault 'Microsoft.KeyVault/vaults@2023-07-01' = if (deployAgentD
     enableRbacAuthorization: true
     enablePurgeProtection: true
     softDeleteRetentionInDays: 90
-    publicNetworkAccess: 'Disabled'
+    publicNetworkAccess: enableLaptopIpAllowlist ? 'Enabled' : 'Disabled'
     networkAcls: {
-      bypass: 'None'
+      bypass: enableLaptopIpAllowlist ? 'AzureServices' : 'None'
       defaultAction: 'Deny'
-      ipRules: []
+      ipRules: enableLaptopIpAllowlist ? [
+        {
+          value: laptopPublicIpAddress
+        }
+      ] : []
       virtualNetworkRules: []
     }
   }

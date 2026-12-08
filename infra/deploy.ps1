@@ -150,6 +150,22 @@ try {
     throw 'Azure CLI returned a different subscription than the one requested.'
   }
 
+  if ($IncludeClientIpAllowlist.IsPresent -and [string]::IsNullOrWhiteSpace($ClientIpAddress)) {
+    try {
+      $ClientIpAddress = (Invoke-RestMethod -Uri 'https://api.ipify.org' -UseBasicParsing).Trim()
+    }
+    catch {
+      throw 'Unable to detect the deployment laptop public IPv4 address. Pass -ClientIpAddress explicitly.'
+    }
+  }
+  if ($IncludeClientIpAllowlist.IsPresent) {
+    $octets = $ClientIpAddress.Split('.')
+    if ($octets.Count -ne 4 -or $octets.Where({ $_ -notmatch '^\d{1,3}$' -or [int]$_ -gt 255 }).Count -ne 0) {
+      throw "Invalid deployment laptop IPv4 address '$ClientIpAddress'."
+    }
+    Write-Host "Deployment laptop public IPv4 allowlist: $ClientIpAddress"
+  }
+
   if ($IncludeFabricWorkspace.IsPresent) {
     Assert-FabricWorkspaceEntitlement
   }
@@ -228,6 +244,8 @@ try {
       '--parameters', "deployFabricCapacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "deployFoundryModel=$($IncludeFoundryModel.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "deployFoundryEmbedding=$($IncludeFoundryEmbedding.IsPresent.ToString().ToLowerInvariant())",
+      '--parameters', "enableLaptopIpAllowlist=$($IncludeClientIpAllowlist.IsPresent.ToString().ToLowerInvariant())",
+      '--parameters', "laptopPublicIpAddress=$ClientIpAddress",
       '--parameters', "deployPurview=$($IncludePurview.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "fabricCapacityAdminMember=$FabricCapacityAdminMember"
     )
@@ -285,7 +303,9 @@ try {
         }
 
         $liveCapacityMatches = @($liveCapacityJson | ConvertFrom-Json | Where-Object {
-          ([string]$_.sku).ToUpperInvariant() -eq $FabricCapacitySku.ToUpperInvariant()
+          $skuProperty = $_.PSObject.Properties['sku']
+          $skuValue = if ($skuProperty) { [string]$skuProperty.Value } else { '' }
+          $skuValue.ToUpperInvariant() -eq $FabricCapacitySku.ToUpperInvariant()
         })
 
         if ($liveCapacityMatches.Count -gt 0) {
@@ -339,6 +359,8 @@ try {
               "-var=deploy_fabric_workspace=$($IncludeFabricWorkspace.IsPresent.ToString().ToLowerInvariant())",
               "-var=deploy_foundry_model=$($IncludeFoundryModel.IsPresent.ToString().ToLowerInvariant())",
               "-var=deploy_foundry_embedding=$($IncludeFoundryEmbedding.IsPresent.ToString().ToLowerInvariant())",
+              "-var=enable_laptop_ip_allowlist=$($IncludeClientIpAllowlist.IsPresent.ToString().ToLowerInvariant())",
+              "-var=laptop_public_ip_address=$ClientIpAddress",
               "-var=deploy_purview=$($IncludePurview.IsPresent.ToString().ToLowerInvariant())",
               "-var=fabric_capacity_location=$candidateLocation",
               "-var=fabric_capacity_sku=$FabricCapacitySku",
@@ -394,6 +416,8 @@ try {
         "-var=deploy_fabric_workspace=$($IncludeFabricWorkspace.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_foundry_model=$($IncludeFoundryModel.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_foundry_embedding=$($IncludeFoundryEmbedding.IsPresent.ToString().ToLowerInvariant())",
+        "-var=enable_laptop_ip_allowlist=$($IncludeClientIpAllowlist.IsPresent.ToString().ToLowerInvariant())",
+        "-var=laptop_public_ip_address=$ClientIpAddress",
         "-var=deploy_purview=$($IncludePurview.IsPresent.ToString().ToLowerInvariant())",
         "-var=fabric_capacity_location=$fabricCapacityLocationForPlan",
         "-var=fabric_capacity_sku=$FabricCapacitySku",

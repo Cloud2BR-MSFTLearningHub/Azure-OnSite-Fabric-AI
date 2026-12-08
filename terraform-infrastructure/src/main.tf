@@ -72,7 +72,13 @@ resource "azapi_resource" "foundry" {
       allowProjectManagement = true
       customSubDomainName    = local.foundry_name
       disableLocalAuth       = true
-      publicNetworkAccess    = "Disabled"
+      publicNetworkAccess    = var.enable_laptop_ip_allowlist ? "Enabled" : "Disabled"
+      networkAcls = var.enable_laptop_ip_allowlist ? {
+        defaultAction = "Deny"
+        ipRules = [
+          { value = var.laptop_public_ip_address }
+        ]
+      } : null
     }
   }
 

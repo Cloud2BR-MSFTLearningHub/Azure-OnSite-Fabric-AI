@@ -110,17 +110,26 @@ else {
       $operation = Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/operations/$operationId" -Headers $headers -Method Get
     } while ($operation.status -in @('NotStarted', 'Running'))
     if ($operation.status -ne 'Succeeded') {
-      throw "Semantic model provisioning failed: $($operation.error.message)"
+      Write-Warning "Semantic model provisioning is pending: $($operation.error.message)"
+      $items = Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/items" -Headers $headers -Method Get
+      $foundSemanticModels = @($items.value | Where-Object { $_.type -eq 'SemanticModel' })
+      $semanticModel = if ($foundSemanticModels.Count -gt 0) { $foundSemanticModels[0] } else { $null }
     }
   }
-  $items = Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/items" -Headers $headers -Method Get
-  $semanticModel = @($items.value | Where-Object { $_.type -eq 'SemanticModel' } | Select-Object -First 1)[0]
   if (-not $semanticModel) {
-    throw 'Semantic model provisioning completed but the item was not found.'
+    $items = Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/items" -Headers $headers -Method Get
+    $foundSemanticModels = @($items.value | Where-Object { $_.type -eq 'SemanticModel' })
+    $semanticModel = if ($foundSemanticModels.Count -gt 0) { $foundSemanticModels[0] } else { $null }
   }
-  Write-Host "Created: $($semanticModel.displayName) (SemanticModel)"
+  if (-not $semanticModel) {
+    Write-Warning 'Semantic model is not yet available; populate the Gold lakehouse table by running the notebook, then rerun this script.'
+  }
+  else {
+    Write-Host "Created: $($semanticModel.displayName) (SemanticModel)"
+  }
 }
 
+if ($semanticModel) {
 $reports = @($items.value | Where-Object { $_.type -eq 'Report' })
 $report = $reports | Where-Object { $_.displayName -eq 'Fabric Move Exception Report' } | Select-Object -First 1
 if ($report) {
@@ -221,6 +230,7 @@ try {
 }
 catch {
   Write-Host "Data Agent definition update warning: $($_.Exception.Message)"
+}
 }
 
 

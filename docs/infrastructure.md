@@ -85,7 +85,7 @@ Use `-IncludeClientIpAllowlist` with the deployment wrapper to detect the laptop
   -Apply
 ```
 
-The script updates supported network rules for Foundry/Cognitive Services, Azure AI Search, Cosmos DB, Key Vault, and Storage. Re-run it after reconnecting to a new network or VPN. Pass `-ClientIpAddress <IPv4>` to override automatic detection. The detected address is not committed to Terraform variables, Bicep parameters, or repository documentation.
+The deployment wrapper detects the active public IPv4 address of the laptop and passes `laptopPublicIpAddress` or `laptop_public_ip_address` into the selected IaC template. Terraform and Bicep update supported network rules for Foundry/Cognitive Services, Azure AI Search, Cosmos DB, Key Vault, and Storage as part of deployment. Re-run after reconnecting to a new network or VPN. Pass `-ClientIpAddress <IPv4>` to override automatic detection. The detected address is supplied at apply time and is not committed to repository files or variable examples.
 
 The live resource group was configured with the active laptop IP for the supported resources that accepted the update. Purview and private-endpoint resources remain private-only. Cosmos DB may retain an Azure exclusive update lock temporarily; rerun `configure-laptop-ip.ps1` after the lock clears.
 

@@ -58,7 +58,7 @@ To allow the active public IPv4 address of the laptop running the deployment to 
 .\infra\deploy.ps1 -Engine terraform -SubscriptionId $env:AZURE_SUBSCRIPTION_ID -ResourceGroupName rg-fabric-ai-foundry -IncludeClientIpAllowlist -Apply
 ```
 
-The script detects the current public IPv4 address dynamically. It is sent only to Azure resource firewall configuration and is not written to repository files. Re-run it after reconnecting through a network that changes the public IP.
+The deployment wrapper detects the current public IPv4 address dynamically and passes it into Terraform or Bicep as `laptop_public_ip_address` or `laptopPublicIpAddress`. It is used only in Azure resource network rules and is not written to repository files. Re-run it after reconnecting through a network that changes the public IP.
 
 ## Deploy with Bicep
 

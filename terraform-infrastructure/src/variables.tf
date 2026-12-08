@@ -171,3 +171,20 @@ variable "fabric_capacity_admin_members" {
     error_message = "Fabric capacity administrator object IDs must not be empty."
   }
 }
+
+variable "enable_laptop_ip_allowlist" {
+  description = "Enable public-network access for supported services and restrict it to the deployment laptop public IPv4 address."
+  type        = bool
+  default     = false
+}
+
+variable "laptop_public_ip_address" {
+  description = "Public IPv4 address of the laptop used for deployment. It is supplied at deployment time and should not be committed."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = trimspace(var.laptop_public_ip_address) == "" || can(cidrhost("${trimspace(var.laptop_public_ip_address)}/32", 0))
+    error_message = "laptop_public_ip_address must be a valid IPv4 address or left empty."
+  }
+}
