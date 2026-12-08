@@ -1,10 +1,12 @@
 # Azure On-Site: Fabric and AI
 
-### Trusted data foundations, intelligent agents, and practical architecture
+> Trusted data foundations, intelligent agents, and practical architecture
 
-**Atlanta, USA** | Cloud2BR OSS - Learning Hub
+**Atlanta, USA**
 
-Turn curated Fabric data into useful, governed AI experiences. This guide helps architects, data teams, makers, and developers choose an approach and explore how Fabric data agents can support Copilot Studio, Microsoft Foundry, and compatible MCP clients.
+-------------
+
+> Turn curated Fabric data into useful, governed AI experiences. This guide helps architects, data teams, makers, and developers choose an approach and explore how Fabric data agents can support Copilot Studio, Microsoft Foundry, and compatible MCP clients.
 
 **[Explore the documentation site](https://cloud2br-msftlearninghub.github.io/Azure-OnSite-Fabric-AI/)** | **[View the reference implementation](https://github.com/Cloud2BR-MSFTLearningHub/Fabric-MCP-Agent2Agent)**
 
