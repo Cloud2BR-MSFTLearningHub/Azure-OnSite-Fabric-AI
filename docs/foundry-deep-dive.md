@@ -31,7 +31,7 @@ The demo Foundry project currently reports two serverless deployments:
 ### Video walkthrough
 
 <video controls preload="metadata" width="100%">
-  <source src="../assets/videos/foundry-live-deployments-guide.mp4" type="video/mp4">
+  <source src="../assets/videos/foundry-live-deployments-guide.mp4?v=c0d2e3e" type="video/mp4">
 </video>
 
 The 24-second holistic walkthrough covers the data-to-AI architecture, Fabric medallion and demo assets, private-network and identity boundaries, and the Azure/Foundry/Fabric/Purview inventory. The reproducible slide script is available in [foundry-live-deployments-guide.py](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/docs/assets/videos/foundry-live-deployments-guide.py).

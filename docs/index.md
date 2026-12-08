@@ -11,7 +11,7 @@ From trusted data products to AI experiences: an architecture and workshop guide
 ## Holistic demo walkthrough
 
 <video controls preload="metadata" width="100%">
-  <source src="assets/videos/foundry-live-deployments-guide.mp4" type="video/mp4">
+  <source src="assets/videos/foundry-live-deployments-guide.mp4?v=c0d2e3e" type="video/mp4">
 </video>
 
 The walkthrough covers the trusted-data architecture, Fabric medallion demo, private security boundaries, and Azure and SaaS resource inventory.
