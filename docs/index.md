@@ -38,6 +38,22 @@ From trusted data products to AI experiences: an architecture and workshop guide
 
     [Explore Rayfin](fabric-rayfin.md)
 
+-   **Foundry Autopilot samples**
+
+    ---
+
+    Explore Python examples and publish an approved Autopilot blueprint for Teams.
+
+    [Explore Autopilot](foundry-autopilot-samples.md)
+
+-   **Foundry, Purview, and APIM identity**
+
+    ---
+
+    Understand end-user context, gateway managed identity, and supported Purview policy coverage.
+
+    [Explore identity tracking](foundry-purview-identity.md)
+
 -   **Fabric medallion and Copilot Studio workshop**
 
     ---

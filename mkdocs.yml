@@ -50,6 +50,8 @@ extra:
 nav:
   - Home: index.md
   - Fabric, Foundry, and AI agents: fabric-foundry-agents.md
+  - Foundry Autopilot code samples: foundry-autopilot-samples.md
+  - Foundry, Purview, and APIM identity: foundry-purview-identity.md
   - Fabric medallion, F16, and Copilot Studio: fabric-medallion-copilot-studio.md
   - Fabric Apps with Rayfin: fabric-rayfin.md
   - Ignite 2026 updates: ignite-2026.md

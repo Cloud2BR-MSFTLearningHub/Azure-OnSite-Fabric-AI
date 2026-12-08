@@ -74,6 +74,8 @@ Use this split:
 
 Purview can add labeling, DLP, audit, and AI interaction governance only for supported workloads and integrations. Confirm current Foundry/Purview coverage before claiming end-user lineage or prompt/response visibility. Do not log raw access tokens. Redact prompts and tool results unless the data owner and security team approve collection and retention.
 
+For the supported Azure OpenAI user-security context, policy prerequisites, spoofing protections, and validation examples, see [Foundry and Purview: end-user tracking through APIM](foundry-purview-identity.md). A correlation ID alone is not a supported user identity or proof of Purview policy enforcement.
+
 ### Per-request token usage in Foundry logs
 
 ![Per-request Foundry token usage flow](assets/images/foundry-per-request-token-usage.png)
@@ -173,6 +175,10 @@ Flex and Standard use the deployment's shared quota. A rejected Flex request can
 Use Batch for large asynchronous jobs, Priority processing or provisioned throughput for reserved/latency-sensitive workloads, and Standard/Global Standard for interactive online workloads. Flex is not a separate deployment or a replacement for reserved capacity planning.
 
 Developers can build a declarative **prompt agent** or use a **hosted agent** when they need custom code and supported frameworks. An agent can interact with enterprise systems through configured tools and connections. Depending on the tool and permissions, it can answer questions or support actions such as preparing a case for human review. Access is not automatic: teams must configure identities, network paths, tool permissions, and any approval controls.
+
+### Foundry Autopilot code samples
+
+An Autopilot is a hosted-agent blueprint whose approved instances have an agent identity and an agent user account. Explore Microsoft's Python examples, including Teams Hello World and Foundry Toolbox, in the [Autopilot code samples and deployment guide](foundry-autopilot-samples.md). Deployment, Microsoft 365 publication, administrator approval, and Teams instance creation are separate steps.
 
 ### Managed compute for hosted agents
 
