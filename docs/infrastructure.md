@@ -66,6 +66,10 @@ The agent script temporarily enables Foundry public network access, creates or f
 
 Microsoft Purview account `pv-4de67ff8b9f58` is live in East US 2 with public network access disabled. Its DLP policy is not active until configured in the Purview portal and assigned to `Fabric AI Demo`.
 
+![Live Azure resource group overview](assets/images/rg-fabric-ai-foundry-live-overview.png)
+
+The overview shows the Azure resources in `rg-fabric-ai-foundry`; Fabric workspace items such as lakehouses, semantic models, reports, and data agents are tenant-level SaaS artifacts and are displayed separately from this Azure resource-group inventory.
+
 ![Fabric + Foundry live demo architecture](assets/images/fabric-ai-demo-live-architecture.png)
 
 To resolve it:

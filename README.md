@@ -111,6 +111,8 @@ See [Infrastructure templates](docs/infrastructure.md) for deployment steps, cos
 
 The Terraform profile has been applied to the demo resource group in the connected Azure subscription. Azure reports **33 resources**, including five private-endpoint network interfaces. The 16 optional Terraform resources were added without replacing the existing Foundry foundation; a subsequent Terraform preview reported no drift.
 
+![Live Azure resource group overview](docs/assets/images/rg-fabric-ai-foundry-live-overview.png)
+
 | Deployed component | Region | Verified configuration |
 | --- | --- | --- |
 | Microsoft Foundry account and project | East US 2 | Account private access is disabled; local authentication is disabled. |
