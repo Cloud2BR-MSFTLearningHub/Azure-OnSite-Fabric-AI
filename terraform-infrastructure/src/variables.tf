@@ -90,6 +90,30 @@ variable "deploy_foundry_model" {
   default     = false
 }
 
+variable "deploy_foundry_embedding" {
+  description = "Deploy an opt-in text embedding model deployment for search and vector workloads."
+  type        = bool
+  default     = false
+}
+
+variable "foundry_embedding_deployment_name" {
+  description = "Name of the Foundry embedding model deployment."
+  type        = string
+  default     = "text-embedding-3-small"
+}
+
+variable "foundry_embedding_model_name" {
+  description = "Foundry embedding model name."
+  type        = string
+  default     = "text-embedding-3-small"
+}
+
+variable "foundry_embedding_model_version" {
+  description = "Foundry embedding model version."
+  type        = string
+  default     = "1"
+}
+
 variable "foundry_model_deployment_name" {
   description = "Name of the Foundry model deployment."
   type        = string

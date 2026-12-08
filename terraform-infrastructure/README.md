@@ -120,3 +120,5 @@ Use `fabric_capacity_location` to select a region and `fabric_capacity_sku` to s
 ## Optional Foundry model deployment
 
 Set `deploy_foundry_model=true` or use `-IncludeFoundryModel` to manage the demo model deployment. The default is `gpt41mini-demo` using `gpt-4.1-mini`, `GlobalStandard`, capacity `1`, and `Microsoft.DefaultV2`. Model inference and capacity can incur charges. The live deployment is imported into Terraform state and can be previewed or updated without recreating the existing Foundry account/project.
+
+Set `deploy_foundry_embedding=true` or use `-IncludeFoundryEmbedding` to manage the live `text-embedding-3-small` deployment. The default deployment name and model name are `text-embedding-3-small`, version `1`, with Standard SKU and capacity `1`. Confirm region and embedding quota before applying.

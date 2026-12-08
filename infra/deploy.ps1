@@ -32,6 +32,8 @@ param(
 
   [switch] $IncludeFoundryModel,
 
+  [switch] $IncludeFoundryEmbedding,
+
   [switch] $IncludeFoundryAgent,
 
   [switch] $IncludePurview,
@@ -225,6 +227,7 @@ try {
       '--parameters', "deployAgentDependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "deployFabricCapacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "deployFoundryModel=$($IncludeFoundryModel.IsPresent.ToString().ToLowerInvariant())",
+      '--parameters', "deployFoundryEmbedding=$($IncludeFoundryEmbedding.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "deployPurview=$($IncludePurview.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "fabricCapacityAdminMember=$FabricCapacityAdminMember"
     )
@@ -335,6 +338,7 @@ try {
               '-var=deploy_fabric_capacity=true',
               "-var=deploy_fabric_workspace=$($IncludeFabricWorkspace.IsPresent.ToString().ToLowerInvariant())",
               "-var=deploy_foundry_model=$($IncludeFoundryModel.IsPresent.ToString().ToLowerInvariant())",
+              "-var=deploy_foundry_embedding=$($IncludeFoundryEmbedding.IsPresent.ToString().ToLowerInvariant())",
               "-var=deploy_purview=$($IncludePurview.IsPresent.ToString().ToLowerInvariant())",
               "-var=fabric_capacity_location=$candidateLocation",
               "-var=fabric_capacity_sku=$FabricCapacitySku",
@@ -389,6 +393,7 @@ try {
         "-var=deploy_fabric_capacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_fabric_workspace=$($IncludeFabricWorkspace.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_foundry_model=$($IncludeFoundryModel.IsPresent.ToString().ToLowerInvariant())",
+        "-var=deploy_foundry_embedding=$($IncludeFoundryEmbedding.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_purview=$($IncludePurview.IsPresent.ToString().ToLowerInvariant())",
         "-var=fabric_capacity_location=$fabricCapacityLocationForPlan",
         "-var=fabric_capacity_sku=$FabricCapacitySku",

@@ -44,7 +44,7 @@ After reviewing the preview, add `-Apply` to create the resource group and deplo
 .\infra\deploy.ps1 -Engine terraform -SubscriptionId $env:AZURE_SUBSCRIPTION_ID -ResourceGroupName rg-fabric-ai-foundry -Location eastus2 -Apply
 ```
 
-Optional switches include `-IncludeAgentDependencies`, `-IncludeFabricCapacity`, `-IncludeFabricWorkspace`, `-IncludeFoundryModel`, `-IncludeFoundryAgent`, and `-IncludePurview`. See the [Terraform deployment README](terraform-infrastructure/README.md) for direct Terraform commands and state guidance.
+Optional switches include `-IncludeAgentDependencies`, `-IncludeFabricCapacity`, `-IncludeFabricWorkspace`, `-IncludeFoundryModel`, `-IncludeFoundryEmbedding`, `-IncludeFoundryAgent`, and `-IncludePurview`. See the [Terraform deployment README](terraform-infrastructure/README.md) for direct Terraform commands and state guidance.
 
 Add `-IncludeFabricDemo` after the approved Fabric workspace exists to create or verify the lakehouses, Direct Lake semantic model, `Fabric Move Exception Report`, Data Agent, notebook, Environment, and ML items:
 
@@ -163,7 +163,7 @@ See [Infrastructure templates](docs/infrastructure.md) for deployment steps, cos
 
 The Terraform profile has been applied to the demo resource group in the connected Azure subscription. Azure reports **33 resources**, including five private-endpoint network interfaces. The 16 optional Terraform resources were added without replacing the existing Foundry foundation; a subsequent Terraform preview reported no drift.
 
-![Live Azure resource group overview](docs/assets/images/rg-fabric-ai-foundry-live-overview.png)
+![Live Azure resource group visualizer](docs/assets/images/rg-fabric-ai-foundry-resource-visualizer.png)
 
 | Deployed component | Region | Verified configuration |
 | --- | --- | --- |
@@ -175,6 +175,7 @@ The Terraform profile has been applied to the demo resource group in the connect
 | Azure Key Vault | East US 2 | Azure RBAC, purge protection, and public access disabled; private endpoint approved. |
 | Microsoft Fabric capacity F16 | Active in Central US | F16 `fabric4de67ff8b9f58` is live in Central US and managed in Terraform state. East US 2 and East US quota attempts were unavailable; the module supports `-FabricCapacityLocation` and `-FabricCapacitySku` for another region/SKU. |
 | Foundry gpt-4.1-mini deployment | Running | Deployment `gpt41mini-demo` is live in East US 2 with Global Standard capacity 1 and public network access disabled. |
+| Foundry embedding deployment | Running | Deployment `text-embedding-3-small` is live as Standard version 1 and is available for search/vector workloads. |
 | Foundry prompt agent | Active | `FabricAIMedallionDemo` version 1 uses `gpt41mini-demo`, Responses protocol, and a managed agent instance identity. A live test completed. |
 | Fabric semantic model | Live | `FabricAIMedallionSemanticModel` is a Direct Lake model over the Gold `goldmovesummary` table. |
 | Fabric report | Live | `Fabric Move Exception Report` is connected to `FabricAIMedallionSemanticModel` and uses the repository report specification. |

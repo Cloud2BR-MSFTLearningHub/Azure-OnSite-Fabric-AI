@@ -48,6 +48,18 @@ param foundryModelSku string = 'GlobalStandard'
 @description('Foundry model deployment capacity units.')
 param foundryModelCapacity int = 1
 
+@description('Deploy the live text-embedding-3-small serverless deployment.')
+param deployFoundryEmbedding bool = false
+
+@description('Foundry embedding deployment name.')
+param foundryEmbeddingDeploymentName string = 'text-embedding-3-small'
+
+@description('Foundry embedding model name.')
+param foundryEmbeddingModelName string = 'text-embedding-3-small'
+
+@description('Foundry embedding model version.')
+param foundryEmbeddingModelVersion string = '1'
+
 @description('Deploy an optional Microsoft Purview account for governance handoff.')
 param deployPurview bool = false
 
@@ -158,6 +170,22 @@ resource foundryModel 'Microsoft.CognitiveServices/accounts/deployments@2024-10-
       format: 'OpenAI'
       name: foundryModelName
       version: foundryModelVersion
+    }
+  }
+}
+
+resource foundryEmbedding 'Microsoft.CognitiveServices/accounts/deployments@2024-10-01' = if (deployFoundryEmbedding) {
+  parent: foundry
+  name: foundryEmbeddingDeploymentName
+  sku: {
+    name: 'Standard'
+    capacity: 1
+  }
+  properties: {
+    model: {
+      format: 'OpenAI'
+      name: foundryEmbeddingModelName
+      version: foundryEmbeddingModelVersion
     }
   }
 }

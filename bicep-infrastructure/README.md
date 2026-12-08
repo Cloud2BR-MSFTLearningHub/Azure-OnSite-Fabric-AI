@@ -149,3 +149,5 @@ Set `deployFabricCapacity=true` and `fabricCapacitySku` to create a Microsoft Fa
 This creates the Azure Fabric capacity only. It does not create a Fabric workspace, medallion items, lakehouse or warehouse, semantic model, RLS rules, ontology, or data agent. These tenant/Fabric objects must be configured in Fabric after assigning the capacity to a workspace.
 
 Set `deployFoundryModel=true` to create the default `gpt41mini-demo` deployment using `gpt-4.1-mini`, `GlobalStandard`, and capacity `1`. The model deployment is independent of Fabric capacity and can incur inference or throughput charges.
+
+Set `deployFoundryEmbedding=true` to deploy `text-embedding-3-small` as a Standard serverless embedding model. The deployment is independent of Fabric and Foundry chat-model capacity; verify model availability and embedding quota in the selected region.

@@ -50,6 +50,16 @@ Foundry account `fa-4de67ff8b9f58` and project `fabric-ai-4de67ff8b9f58` are liv
   -Apply
 ```
 
+A second live serverless deployment is `text-embedding-3-small`, model version 1, with Standard deployment status and no policy added. Deploy or preserve it through the same IaC entry point with:
+
+```powershell
+.\infra\deploy.ps1 `
+  -Engine terraform `
+  -ResourceGroupName rg-fabric-ai-foundry `
+  -IncludeFoundryEmbedding `
+  -Apply
+```
+
 Live prompt agent `FabricAIMedallionDemo` uses version 1 of `gpt41mini-demo`, the Responses protocol, and a managed agent instance identity. Its repeatable test completed successfully. Deploy or test it with:
 
 ```powershell
@@ -83,7 +93,7 @@ The live resource group was configured with the active laptop IP for the support
 
 Microsoft Purview account `pv-4de67ff8b9f58` is live in East US 2 with public network access disabled. Its DLP policy is not active until configured in the Purview portal and assigned to `Fabric AI Demo`.
 
-![Live Azure resource group overview](assets/images/rg-fabric-ai-foundry-live-overview.png)
+![Live Azure resource group visualizer](assets/images/rg-fabric-ai-foundry-resource-visualizer.png)
 
 The overview shows the Azure resources in `rg-fabric-ai-foundry`; Fabric workspace items such as lakehouses, semantic models, reports, and data agents are tenant-level SaaS artifacts and are displayed separately from this Azure resource-group inventory.
 
@@ -180,6 +190,7 @@ The repository scripts and API runs created and verified:
 | Notebook and Environment | `Fabric AI Medallion ML` attached to `Fabric AI Environment` and Gold lakehouse for Spark execution |
 | ML experiment/model | `MoveExceptionExperiment` and `IsolationForest` |
 | Foundry model | `gpt41mini-demo`, `gpt-4.1-mini`, Running |
+| Foundry embedding | `text-embedding-3-small`, model version 1, Running |
 | Data Agent | `FabricAIMedallionDataAgent`, staging definition and published description updated |
 
 The live `Fabric Move Exception Report` is connected to `FabricAIMedallionSemanticModel`. Repeat the Fabric workspace, lakehouse, semantic-model, and report provisioning with:

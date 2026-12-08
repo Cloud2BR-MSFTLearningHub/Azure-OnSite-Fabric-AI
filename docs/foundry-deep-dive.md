@@ -17,6 +17,17 @@ Microsoft Foundry is a platform for building and operating AI applications with 
 
 Available models, runtimes, network options, and features differ by region, model, and setup. Check the [availability overview](https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability) rather than assuming all capabilities share one release status.
 
+### Live model deployments
+
+The demo Foundry project currently reports two serverless deployments:
+
+| Deployment | Model | Version | Deployment type | Status |
+| --- | --- | --- | --- | --- |
+| `gpt41mini-demo` | `gpt-4.1-mini` | `2025-04-14` | Global Standard | Succeeded |
+| `text-embedding-3-small` | `text-embedding-3-small` | `1` | Standard | Succeeded |
+
+`gpt41mini-demo` supports the prompt-agent and chat-grounding path. `text-embedding-3-small` supports search, indexing, retrieval, and vector workloads where a compatible model is part of the solution design. The deployments are not proof that every downstream agent, Fabric IQ tool, RAG pipeline, or policy is live.
+
 For the broader deployment conversation, see [Foundry agent hosting, gateways, IQ, and capacity](foundry-agent-hosting-and-iq.md). It compares Foundry-managed hosting, ACA and AKS, private AI gateways, Foundry/Work/Web/Fabric IQ, Toolbox versus knowledge-base retrieval, PTU sizing, Flex and AI Flex commitments, image workloads, and the Microsoft Copilot harness.
 
 ## Managed compute for hosted agents
