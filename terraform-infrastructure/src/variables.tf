@@ -125,6 +125,18 @@ variable "foundry_model_capacity" {
   }
 }
 
+variable "deploy_purview" {
+  description = "Deploy an optional Microsoft Purview account for Fabric and AI governance handoff."
+  type        = bool
+  default     = false
+}
+
+variable "purview_account_name" {
+  description = "Optional Microsoft Purview account name."
+  type        = string
+  default     = ""
+}
+
 variable "fabric_capacity_admin_members" {
   description = "Entra user or service-principal object IDs that administer the Fabric capacity. Empty uses the current Terraform identity."
   type        = list(string)

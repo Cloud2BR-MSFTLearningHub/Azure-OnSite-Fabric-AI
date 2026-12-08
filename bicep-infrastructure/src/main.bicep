@@ -48,6 +48,12 @@ param foundryModelSku string = 'GlobalStandard'
 @description('Foundry model deployment capacity units.')
 param foundryModelCapacity int = 1
 
+@description('Deploy an optional Microsoft Purview account for governance handoff.')
+param deployPurview bool = false
+
+@description('Microsoft Purview account name. A default name is generated if left empty.')
+param purviewAccountName string = ''
+
 var suffix = uniqueString(subscription().id, resourceGroup().id)
 var agentDependencySuffix = substring(replace(guid(subscription().id, resourceGroup().id, 'agent-dependencies'), '-', ''), 0, 20)
 var foundryName = 'fa-${suffix}'
@@ -59,6 +65,7 @@ var searchName = 'search-${agentDependencySuffix}'
 var cosmosName = 'cosmos-${agentDependencySuffix}'
 var keyVaultName = 'kv-${agentDependencySuffix}'
 var fabricCapacityName = 'fabric${suffix}'
+var purviewName = empty(purviewAccountName) ? 'pv-${suffix}' : purviewAccountName
 var privateDnsZoneNames = [
   'privatelink.cognitiveservices.azure.com'
   'privatelink.openai.azure.com'
@@ -152,6 +159,17 @@ resource foundryModel 'Microsoft.CognitiveServices/accounts/deployments@2024-10-
       name: foundryModelName
       version: foundryModelVersion
     }
+  }
+}
+
+resource purviewAccount 'Microsoft.Purview/accounts@2021-12-01' = if (deployPurview) {
+  name: purviewName
+  location: location
+  identity: {
+    type: 'SystemAssigned'
+  }
+  properties: {
+    publicNetworkAccess: 'Disabled'
   }
 }
 

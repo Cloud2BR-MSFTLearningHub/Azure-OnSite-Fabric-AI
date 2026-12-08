@@ -32,6 +32,8 @@ param(
 
   [switch] $IncludeFoundryModel,
 
+  [switch] $IncludePurview,
+
   [string] $FabricCapacityAdminMember,
 
   [string] $FabricWorkspaceName,
@@ -154,6 +156,9 @@ try {
     if ($IncludeFabricCapacity.IsPresent) {
       Register-ProviderIfNeeded -Namespace 'Microsoft.Fabric'
     }
+    if ($IncludePurview.IsPresent) {
+      Register-ProviderIfNeeded -Namespace 'Microsoft.Purview'
+    }
   }
 
   $groupExists = & $azPath group exists --name $ResourceGroupName --subscription $SubscriptionId --output tsv
@@ -212,6 +217,7 @@ try {
       '--parameters', "deployAgentDependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "deployFabricCapacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "deployFoundryModel=$($IncludeFoundryModel.IsPresent.ToString().ToLowerInvariant())",
+      '--parameters', "deployPurview=$($IncludePurview.IsPresent.ToString().ToLowerInvariant())",
       '--parameters', "fabricCapacityAdminMember=$FabricCapacityAdminMember"
     )
     Invoke-CheckedCommand -Command $azPath -Arguments $parameters
@@ -321,6 +327,7 @@ try {
               '-var=deploy_fabric_capacity=true',
               "-var=deploy_fabric_workspace=$($IncludeFabricWorkspace.IsPresent.ToString().ToLowerInvariant())",
               "-var=deploy_foundry_model=$($IncludeFoundryModel.IsPresent.ToString().ToLowerInvariant())",
+              "-var=deploy_purview=$($IncludePurview.IsPresent.ToString().ToLowerInvariant())",
               "-var=fabric_capacity_location=$candidateLocation",
               "-var=fabric_capacity_sku=$FabricCapacitySku",
               "-var=fabric_workspace_name=$FabricWorkspaceName"
@@ -374,6 +381,7 @@ try {
         "-var=deploy_fabric_capacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_fabric_workspace=$($IncludeFabricWorkspace.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_foundry_model=$($IncludeFoundryModel.IsPresent.ToString().ToLowerInvariant())",
+        "-var=deploy_purview=$($IncludePurview.IsPresent.ToString().ToLowerInvariant())",
         "-var=fabric_capacity_location=$fabricCapacityLocationForPlan",
         "-var=fabric_capacity_sku=$FabricCapacitySku",
         "-var=fabric_workspace_name=$FabricWorkspaceName"

@@ -39,7 +39,11 @@ Confirm regional availability and licensing before creation. F16 capacity and Co
 
 ## Current environment status
 
-The Azure subscription has `Microsoft.Fabric` registered. Terraform uses the AzureAD/Fabric provider pattern. F16 `fabric4de67ff8b9f58` is live and Active in Central US. After successful Fabric free-trial signup, the workspace `Fabric AI Demo` was created and assigned to the F16 capacity. Live workspace items include the Bronze, Silver, and Gold lakehouses, a Fabric Environment, an uploaded Isolation Forest notebook, an ML experiment, and an ML model. The notebook run was submitted through Fabric Jobs and completed successfully. Foundry account/project and deployment `gpt41mini-demo` (`gpt-4.1-mini`) are live. A semantic model, Power BI report, ontology, Purview policy, Copilot Studio agent, Fabric data-agent publication, and Foundry tool/agent connection remain tenant-level follow-up items.
+The Azure subscription has `Microsoft.Fabric` registered. Terraform uses the AzureAD/Fabric provider pattern. F16 `fabric4de67ff8b9f58` is live and Active in Central US. The workspace `Fabric AI Demo` is live and assigned to F16. Live items include Bronze, Silver, and Gold lakehouses; Bronze/Silver/Gold Delta tables; a Fabric Environment; an uploaded Isolation Forest notebook; an ML experiment; an ML model; Direct Lake semantic model `FabricAIMedallionSemanticModel`; and published Data Agent `FabricAIMedallionDataAgent`. Spark notebook jobs completed successfully. Foundry account/project and deployment `gpt41mini-demo` (`gpt-4.1-mini`) are live. Microsoft Purview account `pv-4de67ff8b9f58` is live, while the Fabric DLP policy, Power BI report, ontology, Copilot Studio agent, and Foundry tool/agent connection require separate tenant or UI configuration.
+
+![Fabric + Foundry live demo architecture](assets/images/fabric-ai-demo-live-architecture.png)
+
+![Live Fabric workspace items with owner names blurred](assets/images/fabric-ai-workspace-live-items-sanitized.png)
 
 ## Step 1: Create or preview the Fabric capacity
 

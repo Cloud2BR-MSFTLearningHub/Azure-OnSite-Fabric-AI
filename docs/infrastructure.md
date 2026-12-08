@@ -38,6 +38,7 @@ Add `-IncludeFabricWorkspace` only after the signed-in Fabric user has an active
 The deployment wrapper now preflights Microsoft Graph before workspace creation. In the initial environment, the tenant account had no assigned Microsoft 365/Fabric licenses and Microsoft Fabric redirected it to free-license signup. After successful trial signup, Microsoft Graph reports the Fabric free-trial SKU. This is not the same as Azure subscription access or Fabric capacity administration.
 
 The live demo workspace is `Fabric AI Demo`, assigned to F16 capacity `fabric4de67ff8b9f58` in Central US. The live workspace contains Bronze, Silver, and Gold lakehouses, an Environment, a Medallion ML notebook, an ML experiment, and an ML model. The notebook was uploaded and its Spark job completed through the Fabric Job Scheduler.
+Microsoft Purview account `pv-4de67ff8b9f58` is live in East US 2 with public network disabled. A Fabric DLP policy and sensitivity labels remain tenant/portal configuration.
 
 Foundry account `fa-4de67ff8b9f58` and project `fabric-ai-4de67ff8b9f58` are live in East US 2 with public network access disabled. Live deployment `gpt41mini-demo` uses `gpt-4.1-mini`, Global Standard SKU, and capacity 1. Deploy or preserve it with:
 
@@ -48,6 +49,10 @@ Foundry account `fa-4de67ff8b9f58` and project `fabric-ai-4de67ff8b9f58` are liv
   -IncludeFoundryModel `
   -Apply
 ```
+
+Microsoft Purview account `pv-4de67ff8b9f58` is live in East US 2 with public network access disabled. Its DLP policy is not active until configured in the Purview portal and assigned to `Fabric AI Demo`.
+
+![Fabric + Foundry live demo architecture](assets/images/fabric-ai-demo-live-architecture.png)
 
 To resolve it:
 
@@ -125,6 +130,50 @@ The optional profile is **not enabled by default** because Azure AI Search Basic
 Azure AI Search is placed in `eastus` by default, independently of the Foundry/network region (`eastus2` by default), so it can be moved if a region lacks capacity. Its private endpoint remains in the VNet region. Override the Search location with `-AgentSearchLocation` when using the deployment wrapper.
 
 Fabric capacity/workspaces, lakehouses, notebooks, semantic models, reports, data agents, and Fabric IQ items are mixed SaaS/Azure resources. The live demo currently includes F16, the Fabric workspace, lakehouses, Environment, notebook, ML experiment/model items, and Spark notebook runs. Semantic models, reports, ontology, data-agent publication, and Copilot Studio agents require separate tenant/Fabric configuration. Foundry IQ functionality also needs explicit Search/knowledge-base configuration.
+
+## Live Fabric artifacts and Purview integration
+
+The repository scripts and API runs created and verified:
+
+| Artifact | Live state |
+| --- | --- |
+| Workspace | `Fabric AI Demo`, assigned to F16 `fabric4de67ff8b9f58` |
+| Lakehouses | `Bronze`, `Silver`, and `Gold` |
+| Gold Delta tables | `BronzeMoveEvents`, `SilverMoveEvents`, and `GoldMoveSummary` |
+| Direct Lake semantic model | `FabricAIMedallionSemanticModel` |
+| Notebook and Environment | `Fabric AI Medallion ML` attached to `Fabric AI Environment` and Gold lakehouse for Spark execution |
+| ML experiment/model | `MoveExceptionExperiment` and `IsolationForest` |
+| Foundry model | `gpt41mini-demo`, `gpt-4.1-mini`, Running |
+| Data Agent | `FabricAIMedallionDataAgent`, staging definition and published description updated |
+
+Power BI report creation is not completed by a generic empty Report API call. Use the repository [report specification](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/powerbi/report-spec.json), [DAX measures](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/powerbi/measures.dax), and [RLS roles](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/demo/powerbi/rls-roles.dax) to create the live Direct Lake report from `FabricAIMedallionSemanticModel`.
+
+### Purview account and Fabric DLP policy
+
+Purview can govern labels and DLP for supported Fabric/Power BI items, but Purview DLP policy configuration is primarily performed in the Microsoft Purview portal and is not equivalent to creating a Purview account. The infrastructure can provision an account; the tenant administrator must configure and enable the workspace policy.
+
+Deploy an optional Purview account:
+
+```powershell
+# Terraform
+.\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludePurview -Apply
+
+# Bicep
+.\infra\deploy.ps1 -Engine bicep -ResourceGroupName rg-fabric-ai-foundry -IncludePurview -Apply
+```
+
+Then in the Purview portal:
+
+1. Confirm the tenant has appropriate sensitivity-label, DLP, and Fabric/Power BI licensing.
+2. Open **Data Loss Prevention > Policies** and create a **Custom** policy.
+3. Select the **Fabric and Power BI workspaces** location.
+4. Add `Fabric AI Demo` explicitly, rather than relying on “all workspaces,” unless broad coverage is approved.
+5. Choose sensitivity labels or sensitive information types for the synthetic or real data model.
+6. Configure alert and block actions according to owner and security approval.
+7. Test with synthetic PII and a permitted, denied, and synthetic privileged identity.
+8. Allow policy propagation time, review audit/DLP activity, and verify RLS/CLS/OLS remain separate controls.
+
+Purview account deployment does not activate DLP or sensitivity labeling. Fabric items, workspace permissions, RLS/CLS/OLS, Purview labels, DLP policy, and Foundry identity context are separate.
 
 ## Azure AI Gateway with Azure API Management
 

@@ -88,6 +88,106 @@ foreach ($lakehouse in $lakehouses) {
   }
 }
 
+$goldLakehouse = $itemsByName['Gold']
+$semanticModels = @($items.value | Where-Object { $_.type -eq 'SemanticModel' })
+$semanticModel = $null
+if ($semanticModels.Count -gt 0) {
+  $semanticModel = $semanticModels[0]
+  Write-Host "Exists: $($semanticModel.displayName) (SemanticModel)"
+}
+else {
+  $goldTableUrl = "https://onelake.dfs.fabric.microsoft.com/$workspaceId/$($goldLakehouse.id)/Tables/dbo/goldmovesummary"
+  $semanticBody = @{
+    displayName = 'FabricAIMedallionSemanticModel'
+    description = 'Direct Lake semantic model for the synthetic Gold move-exception data'
+    creationPayload = @{ oneLakeTables = @($goldTableUrl) }
+  } | ConvertTo-Json -Compress -Depth 8
+  $semanticOperation = Invoke-WebRequest -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/semanticModels" -Headers $headers -Method Post -Body $semanticBody
+  $operationId = $semanticOperation.Headers.'x-ms-operation-id'
+  if ($operationId) {
+    do {
+      Start-Sleep -Seconds 20
+      $operation = Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/operations/$operationId" -Headers $headers -Method Get
+    } while ($operation.status -in @('NotStarted', 'Running'))
+    if ($operation.status -ne 'Succeeded') {
+      throw "Semantic model provisioning failed: $($operation.error.message)"
+    }
+  }
+  $items = Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/items" -Headers $headers -Method Get
+  $semanticModel = @($items.value | Where-Object { $_.type -eq 'SemanticModel' } | Select-Object -First 1)[0]
+  if (-not $semanticModel) {
+    throw 'Semantic model provisioning completed but the item was not found.'
+  }
+  Write-Host "Created: $($semanticModel.displayName) (SemanticModel)"
+}
+
+$dataAgents = @($items.value | Where-Object { $_.type -eq 'DataAgent' })
+$dataAgent = $null
+if ($dataAgents.Count -gt 0) {
+  $dataAgent = $dataAgents[0]
+  Write-Host "Exists: $($dataAgent.displayName) (DataAgent)"
+}
+else {
+  $dataAgentBody = @{
+    displayName = 'FabricAIMedallionDataAgent'
+    description = 'Read-only data agent for the synthetic medallion sales and move-exception demo'
+  } | ConvertTo-Json -Compress
+  $dataAgent = Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/dataAgents" -Headers $headers -Method Post -Body $dataAgentBody
+  Write-Host "Created: $($dataAgent.displayName) (DataAgent)"
+}
+
+$dataAgentJson = @{ '$schema' = '2.1.0' } | ConvertTo-Json -Compress
+$stageJson = @{
+  '$schema' = '1.0.0'
+  aiInstructions = 'Answer only from the approved Fabric semantic model and Gold data. State assumptions and filters. Never claim values that are not returned by the data source. Reject denied or ambiguous access.'
+} | ConvertTo-Json -Compress -Depth 8
+$datasourceJson = @{
+  '$schema' = '1.0.0'
+  artifactId = $semanticModel.id
+  workspaceId = $workspaceId
+  displayName = $semanticModel.displayName
+  type = 'semantic_model'
+  userDescription = 'Synthetic Gold move-exception semantic model'
+  elements = @(
+    @{
+      id = [guid]::NewGuid().ToString()
+      is_selected = $true
+      display_name = 'goldmovesummary'
+      type = 'semantic_model.table'
+      data_type = 'table'
+      description = 'Synthetic Gold move-exception summary'
+    }
+  )
+} | ConvertTo-Json -Compress -Depth 8
+$fewShotsJson = @{
+  '$schema' = '1.0.0'
+  fewShots = @(
+    @{ id = [guid]::NewGuid().ToString(); question = 'How many move records are in the synthetic data?'; query = 'Count move_count in GoldMoveSummary' },
+    @{ id = [guid]::NewGuid().ToString(); question = 'Which regions have move exceptions?'; query = 'Group exception_count by region' }
+  )
+} | ConvertTo-Json -Compress -Depth 8
+
+$parts = @(
+  @{ path = 'Files/Config/data_agent.json'; payload = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($dataAgentJson)); payloadType = 'InlineBase64' },
+  @{ path = 'Files/Config/draft/stage_config.json'; payload = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($stageJson)); payloadType = 'InlineBase64' },
+  @{ path = 'Files/Config/draft/semantic_model-FabricAIMedallionSemanticModel/datasource.json'; payload = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($datasourceJson)); payloadType = 'InlineBase64' },
+  @{ path = 'Files/Config/draft/semantic_model-FabricAIMedallionSemanticModel/fewshots.json'; payload = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($fewShotsJson)); payloadType = 'InlineBase64' }
+)
+$definitionBody = @{ definition = @{ parts = $parts } } | ConvertTo-Json -Compress -Depth 12
+try {
+  Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/dataAgents/$($dataAgent.id)/updateDefinition?updateMetadata=false" -Headers $headers -Method Post -Body $definitionBody
+  Write-Host 'Updated: FabricAIMedallionDataAgent definition'
+  $publishBody = @{
+    publishedDescription = 'Read-only data agent for the synthetic Gold move-exception semantic model'
+  } | ConvertTo-Json -Compress
+  Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/dataAgents/$($dataAgent.id)/staging/publish" -Headers $headers -Method Post -Body $publishBody
+  Write-Host 'Published: FabricAIMedallionDataAgent'
+}
+catch {
+  Write-Host "Data Agent definition update warning: $($_.Exception.Message)"
+}
+
+
 $environment = Ensure-CoreItem -DisplayName 'Fabric AI Environment' -Type 'Environment' -Description 'Python and Spark environment for the medallion and ML notebook'
 $notebook = Ensure-CoreItem -DisplayName 'Fabric AI Medallion ML' -Type 'Notebook' -Description 'Isolation Forest ML notebook for synthetic move exceptions'
 
@@ -127,8 +227,13 @@ $definitionBody = @{
   }
 } | ConvertTo-Json -Compress -Depth 8
 
-Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/notebooks/$($notebook.id)/updateDefinition?updateMetadata=false" -Headers $headers -Method Post -Body $definitionBody
-Write-Output 'Uploaded: Fabric AI Medallion ML notebook definition'
+try {
+  Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/notebooks/$($notebook.id)/updateDefinition?updateMetadata=false" -Headers $headers -Method Post -Body $definitionBody
+  Write-Output 'Uploaded: Fabric AI Medallion ML notebook definition'
+}
+catch {
+  Write-Host "Notebook definition update warning: $($_.Exception.Message)"
+}
 
 if ($RunNotebook) {
   $runBody = @{
