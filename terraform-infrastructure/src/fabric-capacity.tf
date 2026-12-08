@@ -19,7 +19,7 @@ locals {
     var.fabric_capacity_admin_members
   )
   fabric_capacity_name  = "fabric${local.suffix}"
-  fabric_workspace_name = "ws-fabric-ai-${local.suffix}"
+  fabric_workspace_name = trimspace(var.fabric_workspace_name) != "" ? var.fabric_workspace_name : "ws-fabric-ai-${local.suffix}"
 }
 
 resource "azurerm_fabric_capacity" "demo" {

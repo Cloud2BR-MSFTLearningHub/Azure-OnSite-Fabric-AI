@@ -29,8 +29,19 @@ The wrapper uses the current Entra user's object ID as the capacity administrato
 Add `-IncludeFabricWorkspace` only after the signed-in Fabric user has an active license and Fabric tenant entitlement. The workspace is optional and separate from the F16 capacity:
 
 ```powershell
-.\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -IncludeFabricWorkspace -FabricCapacityLocation centralus -Apply
+.\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -IncludeFabricWorkspace -FabricCapacityLocation centralus -FabricWorkspaceName "Fabric AI Demo" -Apply
 ```
+
+The deployment wrapper now preflights Microsoft Graph before workspace creation. In the current environment, Azure CLI signs in as `timnab@MngEnvMCAP582622.onmicrosoft.com`, the tenant reports zero assigned Microsoft 365/Fabric licenses, and Microsoft Fabric redirects that account to free-license signup. This is not the same as Azure subscription access or F16 capacity administration.
+
+To resolve it:
+
+1. Confirm whether the intended Microsoft 365/Fabric license belongs to `timnab@microsoft.com`, `timnab@MngEnvMCAP582622.onmicrosoft.com`, or another tenant.
+2. If a license belongs to a different tenant or profile, sign in to the browser and Azure CLI to that tenant; do not copy the personal Microsoft 365 identity into Azure role assignments as an assumed guest identity.
+3. Ask the tenant administrator to assign a supported Fabric/Microsoft 365 license to the user who will run and own the workspace.
+4. Open [Microsoft Fabric](https://app.fabric.microsoft.com), sign in with the licensed identity, and complete [Fabric free/trial signup](https://app.fabric.microsoft.com) only if organizational policy and terms permit it.
+5. Verify that the same tenant account can create a workspace and that the MngEnv tenant enables the required Fabric tenant settings.
+6. Re-run the command above. The wrapper stops before Terraform with an explicit identity/license diagnostic if the account still has no assigned tenant license.
 
 The Fabric capacity location is separate from the Azure Foundry/network location. Use `-FabricCapacityLocation` to pin a region. If a region reports quota or availability limits, stop and select another supported Fabric capacity region rather than assuming East US 2 is available:
 

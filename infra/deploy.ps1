@@ -29,6 +29,8 @@ param(
 
   [string] $FabricCapacityAdminMember,
 
+  [string] $FabricWorkspaceName,
+
   [switch] $Apply
 )
 
@@ -72,6 +74,33 @@ function Register-ProviderIfNeeded {
   }
 }
 
+function Assert-FabricWorkspaceEntitlement {
+  $signedInUser = & $azPath ad signed-in-user show --query '{Id:id,UPN:userPrincipalName}' --output json 2>$null
+  if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($signedInUser)) {
+    throw 'Unable to verify the signed-in Fabric identity. Sign in with `az login --tenant <tenant-id>` and verify access to the selected tenant.'
+  }
+
+  $identity = $signedInUser | ConvertFrom-Json
+  $tenantId = & $azPath account show --subscription $SubscriptionId --query tenantId --output tsv 2>$null
+  if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($tenantId)) {
+    throw "Unable to verify the tenant for subscription '$SubscriptionId'."
+  }
+  $licenseResponse = & $azPath rest --method get `
+    --url 'https://graph.microsoft.com/v1.0/me?$select=id,userPrincipalName,assignedLicenses' `
+    --output json 2>$null
+  if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($licenseResponse)) {
+    throw "Unable to verify Microsoft 365/Fabric licenses for '$($identity.UPN)'. Grant Microsoft Graph read access or verify the user in the tenant admin center."
+  }
+
+  $licenseData = $licenseResponse | ConvertFrom-Json
+  $assignedLicenseCount = @($licenseData.assignedLicenses).Count
+  if ($assignedLicenseCount -eq 0) {
+    throw "Fabric workspace creation is blocked: '$($identity.UPN)' has no assigned Microsoft 365 or Fabric licenses in tenant '$tenantId'. Sign in to https://app.fabric.microsoft.com with the licensed profile and complete Fabric signup, or ask the tenant administrator to assign a supported Fabric/Microsoft 365 license to '$($identity.UPN)'. Azure CLI identity remains '$($identity.UPN)'; the capacity administrator or Azure subscription identity may differ."
+  }
+
+  Write-Output "Verified $assignedLicenseCount assigned tenant license(s) for '$($identity.UPN)' before Fabric workspace creation."
+}
+
 if ([string]::IsNullOrWhiteSpace($SubscriptionId)) {
   throw 'Set AZURE_SUBSCRIPTION_ID or pass -SubscriptionId. The subscription ID is not stored in this repository.'
 }
@@ -95,6 +124,10 @@ try {
   }
   if ($accountId -ne $SubscriptionId) {
     throw 'Azure CLI returned a different subscription than the one requested.'
+  }
+
+  if ($IncludeFabricWorkspace.IsPresent) {
+    Assert-FabricWorkspaceEntitlement
   }
 
   if ($Apply) {
@@ -307,7 +340,8 @@ try {
         "-var=deploy_agent_dependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_fabric_capacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())",
         "-var=deploy_fabric_workspace=$($IncludeFabricWorkspace.IsPresent.ToString().ToLowerInvariant())",
-        "-var=fabric_capacity_location=$fabricCapacityLocationForPlan"
+        "-var=fabric_capacity_location=$fabricCapacityLocationForPlan",
+        "-var=fabric_workspace_name=$FabricWorkspaceName"
       )
       if (-not [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
         $fabricCapacityVarsPath = Join-Path $stateDirectory 'fabric-capacity-admin.tfvars.json'

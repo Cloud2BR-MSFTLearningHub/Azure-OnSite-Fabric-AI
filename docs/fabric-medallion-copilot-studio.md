@@ -99,15 +99,19 @@ Do not apply both Terraform and Bicep to the same resource group.
 
 ## Step 2: Create the Fabric workspace
 
-1. Sign in to Microsoft Fabric.
-2. Open **Workspaces**.
-3. Select **New workspace**.
-4. Enter a demo name such as `Fabric AI Demo`.
-5. Add a workspace description and required tags.
-6. Open **Workspace settings**.
-7. Open **License info** or **Capacity**.
-8. Assign the workspace to the F16 capacity created in `rg-fabric-ai-foundry`.
-9. Add only approved workspace members and roles.
+Before creating the workspace, verify the Fabric user and tenant. The subscription and capacity identity is currently `timnab@MngEnvMCAP582622.onmicrosoft.com`. Microsoft Graph reports no assigned Microsoft 365/Fabric licenses for that tenant account. The Microsoft Fabric browser redirects it to the free-signup flow. A license under `timnab@microsoft.com` may belong to a different profile or tenant and does not automatically apply to this MngEnv tenant.
+
+1. Confirm tenant and license ownership with the Microsoft 365 administrator.
+2. Assign the required Fabric/Microsoft 365 entitlement to `timnab@MngEnvMCAP582622.onmicrosoft.com`, or intentionally sign in and run Fabric under the approved licensed tenant identity.
+3. Open [Microsoft Fabric](https://app.fabric.microsoft.com) using the licensed identity and complete tenant-appropriate signup if needed.
+4. Open **Workspaces**.
+5. Select **New workspace**.
+6. Enter a demo name such as `Fabric AI Demo`.
+7. Add a workspace description and required tags.
+8. Open **Workspace settings**.
+9. Open **License info** or **Capacity**.
+10. Assign the workspace to F16 `fabric4de67ff8b9f58` in Central US.
+11. Add only approved workspace members and roles.
 
 Verify the workspace reports the F16 capacity as its capacity source.
 

@@ -62,6 +62,17 @@ variable "deploy_fabric_workspace" {
   default     = false
 }
 
+variable "fabric_workspace_name" {
+  description = "Optional Fabric workspace display name."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = length(var.fabric_workspace_name) <= 128
+    error_message = "Fabric workspace names must not exceed 128 characters."
+  }
+}
+
 variable "fabric_capacity_admin_members" {
   description = "Entra user or service-principal object IDs that administer the Fabric capacity. Empty uses the current Terraform identity."
   type        = list(string)
