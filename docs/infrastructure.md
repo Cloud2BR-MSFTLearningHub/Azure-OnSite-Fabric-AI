@@ -47,9 +47,9 @@ To resolve it:
 
 ### Start the 60-day Microsoft Fabric trial
 
-The screenshot below preserves the signup form and lightly blurs only the private account text fields:
+The screenshot below preserves the signup form and opaque-redacts only the private account text fields:
 
-![Fabric trial signup with sensitive text blurred](assets/images/fabric-free-trial-signup-sensitive-blur.png)
+![Fabric trial signup with PII redacted](assets/images/fabric-free-trial-signup-pii-redacted.png)
 
 1. Open [Microsoft Fabric](https://app.fabric.microsoft.com). Sign in with the tenant identity that will own the demo, not with an unrelated personal or Azure-only identity.
 2. Open the account manager in the upper-right area of the Fabric portal.
@@ -68,7 +68,7 @@ Official reference: [Fabric trial capacity](https://learn.microsoft.com/en-us/fa
 
 The confirmation step can be documented without exposing the signed-in username:
 
-![Fabric trial confirmation with UPN blurred](assets/images/fabric-free-trial-confirmation-sensitive-blur.png)
+![Fabric trial confirmation with UPN redacted](assets/images/fabric-free-trial-confirmation-pii-redacted.png)
 
 ### Repeat the Fabric demo item creation
 
