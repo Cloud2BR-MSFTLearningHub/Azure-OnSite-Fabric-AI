@@ -2,7 +2,7 @@
   <title id="title">Secure Fabric data and AI agents</title>
   <desc id="desc">An approved client calls Foundry through an inbound private endpoint. A network-injected agent reaches a Fabric data-agent MCP endpoint through a separate Fabric private endpoint. Fabric connects to approved data sources. Purview, Defender for Cloud, and optional Sentinel provide cross-cutting governance and security controls. Paths depend on support and configuration.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 Z" fill="#204b75"/></marker>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#204b75"/></marker>
     <style>
       text { font-family: Arial, sans-serif; fill: #112b49; }
       .title { font-size: 41px; font-weight: 700; fill: #fff; }
@@ -12,7 +12,7 @@
       .small { font-size: 16px; }
       .tiny { font-size: 15px; }
       .card { fill: #fff; stroke: #b6c8da; stroke-width: 2; }
-      .flow { stroke: #204b75; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .flow { stroke: #204b75; stroke-width: 3; fill: none; marker-end: url(#arrow); }
     </style>
   </defs>
   <rect width="1600" height="900" fill="#f3f6fa"/>
@@ -70,7 +70,7 @@
   <path class="flow" d="M228 285 H306"/>
   <path class="flow" d="M494 295 H530 V218 H990 V250 H1000"/>
   <path class="flow" d="M550 380 H494"/>
-  <path class="flow" d="M494 373 H515 V446 H1050 V375 H1325 V354"/>
+  <path class="flow" d="M645 420 H1050 V375 H1325 V354"/>
   <path class="flow" d="M1404 354 V394"/>
   <text x="286" y="557" class="small">1  Client to Foundry: inbound PE</text>
   <text x="768" y="557" class="small">2  Agent to Fabric: injected outbound to Fabric PE</text>

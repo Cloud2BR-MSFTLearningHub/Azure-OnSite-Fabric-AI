@@ -24,7 +24,7 @@
     <text x="445" y="382" text-anchor="middle" fill="#765500" font-size="20" font-weight="700">Gold</text>
     <text x="445" y="414" text-anchor="middle" fill="#5C4B20" font-size="15">Curated</text>
   </g>
-  <g fill="none" stroke="#0B5CAB" stroke-width="4" marker-end="url(#blueArrow)">
+  <g fill="none" stroke="#0B5CAB" stroke-width="3" marker-end="url(#blueArrow)">
     <path d="M275 255 H305"/>
     <path d="M205 398 H220"/>
     <path d="M360 398 H375"/>
@@ -124,9 +124,9 @@
   <text x="1640" y="712" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">• Fabric item / source ACLs</text>
   <text x="1730" y="750" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="13">Location alone is not trust.</text>
 
-  <g fill="none" stroke="#204B75" stroke-width="4" marker-end="url(#blueArrow)">
+  <g fill="none" stroke="#204B75" stroke-width="3" marker-end="url(#blueArrow)">
     <path d="M790 340 H810"/>
-    <path d="M1025 380 H1060 V750 H515"/>
+    <path d="M1025 380 H1060 V780 H515"/>
     <path d="M1305 440 H1330"/>
   </g>
   <text x="805" y="737" text-anchor="middle" fill="#204B75" font-family="Segoe UI, Arial" font-size="13" font-weight="700">VNet-injected egress to Fabric private link</text>
@@ -140,8 +140,8 @@
   <text x="950" y="1109" text-anchor="middle" fill="#E2ECF6" font-family="Segoe UI, Arial" font-size="15">No new cloud resources applied. Fabric capacity, model inference, Search, Cosmos, Storage, and security licensing require cost approval.</text>
 
   <defs>
-    <marker id="blueArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
-      <path d="M0,0 L12,6 L0,12 Z" fill="#204B75"/>
+    <marker id="blueArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#204B75"/>
     </marker>
   </defs>
 </svg>

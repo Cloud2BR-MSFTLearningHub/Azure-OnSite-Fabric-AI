@@ -47,7 +47,7 @@
     <text x="780" y="420" text-anchor="middle" fill="#5C4B20" font-size="16">Curated</text>
     <text x="780" y="447" text-anchor="middle" fill="#5C4B20" font-size="15">Business-ready</text>
   </g>
-  <g fill="none" stroke="#0B5CAB" stroke-width="4" marker-end="url(#arrowBlue)">
+  <g fill="none" stroke="#0B5CAB" stroke-width="3" marker-end="url(#arrowBlue)">
     <path d="M265 255 H320"/>
     <path d="M400 290 V350"/>
     <path d="M480 418 H515"/>
@@ -88,9 +88,9 @@
   <text x="1105" y="758" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="14">Other supported sources: indexed or remote</text>
   <text x="1105" y="783" text-anchor="middle" fill="#51427A" font-family="Segoe UI, Arial" font-size="14">for example, approved documents or OneLake data</text>
 
-  <g fill="none" stroke="#7665A8" stroke-width="4" marker-end="url(#arrowPurple)">
-    <path d="M850 595 H885 V350 H925"/>
-    <path d="M850 732 H900 V700 H925"/>
+  <g fill="none" stroke="#7665A8" stroke-width="3" marker-end="url(#arrowPurple)">
+    <path d="M850 595 V350 H925"/>
+    <path d="M850 732 H925"/>
   </g>
 
   <rect x="1335" y="145" width="420" height="725" rx="20" fill="#EEF5FB" stroke="#0B5CAB" stroke-width="3"/>
@@ -105,12 +105,12 @@
   <text x="1545" y="722" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="16">Answer, sources, and human review</text>
   <text x="1545" y="748" text-anchor="middle" fill="#365C7D" font-family="Segoe UI, Arial" font-size="14">Validate against approved business results</text>
 
-  <g fill="none" stroke="#0B5CAB" stroke-width="4" marker-end="url(#arrowBlue)">
+  <g fill="none" stroke="#0B5CAB" stroke-width="3" marker-end="url(#arrowBlue)">
     <path d="M1285 350 H1360"/>
     <path d="M1545 480 V650"/>
   </g>
-  <g fill="none" stroke="#7665A8" stroke-width="4" marker-end="url(#arrowPurple)">
-    <path d="M1285 700 H1325 V375 H1360"/>
+  <g fill="none" stroke="#7665A8" stroke-width="3" marker-end="url(#arrowPurple)">
+    <path d="M1285 700 V375 H1360"/>
   </g>
 
   <rect x="45" y="905" width="1710" height="170" rx="18" fill="#E8EEF5" stroke="#A9B9C9" stroke-width="2"/>
@@ -120,11 +120,11 @@
   <text x="900" y="1048" text-anchor="middle" fill="#6A4D10" font-family="Segoe UI, Arial" font-size="15" font-weight="700">Previews and network support vary by item and region. Confirm current licensing, privacy terms, identity flow, and endpoint support before use.</text>
 
   <defs>
-    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
-      <path d="M0,0 L12,6 L0,12 Z" fill="#0B5CAB"/>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#0B5CAB"/>
     </marker>
-    <marker id="arrowPurple" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
-      <path d="M0,0 L12,6 L0,12 Z" fill="#7665A8"/>
+    <marker id="arrowPurple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#7665A8"/>
     </marker>
   </defs>
 </svg>
