@@ -154,6 +154,22 @@ Sources: [Fabric overview](https://learn.microsoft.com/en-us/fabric/fundamentals
 
 Developers can build a declarative **prompt agent** or use a **hosted agent** when they need custom code and supported frameworks. An agent can interact with enterprise systems through configured tools and connections. Depending on the tool and permissions, it can answer questions or support actions such as preparing a case for human review. Access is not automatic: teams must configure identities, network paths, tool permissions, and any approval controls.
 
+### Managed compute for hosted agents
+
+![Foundry hosted agent managed compute architecture](assets/images/foundry-managed-compute.png)
+
+A Foundry Hosted agent is containerized custom code running on Microsoft-managed per-session compute. Foundry provisions a VM-isolated sandbox, dedicated agent identity and endpoint, session state, scaling, and lifecycle. The application owner controls the container code, framework, protocols, tool definitions, and resource tier.
+
+- **Active/Idle/Resumed:** compute runs while active, deprovisions after the idle timeout, and restores `$HOME` and `/files` when a session resumes.
+- **Idle timeout:** 2 to 240 minutes, with a 15-minute default.
+- **Session state:** ordinary sessions persist uploaded/files and `$HOME`; session inactivity is deleted after 30 days.
+- **Sandbox sizes:** 0.25 to 16 vCPU and 0.5 to 32 GiB memory, with image-size-dependent persistent storage.
+- **Protocols:** Responses, Invocations, Invocations (WebSocket), Activity, and A2A v1.0.
+- **Identity:** a dedicated agent Entra identity; interactive OBO and autonomous managed-identity access are separate modes.
+- **Tools:** use the Foundry Toolbox MCP endpoint for Foundry-managed tools and approved downstream services.
+
+Managed compute is not F16 Fabric capacity and is not the same as BYO or Microsoft-managed VNet network injection. It is a separate hosted-agent runtime boundary.
+
 Use [Foundry Evals](foundry-deep-dive.md#5-foundry-evals) to measure an agent against test datasets, individual responses, multi-turn conversations, and supported production traces. Select turn- or conversation-level evaluation, combine a task-specific rubric with relevant built-in evaluators, and test authorization separately; evaluation scores do not enforce access controls.
 
 **Key message:** Fabric provides the enterprise data foundation, while Foundry provides capabilities for building intelligent AI applications and agents.

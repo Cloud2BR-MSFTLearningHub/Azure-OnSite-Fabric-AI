@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Microsoft Foundry managed hosted compute</title>
+  <desc id="desc">A hosted agent container connects to Foundry managed per-session compute, state, identity, protocols, models, and tools.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#204b75"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#f3f6fa"/>
+  <rect x="55" y="45" width="1490" height="810" rx="24" fill="#ffffff" stroke="#06366f" stroke-width="3"/>
+  <text x="800" y="105" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="34" font-weight="700">Foundry Hosted Agent / Managed Compute</text>
+  <text x="800" y="140" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="18">Bring containerized code. Foundry manages the runtime lifecycle, identity, scaling, state, and endpoint.</text>
+
+  <rect x="90" y="190" width="350" height="520" rx="20" fill="#e9eff6" stroke="#9eafc1" stroke-width="2"/>
+  <text x="265" y="230" text-anchor="middle" fill="#17324d" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Your hosted agent code</text>
+  <rect x="125" y="270" width="280" height="90" rx="12" fill="#ffffff" stroke="#b6c8da" stroke-width="2"/>
+  <text x="265" y="305" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="20" font-weight="700">Container image</text>
+  <text x="265" y="334" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="16">Python or C# framework</text>
+  <rect x="125" y="390" width="280" height="90" rx="12" fill="#ffffff" stroke="#b6c8da" stroke-width="2"/>
+  <text x="265" y="425" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="20" font-weight="700">Agent protocol</text>
+  <text x="265" y="454" text-anchor="middle" fill="#4b6078" font-family="Segoe UI, Arial" font-size="16">Responses, Invocations, Activity</text>
+  <rect x="125" y="510" width="280" height="120" rx="12" fill="#fff3d6" stroke="#c59a43" stroke-width="2"/>
+  <text x="265" y="545" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="18" font-weight="700">You own</text>
+  <text x="265" y="575" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="15">Orchestration and framework logic</text>
+  <text x="265" y="600" text-anchor="middle" fill="#6a4d10" font-family="Segoe UI, Arial" font-size="15">Tool code and application behavior</text>
+
+  <rect x="555" y="190" width="490" height="520" rx="20" fill="#164c7e"/>
+  <text x="800" y="230" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Foundry-managed compute</text>
+  <rect x="590" y="270" width="420" height="105" rx="12" fill="#dceeff"/>
+  <text x="800" y="305" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="20" font-weight="700">Per-session VM-isolated sandbox</text>
+  <text x="800" y="334" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">CPU, memory, image, $HOME and /files</text>
+  <rect x="590" y="395" width="420" height="105" rx="12" fill="#ffffff"/>
+  <text x="800" y="430" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="20" font-weight="700">Active -&gt; Idle -&gt; Resumed</text>
+  <text x="800" y="459" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Idle timeout 2-240 min; 15 min default</text>
+  <rect x="590" y="520" width="420" height="150" rx="12" fill="#edf4fa"/>
+  <text x="800" y="555" text-anchor="middle" fill="#06366f" font-family="Segoe UI, Arial" font-size="20" font-weight="700">Platform owns</text>
+  <text x="800" y="585" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Dedicated endpoint and agent identity</text>
+  <text x="800" y="610" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Scaling, session state, observability, lifecycle</text>
+  <text x="800" y="635" text-anchor="middle" fill="#365c7d" font-family="Segoe UI, Arial" font-size="15">Immutable agent versions and one live version</text>
+
+  <rect x="1160" y="190" width="350" height="520" rx="20" fill="#e9eff6" stroke="#9eafc1" stroke-width="2"/>
+  <text x="1335" y="230" text-anchor="middle" fill="#17324d" font-family="Segoe UI, Arial" font-size="24" font-weight="700">Foundry context and tools</text>
+  <g fill="#ffffff" stroke="#b6c8da" stroke-width="2">
+    <rect x="1195" y="270" width="280" height="72" rx="12"/>
+    <rect x="1195" y="355" width="280" height="72" rx="12"/>
+    <rect x="1195" y="440" width="280" height="72" rx="12"/>
+    <rect x="1195" y="525" width="280" height="72" rx="12"/>
+  </g>
+  <g font-family="Segoe UI, Arial" font-size="18" text-anchor="middle" fill="#06366f" font-weight="700">
+    <text x="1335" y="310">Foundry models</text>
+    <text x="1335" y="395">Toolbox MCP endpoint</text>
+    <text x="1335" y="480">Fabric, Foundry IQ and data</text>
+    <text x="1335" y="565">Entra, Key Vault and Azure RBAC</text>
+  </g>
+
+  <g fill="none" stroke="#204b75" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M440 335 H555"/>
+    <path d="M1045 335 H1160"/>
+  </g>
+
+  <rect x="90" y="735" width="1420" height="90" rx="16" fill="#102d4e"/>
+  <text x="800" y="770" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial" font-size="20" font-weight="700">Choose CPU 0.25-16 vCPU and memory 0.5-32 GiB; persistent storage is tier and image-size dependent.</text>
+  <text x="800" y="803" text-anchor="middle" fill="#dce8f4" font-family="Segoe UI, Arial" font-size="15">Use hosted agents for custom code and stateful/long-running workloads; use prompt agents for simpler declarative tools and instructions.</text>
+</svg>

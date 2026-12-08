@@ -228,6 +228,15 @@ Keep Copilot Studio, Fabric, MCP, Entra, RLS, and data-owner responsibilities se
 8. Test latency, grounding, RLS, denial, and tool failure.
 9. Publish only after the source and final answer pass review.
 
+If custom container code is required, use Foundry Hosted Agent Managed Compute instead of a prompt-only agent:
+
+- Package Python or C# code as an immutable container version.
+- Choose the Responses, Invocations, Activity, or A2A protocol as required.
+- Select CPU, memory, idle timeout, persistent storage, and session behavior.
+- Expect VM-isolated per-session compute, automatic scaling/lifecycle, `$HOME` and `/files` persistence, and automatic state restore.
+- Use the dedicated agent identity for downstream Azure services and the Foundry Toolbox MCP endpoint for managed tools.
+- Configure network isolation separately; managed compute is not automatically a customer-VNet private agent.
+
 Model selection and deployment are not created by the Azure capacity template. Follow the model-migration lifecycle before production: Discover, Assess, Adapt, Validate, Roll out, and Retire.
 
 ## Step 10: Add Foundry IQ only if required

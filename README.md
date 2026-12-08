@@ -32,6 +32,8 @@ The demo separates governed data preparation from AI retrieval and orchestration
 
 ![Medallion architecture with Fabric IQ and Foundry IQ](docs/assets/images/fabric-iq-foundry-iq-architecture.png)
 
+![Foundry hosted agent managed compute](docs/assets/images/foundry-managed-compute.png)
+
 ![Agentic AI with context: a complete layered building](docs/assets/images/agentic-ai-building-with-context.png)
 
 The intended request path is:

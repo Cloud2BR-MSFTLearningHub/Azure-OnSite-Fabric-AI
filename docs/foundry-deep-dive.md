@@ -17,6 +17,29 @@ Microsoft Foundry is a platform for building and operating AI applications with 
 
 Available models, runtimes, network options, and features differ by region, model, and setup. Check the [availability overview](https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability) rather than assuming all capabilities share one release status.
 
+## Managed compute for hosted agents
+
+![Foundry hosted agent managed compute architecture](assets/images/foundry-managed-compute.png)
+
+Use **Hosted agents** when the agent needs custom code and framework control rather than a prompt-only definition. A container image runs on Foundry-managed, per-session VM-isolated compute. Foundry provisions and deprovisions the sandbox, persists session state, provides a dedicated agent identity and endpoint, and manages scaling and lifecycle.
+
+| Capability | What it means |
+| --- | --- |
+| **Bring your own code** | Package Python or C# agent code in a container image and deploy it to Foundry Agent Service. |
+| **Managed session compute** | Each session has a compute resource; compute is Active, becomes Idle after the configured timeout, and is restored when Resumed. |
+| **State and sessions** | `$HOME` and `/files` persist across idle periods. A session can remain inactive for up to 30 days before permanent deletion; configure the idle timeout between 2 and 240 minutes. |
+| **Dedicated agent identity** | The deployment creates a dedicated Microsoft Entra agent identity for models, tools, and downstream Azure services. Interactive OBO scenarios and autonomous managed-identity scenarios remain distinct. |
+| **Protocols** | Responses is a strong default for chat and multi-turn work. Use Invocations for custom payload/async APIs, Invocations (WebSocket) for real-time streaming, Activity for channel/native handlers, and A2A for compatible agent delegation. |
+| **Sandbox sizing** | Select 0.25, 0.5, 1, 2, 4, 8, or 16 vCPU; memory tiers range from 0.5 to 32 GiB. Persistent `$HOME` storage depends on the CPU tier and container image size. |
+| **Observability** | Protocol libraries emit OpenTelemetry by default and can send traces to the linked Application Insights resource. |
+| **Toolbox** | Hosted agents use a Foundry project Toolbox MCP endpoint to access models, Foundry IQ, OpenAPI/MCP/A2A tools, and approved downstream services. |
+
+Managed compute is separate from Microsoft Fabric capacity F16 and from customer-VNet network injection. F16 provides Fabric data capacity. Hosted-agent compute provides agent runtime infrastructure. BYO VNet or Microsoft-managed VNet isolation for Foundry Agent Service is an additional private-network design choice.
+
+Do not place secrets in the container image or environment variables. Use Key Vault connections and managed identities, minimize uploaded content, review non-Microsoft tool data flows, and test session resume, idle eviction, 30-day state behavior, and image-size storage limits.
+
+See [Hosted agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents), [manage hosted-agent session compute](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/manage-hosted-agent-compute), and [networking options](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/networking-options).
+
 ## Model migration and retirement
 
 Every deployed Foundry model has a retirement date. Migrating means deliberately moving a workload to a replacement or better model without losing quality, tool behavior, latency, cost, or output compatibility.
