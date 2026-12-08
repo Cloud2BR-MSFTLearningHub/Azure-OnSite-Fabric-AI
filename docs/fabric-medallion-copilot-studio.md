@@ -113,6 +113,19 @@ Before creating the workspace, verify the Fabric user and tenant. The subscripti
 10. Assign the workspace to F16 `fabric4de67ff8b9f58` in Central US.
 11. Add only approved workspace members and roles.
 
+To activate a trial:
+
+![Sanitized Microsoft Fabric trial signup screen](assets/images/fabric-free-trial-signup-sanitized.png)
+
+1. Open [Microsoft Fabric](https://app.fabric.microsoft.com) and sign in with the intended tenant identity.
+2. Open the account manager and select **Start trial** or **Activate your 60-day free Fabric trial**.
+3. Complete account details with approved information. Do not paste private details or screenshots containing them into repository documentation.
+4. Review and select an approved trial capacity region.
+5. Verify the trial capacity starts under the account manager or **OneLake catalog > Govern > Capacities**.
+6. Create `Fabric AI Demo` or a similarly descriptive workspace and assign it to the trial capacity.
+7. Remember that the standard trial lasts 60 days unless canceled. Before expiry, assign the workspace to the F16 or another supported paid F/P capacity; otherwise non-Power BI Fabric items follow trial expiration and retention rules.
+8. If the tenant disables trials or the trial button is missing, ask the Microsoft 365/Fabric administrator to enable the tenant setting or assign a supported Fabric/Power BI entitlement.
+
 Verify the workspace reports the F16 capacity as its capacity source.
 
 ## Step 3: Create Bronze, Silver, and Gold

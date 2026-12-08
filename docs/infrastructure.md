@@ -43,6 +43,27 @@ To resolve it:
 5. Verify that the same tenant account can create a workspace and that the MngEnv tenant enables the required Fabric tenant settings.
 6. Re-run the command above. The wrapper stops before Terraform with an explicit identity/license diagnostic if the account still has no assigned tenant license.
 
+### Start the 60-day Microsoft Fabric trial
+
+The screenshot below shows the account signup step. Email, job title, company, and phone fields are redacted in the copy stored in this repository.
+
+![Sanitized Microsoft Fabric trial signup screen](assets/images/fabric-free-trial-signup-sanitized.png)
+
+1. Open [Microsoft Fabric](https://app.fabric.microsoft.com). Sign in with the tenant identity that will own the demo, not with an unrelated personal or Azure-only identity.
+2. Open the account manager in the upper-right area of the Fabric portal.
+3. Select **Start trial** or **Activate your 60-day free Fabric trial**.
+4. Complete the organization/account signup form. Do not put a password, license key, or private account data in repository files or screenshots.
+5. Review the available **Trial capacity regions** and accept the home region or choose an approved location that matches the data-residency requirement.
+6. Confirm activation. Microsoft documents a standard 60-day free trial with one Fabric trial capacity; the prompt may initially show 4 CU and allow an eligible increase to 64 CU.
+7. Open **OneLake catalog > Govern > Capacities** or the account manager to verify the trial capacity and remaining duration.
+8. Create or assign the demo workspace to the trial capacity. Verify **Workspace settings > License info / Capacity** shows the trial capacity.
+9. Add the required tenant settings and workspace roles. A trial is a capacity for Fabric items; it does not automatically grant Azure subscription administration or Foundry permissions.
+10. Schedule migration before expiration. When a trial ends, workspaces assigned to it are reassigned and non-Power BI Fabric items can become unusable; Microsoft documents a 14-day save window to move content to a paid F or P capacity.
+
+No credit card is required for the Microsoft Fabric free trial at signup. Trial access, tenant policy, capacity region, OneLake storage, and feature availability still require current verification. Microsoft tenants can disable trials.
+
+Official reference: [Fabric trial capacity](https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial) and [Microsoft Fabric getting started](https://www.microsoft.com/en/microsoft-fabric/getting-started).
+
 The Fabric capacity location is separate from the Azure Foundry/network location. Use `-FabricCapacityLocation` to pin a region. If a region reports quota or availability limits, stop and select another supported Fabric capacity region rather than assuming East US 2 is available:
 
 ```powershell
