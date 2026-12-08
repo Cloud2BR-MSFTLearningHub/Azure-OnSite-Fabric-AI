@@ -101,7 +101,7 @@ Do not apply both Terraform and Bicep to the same resource group.
 
 Before creating the workspace, verify the Fabric user and tenant. The demo was initially blocked until the licensed tenant account completed Fabric free signup. Microsoft Graph now reports the Fabric free-trial SKU assigned in the MngEnv tenant. Personal Microsoft 365 and tenant profile identities can belong to different identity contexts and are not interchangeable.
 
-![Sanitized Fabric free-trial confirmation](assets/images/fabric-free-trial-confirmation-private-text-blurred.png)
+![Sanitized Fabric free-trial confirmation](assets/images/fabric-free-trial-confirmation-private-text-blurred.png?v=20261208b)
 
 1. Confirm tenant and license ownership with the Microsoft 365 administrator.
 2. Assign the required Fabric/Microsoft 365 entitlement to the approved tenant identity, or intentionally sign in and run Fabric under that licensed tenant identity.
@@ -117,7 +117,7 @@ Before creating the workspace, verify the Fabric user and tenant. The demo was i
 
 To activate a trial:
 
-![Sanitized Microsoft Fabric trial signup screen](assets/images/fabric-free-trial-signup-private-text-blurred.png)
+![Sanitized Microsoft Fabric trial signup screen](assets/images/fabric-free-trial-signup-private-text-blurred.png?v=20261208b)
 
 1. Open [Microsoft Fabric](https://app.fabric.microsoft.com) and sign in with the intended tenant identity.
 2. Open the account manager and select **Start trial** or **Activate your 60-day free Fabric trial**.
