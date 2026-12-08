@@ -49,7 +49,7 @@ To resolve it:
 
 The screenshot below shows the account signup step. The private email, job title, company, and phone text is softly blurred in the copy stored in this repository; labels and form layout remain readable.
 
-![Sanitized Microsoft Fabric trial signup screen](assets/images/fabric-free-trial-signup-private-text-blurred.png?v=20261208b)
+![Blurred Microsoft Fabric trial signup screen](assets/images/fabric-free-trial-signup-private-text-blurred.png?v=20261208d)
 
 1. Open [Microsoft Fabric](https://app.fabric.microsoft.com). Sign in with the tenant identity that will own the demo, not with an unrelated personal or Azure-only identity.
 2. Open the account manager in the upper-right area of the Fabric portal.
@@ -62,7 +62,7 @@ The screenshot below shows the account signup step. The private email, job title
 9. Add the required tenant settings and workspace roles. A trial is a capacity for Fabric items; it does not automatically grant Azure subscription administration or Foundry permissions.
 10. Schedule migration before expiration. When a trial ends, workspaces assigned to it are reassigned and non-Power BI Fabric items can become unusable; Microsoft documents a 14-day save window to move content to a paid F or P capacity.
 
-![Sanitized Fabric free-trial confirmation](assets/images/fabric-free-trial-confirmation-private-text-blurred.png?v=20261208b)
+![Blurred Fabric free-trial confirmation](assets/images/fabric-free-trial-confirmation-private-text-blurred.png?v=20261208d)
 
 No credit card is required for the Microsoft Fabric free trial at signup. Trial access, tenant policy, capacity region, OneLake storage, and feature availability still require current verification. Microsoft tenants can disable trials.
 
