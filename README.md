@@ -161,7 +161,7 @@ Pay-as-you-go deployments can be auto-upgraded according to `versionUpgradeOptio
 
 See [Infrastructure templates](docs/infrastructure.md) for deployment steps, cost considerations, security boundaries, and the Bicep alternative. Terraform and Bicep are separate deployment paths; do not apply both to the same resource group.
 
-## Azure environment currently deployed
+## Azure Demo environment deployed
 
 The Terraform profile has been applied to the demo resource group in the connected Azure subscription. Azure reports **33 resources**, including five private-endpoint network interfaces. The 16 optional Terraform resources were added without replacing the existing Foundry foundation; a subsequent Terraform preview reported no drift.
 
