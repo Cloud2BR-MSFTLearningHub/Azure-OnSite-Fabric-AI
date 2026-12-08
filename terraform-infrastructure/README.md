@@ -23,17 +23,86 @@ The file under `src/optional/` is deliberately separate from the root module: Te
 
 By default, the module deploys only the private Foundry/network foundation. Pass `-IncludeAgentDependencies` to the deployment wrapper to also create private Azure Storage, Azure AI Search Basic, serverless Cosmos DB for NoSQL, Key Vault, and their private endpoints and DNS zones. Search Basic and private endpoints have recurring costs; Cosmos DB usage and storage are billable. These resources are not connected to the Foundry project and do not create capability hosts, resource connections, a model deployment, or a working agent. See [the infrastructure guide](../docs/infrastructure.md) before opting in.
 
+## Prerequisites
+
+- Terraform 1.5 or later and Azure CLI.
+- `az login --tenant <tenant-id>` with access to the target subscription.
+- An existing or explicitly created resource group.
+- Provider registration and permissions for Foundry/Cognitive Services, networking, private DNS, and any opt-in resources.
+- Azure regions, VNet address ranges, Fabric SKU, model, quota, and license availability confirmed for the target subscription.
+
+Set the target subscription before running the wrapper:
+
+```powershell
+$env:AZURE_SUBSCRIPTION_ID = '<subscription-id>'
+az account set --subscription $env:AZURE_SUBSCRIPTION_ID
+```
+
+## Recommended wrapper deployment
+
+From the repository root, preview the base private Foundry foundation:
+
+```powershell
+.\infra\deploy.ps1 `
+  -Engine terraform `
+  -SubscriptionId $env:AZURE_SUBSCRIPTION_ID `
+  -ResourceGroupName rg-fabric-ai-foundry `
+  -Location eastus2
+```
+
+Review the Terraform plan. If the resource group does not exist, preview mode intentionally stops before creating it. Apply the base foundation with:
+
+```powershell
+.\infra\deploy.ps1 `
+  -Engine terraform `
+  -SubscriptionId $env:AZURE_SUBSCRIPTION_ID `
+  -ResourceGroupName rg-fabric-ai-foundry `
+  -Location eastus2 `
+  -Apply
+```
+
+Opt into dependencies and SaaS/Azure features only when approved:
+
+```powershell
+# Private Storage, Search, Cosmos DB, Key Vault, and private endpoints
+.\infra\deploy.ps1 -Engine terraform -IncludeAgentDependencies -Apply
+
+# Fabric F16 capacity and, only after tenant entitlement is verified, a Fabric workspace
+.\infra\deploy.ps1 -Engine terraform -IncludeFabricCapacity -FabricCapacitySku F16 -FabricCapacityLocation centralus -IncludeFabricWorkspace -FabricWorkspaceName "Fabric AI Demo" -Apply
+
+# Foundry model deployment
+.\infra\deploy.ps1 -Engine terraform -IncludeFoundryModel -Apply
+
+# Purview account
+.\infra\deploy.ps1 -Engine terraform -IncludePurview -Apply
+
+# Deploy the prompt agent after the Foundry model and project are available
+.\infra\deploy.ps1 -Engine terraform -IncludeFoundryModel -IncludeFoundryAgent -Apply
+```
+
+The wrapper verifies the subscription and resource group, creates the resource group only with `-Apply`, keeps Terraform state under `%LOCALAPPDATA%\TerraformState\Azure-OnSite-Fabric-AI\terraform.tfstate`, and displays a preview unless `-Apply` is supplied. Never commit state or plan files.
+
 ## Direct Terraform use
 
-From `terraform-infrastructure/src`, initialize the same protected local state backend used by the wrapper:
+Create or select the resource group, copy the example variables, and replace the placeholder values:
+
+```powershell
+az group create --name rg-fabric-ai-foundry --location eastus2 --subscription $env:AZURE_SUBSCRIPTION_ID
+Copy-Item terraform-infrastructure/src/terraform.tfvars.example terraform-infrastructure/src/terraform.tfvars
+Set-Location terraform-infrastructure/src
+```
+
+Initialize Terraform with the same protected local state path used by the wrapper:
 
 ```powershell
 $statePath = Join-Path $env:LOCALAPPDATA 'TerraformState\Azure-OnSite-Fabric-AI\terraform.tfstate'
 terraform init -input=false -backend-config="path=$statePath"
-terraform plan -var-file=terraform.tfvars
+terraform plan -input=false -var-file=terraform.tfvars
+terraform apply -input=false -var-file=terraform.tfvars
+Set-Location ../../
 ```
 
-For deployments, prefer the repository wrapper so it verifies the subscription and resource group, previews changes, and applies only when `-Apply` is supplied. Add `-IncludeAgentDependencies` to opt in to the additional private resources. See [the infrastructure guide](../docs/infrastructure.md).
+`terraform apply` changes Azure resources. Review `terraform plan` and remove or protect `terraform.tfvars` and state before sharing a clone.
 ## Optional Microsoft Fabric capacity
 
 Set `deploy_fabric_capacity=true` and `fabric_capacity_sku` to create a Microsoft Fabric capacity in the target resource group. F16 is only the default/current live example. Select F2/F4/F8/F16/F32/F64 or another currently supported F SKU according to workload, concurrency, data/refresh volume, Spark use, latency, region quotas, and cost. The capacity is opt-in because it incurs recurring Fabric capacity charges. Administrators default to the Terraform identity's Entra object ID; set `fabric_capacity_admin_members` to an explicit list of Entra user or service-principal object IDs.

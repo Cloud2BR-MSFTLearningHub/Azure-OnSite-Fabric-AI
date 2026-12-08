@@ -27,6 +27,44 @@ Turn curated Fabric data into useful, governed AI experiences. This guide helps 
 Terraform configuration is organized under [`terraform-infrastructure/`](terraform-infrastructure/README.md).
 Bicep configuration is organized under [`bicep-infrastructure/`](bicep-infrastructure/README.md).
 
+## Deploy with Terraform
+
+Sign in to Azure, set the target subscription, and preview the infrastructure from the repository root:
+
+```powershell
+$env:AZURE_SUBSCRIPTION_ID = '<subscription-id>'
+az login --tenant <tenant-id>
+az account set --subscription $env:AZURE_SUBSCRIPTION_ID
+.\infra\deploy.ps1 -Engine terraform -SubscriptionId $env:AZURE_SUBSCRIPTION_ID -ResourceGroupName rg-fabric-ai-foundry
+```
+
+After reviewing the preview, add `-Apply` to create the resource group and deploy:
+
+```powershell
+.\infra\deploy.ps1 -Engine terraform -SubscriptionId $env:AZURE_SUBSCRIPTION_ID -ResourceGroupName rg-fabric-ai-foundry -Location eastus2 -Apply
+```
+
+Optional switches include `-IncludeAgentDependencies`, `-IncludeFabricCapacity`, `-IncludeFabricWorkspace`, `-IncludeFoundryModel`, `-IncludeFoundryAgent`, and `-IncludePurview`. See the [Terraform deployment README](terraform-infrastructure/README.md) for direct Terraform commands and state guidance.
+
+## Deploy with Bicep
+
+Sign in to Azure, set the target subscription, and run Azure `what-if` through the repository wrapper:
+
+```powershell
+$env:AZURE_SUBSCRIPTION_ID = '<subscription-id>'
+az login --tenant <tenant-id>
+az account set --subscription $env:AZURE_SUBSCRIPTION_ID
+.\infra\deploy.ps1 -Engine bicep -SubscriptionId $env:AZURE_SUBSCRIPTION_ID -ResourceGroupName rg-fabric-ai-foundry
+```
+
+After reviewing the preview, add `-Apply` to create the resource group and deploy:
+
+```powershell
+.\infra\deploy.ps1 -Engine bicep -SubscriptionId $env:AZURE_SUBSCRIPTION_ID -ResourceGroupName rg-fabric-ai-foundry -Location eastus2 -Apply
+```
+
+Optional switches and direct Azure CLI deployment commands are documented in the [Bicep deployment README](bicep-infrastructure/README.md). Terraform and Bicep are alternatives; do not apply both to the same resource group.
+
 ## Architecture at a glance
 
 The demo separates governed data preparation from AI retrieval and orchestration. Fabric is the data foundation; Fabric IQ and Foundry IQ are complementary semantic and knowledge capabilities, not resources created by the Azure templates.

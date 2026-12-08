@@ -62,6 +62,52 @@ The wrapper accepts `-VnetAddressPrefix`, `-AgentSubnetPrefix`, and `-PrivateEnd
 
 For direct deployment, use `az deployment group what-if` or `az deployment group create` with `bicep-infrastructure/src/main.bicep` and the same parameter names. Prefer the wrapper for its subscription checks and preview-first behavior.
 
+## Direct Bicep commands
+
+Use Azure CLI directly when the wrapper is not required:
+
+```powershell
+$subscriptionId = '<subscription-id>'
+$resourceGroup = 'rg-fabric-ai-foundry'
+
+az login --tenant <tenant-id>
+az account set --subscription $subscriptionId
+az group create --name $resourceGroup --location eastus2 --subscription $subscriptionId
+
+az deployment group what-if `
+  --subscription $subscriptionId `
+  --resource-group $resourceGroup `
+  --name fabric-ai-preview `
+  --template-file bicep-infrastructure/src/main.bicep `
+  --parameters location=eastus2
+
+az deployment group create `
+  --subscription $subscriptionId `
+  --resource-group $resourceGroup `
+  --name fabric-ai-deploy `
+  --template-file bicep-infrastructure/src/main.bicep `
+  --parameters location=eastus2
+```
+
+To include optional resources, add the matching parameters:
+
+```powershell
+az deployment group create `
+  --subscription $subscriptionId `
+  --resource-group $resourceGroup `
+  --name fabric-ai-deploy `
+  --template-file bicep-infrastructure/src/main.bicep `
+  --parameters location=eastus2 `
+  --parameters deployAgentDependencies=true `
+  --parameters deployFabricCapacity=true `
+  --parameters fabricCapacitySku=F16 `
+  --parameters fabricCapacityLocation=centralus `
+  --parameters deployFoundryModel=true `
+  --parameters deployPurview=true
+```
+
+Direct deployments require Fabric and model entitlement, quotas, and permissions to be verified separately. Azure Resource Manager does not create local state, so retain deployment names and deployment outputs for operational tracking.
+
 ## Using Bicep alongside Terraform
 
 Bicep and Terraform are alternative ways to provision the same foundation; they are not intended to be applied together to the same resource group. The two configurations use different deterministic naming suffixes, so applying both to one group can create two independent resource sets. Use separate resource groups when comparing the engines. See [the infrastructure guide](../docs/infrastructure.md) for shared deployment guidance and limitations.
