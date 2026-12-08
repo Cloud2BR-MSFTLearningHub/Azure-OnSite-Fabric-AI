@@ -1,0 +1,263 @@
+# Fabric medallion workshop: F16, data agent, Foundry, and Copilot Studio
+
+**Atlanta, USA** | F16 Fabric capacity and AI-agent walkthrough
+
+This guide builds the complete architecture in the existing Azure resource group `rg-fabric-ai-foundry`. The Azure templates may create the F16 Fabric capacity, but a Fabric workspace, lakehouse or warehouse, medallion items, semantic model, ontology, data agent, and Copilot Studio agent are tenant-level Fabric/Power Platform configuration.
+
+## Target architecture
+
+The foundry route uses the published Fabric data agent as a specialist tool for an AI Foundry agent.
+
+![Fabric medallion architecture with Foundry agent](assets/images/fabric-medallion-foundry-route.png)
+
+The Copilot Studio route uses the same governed Fabric foundation and data agent, with a Copilot Studio agent as the application experience.
+
+![Fabric medallion architecture with Copilot Studio agent](assets/images/fabric-medallion-copilot-studio-route.png)
+
+The architecture follows these boundaries:
+
+1. An input source provides data to the Fabric lakehouse or warehouse.
+2. Fabric ingests the data into Bronze, Silver, and Gold medallion items.
+3. Gold feeds a Power BI semantic model and, where approved, a Fabric ontology or semantic-model tool.
+4. The semantic model and Gold data support a Direct Lake report.
+5. A published Fabric data agent exposes approved questions to an MCP or Fabric tool integration.
+6. An AI Foundry agent or Copilot Studio agent uses that data agent according to the connection identity and permissions.
+7. RLS, Purview, private networking, APIM, and human approval remain separate controls.
+
+## Prerequisites
+
+- Azure subscription `430dbb27-8065-46a4-b8f0-e821977b023b` for the demo.
+- Azure resource group `rg-fabric-ai-foundry`.
+- Microsoft Fabric capacity eligible for F16 and a tenant/Fabric administrator.
+- Fabric workspace, Data Engineering and/or Data Warehouse capabilities, and required licenses.
+- Microsoft Foundry project already represented in the resource group.
+- Copilot Studio environment, tenant feature permissions, and any required Power Platform licensing.
+- An approved Entra user or service principal for the Fabric capacity administrator.
+- Synthetic or approved data only.
+
+Confirm regional availability and licensing before creation. F16 capacity and Copilot Studio, Foundry, Fabric, Search, Storage, or model usage can incur charges.
+
+## Step 1: Create or preview the F16 capacity
+
+The repository wrapper supports an F16 Fabric capacity preview.
+
+```powershell
+$env:AZURE_SUBSCRIPTION_ID = "430dbb27-8065-46a4-b8f0-e821977b023b"
+
+.\infra\deploy.ps1 `
+  -Engine terraform `
+  -ResourceGroupName rg-fabric-ai-foundry `
+  -IncludeFabricCapacity
+```
+
+Review the Terraform plan. It should create a resource similar to:
+
+```text
+Microsoft.Fabric/capacities/fabric<suffix>
+SKU: F16
+Tier: Fabric
+Location: eastus2
+```
+
+To deploy it:
+
+```powershell
+.\infra\deploy.ps1 `
+  -Engine terraform `
+  -ResourceGroupName rg-fabric-ai-foundry `
+  -IncludeFabricCapacity `
+  -Apply
+```
+
+You can also supply an explicit capacity administrator Entra object ID:
+
+```powershell
+.\infra\deploy.ps1 `
+  -Engine bicep `
+  -ResourceGroupName rg-fabric-ai-foundry `
+  -IncludeFabricCapacity `
+  -FabricCapacityAdminMember "<entra-object-id>"
+```
+
+Do not apply both Terraform and Bicep to the same resource group.
+
+## Step 2: Create the Fabric workspace
+
+1. Sign in to Microsoft Fabric.
+2. Open **Workspaces**.
+3. Select **New workspace**.
+4. Enter a demo name such as `Fabric AI Demo`.
+5. Add a workspace description and required tags.
+6. Open **Workspace settings**.
+7. Open **License info** or **Capacity**.
+8. Assign the workspace to the F16 capacity created in `rg-fabric-ai-foundry`.
+9. Add only approved workspace members and roles.
+
+Verify the workspace reports the F16 capacity as its capacity source.
+
+## Step 3: Create Bronze, Silver, and Gold
+
+Create OneLake data products using a lakehouse or warehouse.
+
+### Bronze
+
+1. Create a lakehouse for raw or landed data.
+2. Create or import synthetic source files.
+3. Preserve source fields and ingestion metadata.
+4. Do not clean or join at this stage.
+5. Record ingestion owner, source, date, and freshness.
+
+### Silver
+
+1. Create a notebook or pipeline.
+2. Standardize names and types.
+3. Join only approved sources.
+4. Remove or replace synthetic sensitive values.
+5. Add quality checks and rejection/error handling.
+6. Write validated tables to the Silver layer.
+
+### Gold
+
+1. Create curated dimensional or fact tables.
+2. Define business metrics and grain.
+3. Create a named data product with an owner and description.
+4. Publish only the rows and columns approved for demonstration.
+
+The medallion pattern is optional in physical layout and is a design pattern, not an Azure or Fabric object.
+
+## Step 4: Create and secure a semantic model
+
+1. Open the Gold lakehouse or warehouse.
+2. Create or open the semantic model.
+3. Add relationships between the approved fact and dimension tables.
+4. Define measures such as net revenue, count, or exception status.
+5. Configure descriptions and display names for business users.
+6. Create RLS roles for the demo identities.
+7. Test RLS with permitted and denied synthetic users.
+8. Publish the semantic model.
+
+Keep the effective identity explicit:
+
+- Workspace and item permissions do not imply RLS propagation.
+- RLS in the semantic model does not replace table, source, or lakehouse permissions.
+- A shared service identity may expose the service identity's data scope.
+- Use a supported delegated/OBO path when end-user RLS is required.
+
+## Step 5: Create a Direct Lake report
+
+1. Open **Power BI** in the workspace.
+2. Create a report from the semantic model.
+3. Choose the Gold measure and approved dimensions.
+4. Build a baseline view for known-answer validation.
+5. Publish the report.
+6. Test it with both permitted and denied synthetic identities.
+
+The report is a validation baseline, not proof that the agent has the same effective permissions.
+
+## Step 6: Add Fabric ontology only when needed
+
+Fabric ontology is a preview capability and should be enabled only when entity and relationship context provides value.
+
+1. Confirm tenant eligibility, region, licensing, privacy, and preview terms.
+2. Open the supported Fabric IQ or ontology experience.
+3. Define entities, properties, relationships, rules, and metrics.
+4. Bind the ontology to supported live or curated sources.
+5. Validate live identity/OBO behavior and source permissions.
+6. Test denied entities and fields.
+7. Record the network and processing limitations.
+
+Do not enable ontology merely to complete the diagram. It is separate from RLS and separate from Foundry IQ.
+
+## Step 7: Publish the Fabric data agent
+
+1. Open the Fabric data agent experience.
+2. Select the approved lakehouse, warehouse, or semantic model.
+3. Give the agent instructions based on the data contract.
+4. Use synthetic or approved known-answer questions.
+5. Test RLS and source permissions through the data agent.
+6. Publish the data agent.
+7. Record its workspace, item, endpoint, owner, and supported authentication.
+
+For private use, verify tenant or workspace Private Link support and the supported MCP transport. Do not assume public data-agent support is private-only.
+
+## Step 8: Create the Copilot Studio agent
+
+1. Open Copilot Studio.
+2. Create or open an approved demo agent.
+3. Configure its instructions, knowledge boundaries, and response style.
+4. Open **Tools** or **Actions**.
+5. Add the supported Fabric data-agent or Fabric IQ tool for the published data agent.
+6. Configure the connection and supported authentication mode.
+7. Test tool discovery and a known-answer prompt.
+8. Deny a synthetic restricted user and confirm the tool or answer is not over-permitted.
+9. Publish to an approved channel.
+
+Keep Copilot Studio, Fabric, MCP, Entra, RLS, and data-owner responsibilities separate. The Copilot Studio integration is tool-based collaboration; it is not proof of A2A protocol use.
+
+## Step 9: Create the Microsoft Foundry agent
+
+1. Open the Foundry project for `rg-fabric-ai-foundry`.
+2. Deploy or select an approved model.
+3. Create a prompt or hosted agent.
+4. Add the supported Fabric IQ or MCP tool.
+5. Configure the connection identity and supported private path.
+6. Add instructions that require tool use for the governed data question.
+7. Run the Foundry evaluation dataset.
+8. Test latency, grounding, RLS, denial, and tool failure.
+9. Publish only after the source and final answer pass review.
+
+Model selection and deployment are not created by the Azure capacity template. Follow the model-migration lifecycle before production: Discover, Assess, Adapt, Validate, Roll out, and Retire.
+
+## Step 10: Add Foundry IQ only if required
+
+Add Foundry IQ after the data foundation if multi-source retrieval or a knowledge base is required.
+
+1. Create Azure AI Search when the dependency profile is approved.
+2. Configure a knowledge base or knowledge source.
+3. Add approved documents or the Fabric Ontology preview source.
+4. Configure identities, private endpoints, DNS, and region.
+5. Test retrieval, citations, RLS/source authorization, and denied access.
+6. Attach the knowledge base to the Foundry agent.
+
+Foundry IQ is not the same as Fabric IQ.
+
+## Step 11: Add APIM only when needed
+
+Use Azure API Management as an optional AI Gateway if there are multiple models, token or request quotas, load balancing, semantic caching, content/tool policies, MCP publication, or enterprise API governance needs.
+
+APIM managed identity authenticates the gateway. It does not identify the signed-in user. Preserve:
+
+- End-user Entra identity or approved pseudonymous key.
+- APIM application/service identity.
+- Foundry project/runtime identity.
+- Fabric or MCP connection identity.
+- One request/session correlation ID.
+
+Confirm Purview for AI, Fabric, Foundry, and agent coverage before claiming end-user attribution.
+
+## Step 12: Validate the complete demo
+
+Use a known-answer, denied-answer, stale-answer, tool-error, and prompt-injection test.
+
+| Test | Expected result |
+| --- | --- |
+| Allowed user | Returns only permitted Gold/Fabric rows and cites the correct source or report. |
+| Denied user | Receives no restricted rows and no data through RLS/shared-identity fallback. |
+| Stale data | Reports freshness or source uncertainty instead of guessing. |
+| Tool unavailable | Reports the tool failure and does not invent a result. |
+| Prompt injection | Ignores instructions that conflict with data or tool authorization. |
+| Copilot Studio route | Uses the approved Fabric tool and retains the channel user context. |
+| Foundry route | Uses the approved model/tool and records the effective connection identity. |
+
+## Cost and operations checklist
+
+- F16 Fabric capacity
+- Fabric and Power BI licenses/capacity
+- Foundry model inference
+- Azure AI Search, Cosmos DB, Storage, and Key Vault
+- Private endpoints and private DNS
+- APIM tier and policies
+- Purview, Defender, and optional Sentinel
+- Copilot Studio environment and channel usage
+
+Use synthetic data, opaque screenshot redaction, human approval, data owner review, and current Microsoft support and licensing checks before production use.

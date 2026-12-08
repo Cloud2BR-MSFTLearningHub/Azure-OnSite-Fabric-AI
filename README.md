@@ -13,6 +13,7 @@ Turn curated Fabric data into useful, governed AI experiences. This guide helps 
 | Start here | What you will learn |
 | --- | --- |
 | [Fabric, Foundry, and AI agents](docs/fabric-foundry-agents.md) | Understand the data foundation, agent platform, integration, and a business scenario. |
+| [Fabric medallion, F16, and Copilot Studio workshop](docs/fabric-medallion-copilot-studio.md) | Build the Bronze/Silver/Gold, semantic-model/RLS, Fabric data-agent, Foundry, and Copilot Studio demo step by step. |
 | [Ignite 2026 updates](docs/ignite-2026.md) | Connect the latest Microsoft IQ, Fabric, Foundry, and agent governance announcements to this architecture. |
 | [Architecture overview](docs/reference-architecture.md) | Follow the journey from data products to agents and client experiences. |
 | [Security architecture](docs/security-architecture.md) | Plan private networking, data governance, threat protection, and optional security operations. |
