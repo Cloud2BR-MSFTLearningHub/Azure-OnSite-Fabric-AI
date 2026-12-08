@@ -39,7 +39,7 @@ Confirm regional availability and licensing before creation. F16 capacity and Co
 
 ## Current environment status
 
-The Azure subscription has `Microsoft.Fabric` registered. Terraform now uses the proven AzureAD/Fabric provider pattern and plans F16 plus workspace `ws-fabric-ai-<suffix>`. The latest apply is blocked because East US 2 reports `RegionalQuota: 0` for Fabric capacities. Existing Azure and private Agent dependencies are deployed; no F16 capacity, workspace, medallion items, semantic model, report, ontology, or data agent is currently live.
+The Azure subscription has `Microsoft.Fabric` registered. Terraform uses the proven AzureAD/Fabric provider pattern. F16 `fabric4de67ff8b9f58` is live in Central US and imported into Terraform state after East US 2 and East US quota attempts. Workspace creation is blocked by `UserNotLicensed` until the signed-in Fabric user has the required tenant/license entitlement. No workspace, medallion items, semantic model, report, ontology, or data agent is live yet.
 
 ## Step 1: Create or preview the F16 capacity
 
@@ -52,6 +52,16 @@ $env:AZURE_SUBSCRIPTION_ID = "430dbb27-8065-46a4-b8f0-e821977b023b"
   -Engine terraform `
   -ResourceGroupName rg-fabric-ai-foundry `
   -IncludeFabricCapacity
+```
+
+F16 uses `eastus` by default. If the current capacity region reports quota or availability limits, use another supported Fabric region explicitly:
+
+```powershell
+.\infra\deploy.ps1 `
+  -Engine terraform `
+  -ResourceGroupName rg-fabric-ai-foundry `
+  -IncludeFabricCapacity `
+  -FabricCapacityLocation centralus
 ```
 
 Review the Terraform plan. It should create a resource similar to:

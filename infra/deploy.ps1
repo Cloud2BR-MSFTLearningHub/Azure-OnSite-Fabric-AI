@@ -11,6 +11,8 @@ param(
 
   [string] $AgentSearchLocation = 'eastus',
 
+  [string] $FabricCapacityLocation = 'eastus',
+
   [string] $VnetAddressPrefix = '10.80.0.0/16',
 
   [string] $AgentSubnetPrefix = '10.80.0.0/24',
@@ -20,6 +22,8 @@ param(
   [switch] $IncludeAgentDependencies,
 
   [switch] $IncludeFabricCapacity,
+
+  [switch] $IncludeFabricWorkspace,
 
   [string] $FabricCapacityAdminMember,
 
@@ -153,6 +157,7 @@ try {
       '--template-file', $template,
       '--parameters', "location=$Location",
       '--parameters', "agentSearchLocation=$AgentSearchLocation",
+      '--parameters', "fabricCapacityLocation=$FabricCapacityLocation",
       '--parameters', "vnetAddressPrefix=$VnetAddressPrefix",
       '--parameters', "agentSubnetPrefix=$AgentSubnetPrefix",
       '--parameters', "privateEndpointSubnetPrefix=$PrivateEndpointSubnetPrefix",
@@ -208,7 +213,9 @@ try {
         "-var=agent_subnet_prefix=$AgentSubnetPrefix",
         "-var=private_endpoint_subnet_prefix=$PrivateEndpointSubnetPrefix",
         "-var=deploy_agent_dependencies=$($IncludeAgentDependencies.IsPresent.ToString().ToLowerInvariant())",
-        "-var=deploy_fabric_capacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())"
+        "-var=deploy_fabric_capacity=$($IncludeFabricCapacity.IsPresent.ToString().ToLowerInvariant())",
+        "-var=deploy_fabric_workspace=$($IncludeFabricWorkspace.IsPresent.ToString().ToLowerInvariant())",
+        "-var=fabric_capacity_location=$FabricCapacityLocation"
       )
       if (-not [string]::IsNullOrWhiteSpace($FabricCapacityAdminMember)) {
         $fabricCapacityVarsPath = Join-Path $stateDirectory 'fabric-capacity-admin.tfvars.json'

@@ -27,7 +27,7 @@ resource "azurerm_fabric_capacity" "demo" {
 
   name                   = local.fabric_capacity_name
   resource_group_name    = data.azurerm_resource_group.target.name
-  location               = var.location
+  location               = var.fabric_capacity_location
   administration_members = local.fabric_capacity_admin_members
 
   sku {
@@ -37,7 +37,7 @@ resource "azurerm_fabric_capacity" "demo" {
 }
 
 data "fabric_capacity" "demo" {
-  count = var.deploy_fabric_capacity ? 1 : 0
+  count = var.deploy_fabric_workspace ? 1 : 0
 
   display_name = azurerm_fabric_capacity.demo[0].name
 
@@ -50,7 +50,7 @@ data "fabric_capacity" "demo" {
 }
 
 resource "fabric_workspace" "demo" {
-  count = var.deploy_fabric_capacity ? 1 : 0
+  count = var.deploy_fabric_workspace ? 1 : 0
 
   capacity_id  = data.fabric_capacity.demo[0].id
   display_name = local.fabric_workspace_name

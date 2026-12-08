@@ -8,6 +8,10 @@ Start with a trusted data product and then select the experience that best fits 
 
 ![Trusted Fabric data foundation](assets/images/enterprise-data-to-ai-agents.png)
 
+![Agentic AI without context compared with a complete context platform](assets/images/agentic-ai-building-with-context.png)
+
+Use the building as the mental model: an agent is not a complete product until it has a stable data, identity, security, governance, knowledge, and operations foundation. The context stack above is the conceptual order for the trust platform; each layer needs explicit configuration and verification.
+
 Bronze, silver, and gold are **design patterns**, not required Fabric objects. A data product should have an owner, documented definitions, quality checks, freshness expectations, and an access policy. A shortcut provides access to referenced data; it is not automatically a copy or a security design. Power BI Direct Lake is an optional model mode, not a requirement for an agent.
 
 ## 2. Connect the user experience

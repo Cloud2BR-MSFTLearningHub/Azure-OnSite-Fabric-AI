@@ -14,6 +14,22 @@ An agent can use approved tools to retrieve relevant information, reason over a 
 
 This is a conceptual view. Some tools connect directly to a supported Fabric item; a Fabric data agent is one option, not a prerequisite for every Fabric integration. Each connection has its own identity, licensing, networking, and feature requirements.
 
+### Why context matters for agentic AI
+
+![Agentic AI building without context compared with a complete context platform](assets/images/agentic-ai-building-with-context.png)
+
+An agent without a grounded data, identity, security, governance, and operational foundation behaves like an unfinished structure: it may be fragile, inconsistent, hard to scale, and unable to support trustworthy decisions. A strong agentic AI experience is built in layers.
+
+- **Agent 365** adds monitoring and identity context.
+- **Foundry IQ** provides tools and knowledge.
+- **Work IQ** represents people, productivity, and workflows.
+- **Fabric IQ** unifies data, analytics, and AI.
+- **Entra ID** provides identity and access security.
+- **Purview** provides data governance and compliance.
+- **Microsoft IQ** brings the complete intelligence layer together.
+
+The medallion and semantic-model foundation is the data part of the building. Bronze is the raw base, Silver validates and joins the data, Gold is the business-ready floor, and Fabric IQ/Foundry IQ provide context for the agent.
+
 ![Medallion architecture with Fabric IQ and Foundry IQ](assets/images/fabric-iq-foundry-iq-architecture.png)
 
 The medallion layers are an optional way to organize OneLake data. **Fabric IQ** adds shared business context through semantic models and ontology (preview); **Foundry IQ** provides knowledge-base retrieval across configured sources. A Foundry agent can use a supported Fabric IQ tool, a Foundry IQ knowledge base, or both where supported. They are separate services and connection paths, not interchangeable names.

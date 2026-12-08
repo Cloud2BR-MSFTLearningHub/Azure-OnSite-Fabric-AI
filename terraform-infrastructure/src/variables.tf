@@ -44,8 +44,20 @@ variable "agent_search_location" {
   default     = "eastus"
 }
 
+variable "fabric_capacity_location" {
+  description = "Fabric capacity region. Use a region with available Fabric capacity quota and tenant support."
+  type        = string
+  default     = "eastus"
+}
+
 variable "deploy_fabric_capacity" {
   description = "Deploy an optional Microsoft Fabric F16 capacity. This incurs Fabric capacity charges."
+  type        = bool
+  default     = false
+}
+
+variable "deploy_fabric_workspace" {
+  description = "Create a Fabric workspace after an active capacity and licensed Fabric tenant. Requires microsoft/fabric provider access."
   type        = bool
   default     = false
 }

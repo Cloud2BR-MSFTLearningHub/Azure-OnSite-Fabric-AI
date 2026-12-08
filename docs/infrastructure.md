@@ -26,13 +26,26 @@ Use `-IncludeFabricCapacity` to add an F16 Microsoft Fabric capacity through the
 
 The wrapper uses the current Entra user's object ID as the capacity administrator unless `-FabricCapacityAdminMember` supplies a different Entra user or service-principal object ID. Fabric capacity creation incurs recurring charges and may require tenant/subscription eligibility and quota. Verify current capacity availability and pricing before applying.
 
+Add `-IncludeFabricWorkspace` only after the signed-in Fabric user has an active license and Fabric tenant entitlement. The workspace is optional and separate from the F16 capacity:
+
+```powershell
+.\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -IncludeFabricWorkspace -FabricCapacityLocation centralus -Apply
+```
+
+The Fabric capacity location is separate from the Azure Foundry/network location. It defaults to `eastus` through `-FabricCapacityLocation`. If a region reports quota or availability limits, stop and select another supported Fabric capacity region rather than assuming East US 2 is available:
+
+```powershell
+.\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -FabricCapacityLocation eastus
+.\infra\deploy.ps1 -Engine terraform -ResourceGroupName rg-fabric-ai-foundry -IncludeFabricCapacity -FabricCapacityLocation centralus
+```
+
 The Bicep template and ARM template create Azure infrastructure only; they do not create a Fabric workspace or Fabric items. The Terraform profile additionally follows the proven AzureAD/Fabric Terraform provider pattern: it can create F16 and a Fabric workspace after capacity activation. Lakehouses, warehouses, medallion items, semantic models, RLS rules, ontology items, and data-agent endpoints remain tenant/Fabric configuration steps.
 
 ### Current deployment status
 
-The Azure subscription has the `Microsoft.Fabric` resource provider registered. Terraform now follows the proven reference pattern: resolve the active identity to a UPN, create F16, wait for an Active capacity, and create the `ws-fabric-ai-<suffix>` workspace.
+The Azure subscription has the `Microsoft.Fabric` resource provider registered. Terraform follows the proven reference pattern: resolve the active identity to a UPN, create F16, wait for an Active capacity, and optionally create the `ws-fabric-ai-<suffix>` workspace.
 
-The latest apply reached Azure and is blocked by the subscription's East US 2 Fabric capacity quota: `RegionalQuota: 0`. Increase the Fabric capacity quota before applying F16. Existing Foundry, VNet, private endpoint/DNS, Search, Storage, Cosmos DB, and Key Vault resources remain deployed and Terraform reports no drift outside the blocked capacity/workspace step.
+F16 `fabric4de67ff8b9f58` is live in Central US and imported into Terraform state. East US 2 and East US quota attempts did not create a capacity, while Central US succeeded. Workspace creation is blocked by `UserNotLicensed` until the signed-in Fabric user has the required tenant/license entitlement. Existing Foundry, VNet, private endpoint/DNS, Search, Storage, Cosmos DB, and Key Vault resources remain deployed and Terraform has no drift outside the licensed workspace step.
 
 The optional profile is **not enabled by default** because Azure AI Search Basic, private endpoints, Cosmos DB usage, storage, and Key Vault can incur recurring charges. It creates private resource foundations; it does not connect them to the existing Foundry project, create capability hosts/connections, deploy a model, or enable agent network injection. Foundry capability hosts are immutable after creation, and standard setup can affect agent data storage; review the [Standard Agent setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup) and [capability host constraints](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/capability-hosts) before wiring resources to a project.
 

@@ -32,6 +32,8 @@ The demo separates governed data preparation from AI retrieval and orchestration
 
 ![Medallion architecture with Fabric IQ and Foundry IQ](docs/assets/images/fabric-iq-foundry-iq-architecture.png)
 
+![Agentic AI with context: a complete layered building](docs/assets/images/agentic-ai-building-with-context.png)
+
 The intended request path is:
 
 1. Ingest source data into Fabric and curate it through bronze, silver, and gold layers.
@@ -110,7 +112,7 @@ The Terraform profile has been applied to the demo resource group in the connect
 | Azure AI Search Basic | East US | Public access and local authentication are disabled; private endpoint approved. East US 2 lacked capacity during provisioning, so Search was deployed in East US while its private endpoint remains in the VNet region. |
 | Azure Cosmos DB for NoSQL | East US 2 | Serverless; public access and local authentication are disabled; private endpoint approved. |
 | Azure Key Vault | East US 2 | Azure RBAC, purge protection, and public access disabled; private endpoint approved. |
-| Microsoft Fabric capacity F16 | Terraform pattern ready; blocked by quota | The Terraform module now uses the AzureAD/Fabric provider pattern from the reference repository: resolves the admin UPN, creates F16, waits for Active state, and creates a Fabric workspace. Azure East US 2 reports Fabric regional quota `0`, so F16 creation is blocked until capacity quota is increased. |
+| Microsoft Fabric capacity F16 | Active in Central US | F16 `fabric4de67ff8b9f58` is live in Central US and managed in Terraform state. East US 2 and East US quota attempts were unavailable; the module supports `-FabricCapacityLocation` for another region. Fabric workspace creation is blocked until the tenant/user has Microsoft Fabric licensing. |
 | Private networking | Global DNS zones linked to the East US 2 VNet | All five private endpoints report `Succeeded`/`Approved`; all seven private DNS links report `Completed`. |
 
 This is a provisioned foundation, not a fully connected agent demo. There is no model deployment, Foundry agent/capability host, Search knowledge base, or resource connection yet. Fabric capacity, workspaces, data agents, semantic models, and Fabric IQ items are SaaS/tenant configuration and are not provisioned here. Do not treat the target architecture above as proof these integrations are live.

@@ -18,6 +18,9 @@ param deployAgentDependencies bool = false
 @description('Azure region for optional Azure AI Search; may differ from the Foundry network region.')
 param agentSearchLocation string = 'eastus'
 
+@description('Fabric capacity region; choose a region with available Fabric capacity quota and tenant support.')
+param fabricCapacityLocation string = 'eastus'
+
 @description('Deploy an optional Microsoft Fabric F16 capacity. This incurs Fabric capacity charges.')
 param deployFabricCapacity bool = false
 
@@ -50,7 +53,7 @@ var effectiveFabricCapacityAdminMembers = empty(fabricCapacityAdminMember) ? [de
 
 resource fabricCapacity 'Microsoft.Fabric/capacities@2025-01-15-preview' = if (deployFabricCapacity) {
   name: fabricCapacityName
-  location: location
+  location: fabricCapacityLocation
   sku: {
     name: 'F16'
     tier: 'Fabric'
