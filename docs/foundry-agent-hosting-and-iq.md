@@ -8,14 +8,6 @@ The following status capture is based on the live Azure CLI inventory for `rg-fa
 
 ![Sanitized live Foundry and Fabric environment status](assets/images/foundry-live-environment-sanitized.png)
 
-![Foundry hosting choices visual](assets/images/foundry-hosting-iq-guide-top.png)
-
-![Private gateway visual](assets/images/foundry-hosting-iq-guide-private-gateway.png)
-
-![Foundry IQ and Toolbox visual](assets/images/foundry-iq-toolbox-guide.png)
-
-![PTU, Flex, credits, image models, and Copilot harness visual](assets/images/foundry-ptu-flex-harness-guide.png)
-
 !!! warning "Preview, entitlement, and cost checks"
     The screenshots document the page or environment state; they do not prove that a preview, license, Agent 365 enrollment, APIM private route, Foundry IQ knowledge base, or Copilot harness is enabled. Stop after the preview or read-only phase unless an owner has approved the resources and charges.
 
