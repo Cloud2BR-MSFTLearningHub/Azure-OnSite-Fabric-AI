@@ -26,7 +26,7 @@ The architecture follows these boundaries:
 
 ## Prerequisites
 
-- Azure subscription `430dbb27-8065-46a4-b8f0-e821977b023b` for the demo.
+- Azure subscription `<subscription-id>` for the demo.
 - Azure resource group `rg-fabric-ai-foundry`.
 - Microsoft Fabric capacity eligible for F16 and a tenant/Fabric administrator.
 - Fabric workspace, Data Engineering and/or Data Warehouse capabilities, and required licenses.
@@ -46,7 +46,7 @@ The Azure subscription has `Microsoft.Fabric` registered. Terraform uses the Azu
 The repository wrapper supports an F16 Fabric capacity preview.
 
 ```powershell
-$env:AZURE_SUBSCRIPTION_ID = "430dbb27-8065-46a4-b8f0-e821977b023b"
+$env:AZURE_SUBSCRIPTION_ID = "<subscription-id>"
 
 .\infra\deploy.ps1 `
   -Engine terraform `
