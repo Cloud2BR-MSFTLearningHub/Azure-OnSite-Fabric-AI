@@ -176,7 +176,7 @@ The Terraform profile has been applied to the demo resource group in the connect
 | Azure Cosmos DB for NoSQL | East US 2 | Serverless; public access and local authentication are disabled; private endpoint approved. |
 | Azure Key Vault | East US 2 | Azure RBAC, purge protection, and public access disabled; private endpoint approved. |
 | Microsoft Fabric capacity F16 | Active in Central US | F16 `fabric4de67ff8b9f58` is live in Central US and managed in Terraform state. East US 2 and East US quota attempts were unavailable; the module supports `-FabricCapacityLocation` and `-FabricCapacitySku` for another region/SKU. |
-| Foundry GPT-6 Luna deployment | Running | Deployment `gpt6luna-demo` uses `gpt-6-luna` version `2026-09-22`, Global Standard capacity 1, and public network access disabled. |
+| Foundry GPT-6 Luna deployment | Running | Deployment `gpt6luna-demo` uses `gpt-6-luna` version `2026-09-22`, Global Standard capacity 1, and public demo network access enabled. |
 | Foundry embedding deployment | Running | Deployment `text-embedding-3-large` is live as Standard version 1 and is available for search/vector workloads. |
 | Foundry prompt agent | Active | `FabricAIMedallionDemo` uses `gpt6luna-demo`, Responses protocol, and a managed agent instance identity. The deployment is ready for the next live test. |
 | Fabric semantic model | Live | `FabricAIMedallionSemanticModel` is a Direct Lake model over the Gold `goldmovesummary` table. |
@@ -186,6 +186,8 @@ The Terraform profile has been applied to the demo resource group in the connect
 | Private networking | Global DNS zones linked to the East US 2 VNet | All five private endpoints report `Succeeded`/`Approved`; all seven private DNS links report `Completed`. |
 
 ![Live current Foundry model deployments](docs/assets/images/foundry-current-model-deployments.png)
+
+[Watch the live Foundry deployments walkthrough](docs/assets/videos/foundry-live-deployments-guide.webm) | [Replay script](docs/assets/videos/foundry-live-deployments-guide.js)
 
 This is a working foundation with live Azure dependencies, an F16 capacity/workspace, Fabric demo items, and live `gpt6luna-demo` and `text-embedding-3-large` model deployments. Semantic models/reports, Fabric data agents, ontology, Purview policies, Foundry agents/tool connections, Copilot Studio, and Fabric IQ/Foundry IQ knowledge bases remain tenant or service configuration. Do not treat the target architecture above as proof these remaining integrations are live.
 

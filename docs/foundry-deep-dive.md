@@ -28,6 +28,14 @@ The demo Foundry project currently reports two serverless deployments:
 
 `gpt6luna-demo` supports the prompt-agent and chat-grounding path. `text-embedding-3-large` supports search, indexing, retrieval, and vector workloads where a compatible model is part of the solution design. The deployments are not proof that every downstream agent, Fabric IQ tool, RAG pipeline, or policy is live.
 
+### Video walkthrough
+
+<video controls preload="metadata" width="100%">
+  <source src="../assets/videos/foundry-live-deployments-guide.webm" type="video/webm">
+</video>
+
+The 12-second walkthrough shows the live Foundry deployment page for `gpt6luna-demo` and `text-embedding-3-large`. Creator identity fields are masked. The replay script is available in [foundry-live-deployments-guide.js](https://github.com/Cloud2BR-MSFTLearningHub/Azure-OnSite-Fabric-AI/blob/main/docs/assets/videos/foundry-live-deployments-guide.js).
+
 For the broader deployment conversation, see [Foundry agent hosting, gateways, IQ, and capacity](foundry-agent-hosting-and-iq.md). It compares Foundry-managed hosting, ACA and AKS, private AI gateways, Foundry/Work/Web/Fabric IQ, Toolbox versus knowledge-base retrieval, PTU sizing, Flex and AI Flex commitments, image workloads, and the Microsoft Copilot harness.
 
 ## Managed compute for hosted agents
