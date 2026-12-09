@@ -29,6 +29,12 @@ The live Terraform demo resource group is `rg-fabric-ai-foundry` in subscription
 
 Tenant/Fabric items are separate from the Azure resource group: Bronze, Silver, and Gold lakehouses, an Environment, Medallion ML notebook and experiment/model, `FabricAIMedallionSemanticModel`, `Fabric Move Exception Report`, and `FabricAIMedallionDataAgent`. Foundry agent identities and role assignments are service configuration and must be reviewed separately from Azure Resource Manager resources.
 
+![Live Azure resource group visualizer](assets/images/rg-fabric-ai-foundry-resource-visualizer.png)
+
+The overview shows the Azure resources in `rg-fabric-ai-foundry`; Fabric workspace items such as lakehouses, semantic models, reports, and data agents are tenant-level SaaS artifacts and are displayed separately from this Azure resource-group inventory.
+
+![Fabric + Foundry live demo architecture](assets/images/fabric-ai-demo-live-architecture.png)
+
 Before teardown, retain any logs, reports, model outputs, or Fabric items required outside this demo. The final live preview found no drifted resources to add or remove, but it did detect four intended public-network configuration differences in Storage, Search, Cosmos DB, and Key Vault.
 
 ## Teardown
@@ -150,16 +156,6 @@ Use `-IncludeClientIpAllowlist` with the deployment wrapper to detect the laptop
 The deployment wrapper detects the active public IPv4 address of the laptop and passes `laptopPublicIpAddress` or `laptop_public_ip_address` into the selected IaC template. Terraform and Bicep update supported network rules for Foundry/Cognitive Services, Azure AI Search, Cosmos DB, Key Vault, and Storage as part of deployment. Re-run after reconnecting to a new network or VPN. Pass `-ClientIpAddress <IPv4>` to override automatic detection. The detected address is supplied at apply time and is not committed to repository files or variable examples.
 
 The live resource group was configured with the active laptop IP for the supported resources that accepted the update. Purview and private-endpoint resources remain private-only. Cosmos DB may retain an Azure exclusive update lock temporarily; rerun `configure-laptop-ip.ps1` after the lock clears.
-
-![Live Foundry prompt agent status](assets/images/foundry-agent-live-status.png)
-
-Microsoft Purview account `pv-4de67ff8b9f58` is live in East US 2 with public network access disabled. Its DLP policy is not active until configured in the Purview portal and assigned to `Fabric AI Demo`.
-
-![Live Azure resource group visualizer](assets/images/rg-fabric-ai-foundry-resource-visualizer.png)
-
-The overview shows the Azure resources in `rg-fabric-ai-foundry`; Fabric workspace items such as lakehouses, semantic models, reports, and data agents are tenant-level SaaS artifacts and are displayed separately from this Azure resource-group inventory.
-
-![Fabric + Foundry live demo architecture](assets/images/fabric-ai-demo-live-architecture.png)
 
 To resolve it:
 
