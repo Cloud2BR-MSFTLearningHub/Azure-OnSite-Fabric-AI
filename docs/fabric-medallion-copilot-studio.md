@@ -37,7 +37,7 @@ The architecture follows these boundaries:
 
 Confirm regional availability and licensing before creation. F16 capacity and Copilot Studio, Foundry, Fabric, Search, Storage, or model usage can incur charges.
 
-## Current environment status
+## Current Demo environment status { #current-environment-status }
 
 The Azure subscription has `Microsoft.Fabric` registered. Terraform uses the AzureAD/Fabric provider pattern. F16 `fabric4de67ff8b9f58` is live and Active in Central US. The workspace `Fabric AI Demo` is live and assigned to F16. Live items include Bronze, Silver, and Gold lakehouses; Bronze/Silver/Gold Delta tables; a Fabric Environment; an uploaded Isolation Forest notebook; an ML experiment; an ML model; Direct Lake semantic model `FabricAIMedallionSemanticModel`; published Data Agent `FabricAIMedallionDataAgent`; and Foundry prompt agent `FabricAIMedallionDemo`. The agent uses `gpt6luna-demo` with `gpt-6-luna` and a live `text-embedding-3-large` deployment supports embedding use. Spark notebook jobs completed successfully. Foundry account/project and current model deployments are live. Microsoft Purview account `pv-4de67ff8b9f58` is live, while the Fabric DLP policy, Power BI report, ontology, Copilot Studio agent, and Foundry tool publication require separate tenant or UI configuration.
 
