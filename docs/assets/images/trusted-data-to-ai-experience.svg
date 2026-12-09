@@ -1,211 +1,163 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
-  <title id="title">Trusted data to governed AI experiences</title>
-  <description id="description">A conceptual architecture from users and applications through agents and MCP tools to trusted Fabric data, with identity, governance, privacy, and operations controls across every step.</description>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Trusted data platform for governed AI experiences</title>
+  <desc id="desc">A visual journey from people and AI experiences through orchestration and MCP connections into governed Microsoft Fabric data, supported by identity, security, governance, and operations.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4B6685"/>
-    </marker>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#334B66" flood-opacity="0.12"/>
-    </filter>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7FBFF"/><stop offset="1" stop-color="#EEF7F4"/></linearGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EEF9F3"/><stop offset="1" stop-color="#DDEFE6"/></linearGradient>
+    <linearGradient id="agent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EEF1FF"/><stop offset="1" stop-color="#F7EFFF"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3B5D72" flood-opacity="0.13"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#668BA3"/></marker>
   </defs>
 
-  <rect width="1600" height="900" fill="#F7FBFF"/>
-  <path d="M0 0H1600V900H0Z" fill="#F7FBFF"/>
-  <path d="M0 150H1600M0 430H1600M0 690H1600" stroke="#DDE8F2" stroke-width="2"/>
+  <rect width="1600" height="900" fill="url(#canvas)"/>
+  <circle cx="1460" cy="70" r="210" fill="#E9F4EF" opacity=".72"/>
+  <circle cx="70" cy="820" r="250" fill="#EDF3FF" opacity=".72"/>
 
-  <text x="80" y="72" fill="#18324D" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">Trusted Data to Governed AI Experiences</text>
-  <text x="82" y="112" fill="#587087" font-family="Segoe UI, Arial, sans-serif" font-size="20">One end-to-end request path, multiple approved experience choices</text>
-  <rect x="1265" y="54" width="255" height="44" rx="22" fill="#E9F7F1" stroke="#78BCA6"/>
-  <text x="1392" y="82" text-anchor="middle" fill="#397A65" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">CONCEPTUAL ARCHITECTURE</text>
+  <text x="80" y="68" fill="#17344D" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">From trusted data to useful AI</text>
+  <text x="82" y="108" fill="#60758A" font-family="Segoe UI, Arial, sans-serif" font-size="20">A governed journey from an approved question to an evidence-based response</text>
+  <g transform="translate(1190 48)"><rect width="330" height="48" rx="24" fill="#FFFFFF" stroke="#CAD9E4"/><circle cx="28" cy="24" r="8" fill="#69A58A"/><text x="48" y="30" fill="#486A5B" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">CONCEPTUAL • NOT A LIVE DEPLOYMENT</text></g>
 
-  <!-- Left edge: requestors -->
-  <rect x="80" y="170" width="230" height="650" rx="12" fill="#EEF5FC" stroke="#BED0E4" filter="url(#shadow)"/>
-  <text x="195" y="210" text-anchor="middle" fill="#35546F" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">1. PEOPLE &amp; CLIENTS</text>
+  <!-- Path spine -->
+  <path d="M125 730 C330 730 390 620 520 620 C700 620 720 500 830 500 C990 500 1040 620 1240 620 C1390 620 1450 560 1510 500" fill="none" stroke="#D1DEE7" stroke-width="18" stroke-linecap="round"/>
+  <path d="M125 730 C330 730 390 620 520 620 C700 620 720 500 830 500 C990 500 1040 620 1240 620 C1390 620 1450 560 1510 500" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 14"/>
+
+  <!-- 1 Experience -->
+  <g filter="url(#shadow)">
+    <rect x="62" y="170" width="330" height="500" rx="18" fill="#FFFFFF" stroke="#CCDCE8"/>
+    <rect x="62" y="170" width="330" height="74" rx="18" fill="#EAF2FB"/>
+    <rect x="62" y="226" width="330" height="18" fill="#EAF2FB"/>
+    <text x="92" y="215" fill="#355570" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">01</text>
+    <text x="128" y="215" fill="#355570" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Choose the experience</text>
+  </g>
 
   <g font-family="Segoe UI, Arial, sans-serif">
-    <rect x="112" y="250" width="166" height="96" rx="8" fill="#FFFFFF" stroke="#8CB8D9"/>
-    <circle cx="145" cy="283" r="14" fill="#D9EAF8" stroke="#4D83AE"/>
-    <path d="M145 297c-15 0-23 9-23 21h46c0-12-8-21-23-21" fill="#4D83AE"/>
-    <text x="172" y="278" fill="#243F58" font-size="17" font-weight="700">Business user</text>
-    <text x="172" y="302" fill="#62768A" font-size="14">Ask approved</text>
-    <text x="172" y="322" fill="#62768A" font-size="14">data questions</text>
+    <rect x="88" y="268" width="278" height="88" rx="10" fill="#FFF" stroke="#9DB7D0"/>
+    <rect x="104" y="284" width="56" height="56" rx="12" fill="#EEF4FF"/><text x="132" y="322" text-anchor="middle" fill="#55759E" font-size="23" font-weight="700">365</text>
+    <text x="178" y="300" fill="#283F55" font-size="18" font-weight="700">Microsoft 365 Copilot</text>
+    <text x="178" y="325" fill="#687D91" font-size="14">Employee knowledge</text>
+    <text x="178" y="345" fill="#687D91" font-size="14">and organizational channels</text>
 
-    <rect x="112" y="370" width="166" height="96" rx="8" fill="#FFFFFF" stroke="#A7BFD8"/>
-    <circle cx="145" cy="403" r="14" fill="#EEF1F8" stroke="#697EA5"/>
-    <path d="M138 403h14M145 396v14" stroke="#697EA5" stroke-width="3"/>
-    <text x="172" y="401" fill="#243F58" font-size="17" font-weight="700">Developer</text>
-    <text x="172" y="425" fill="#62768A" font-size="14">Build agents and</text>
-    <text x="172" y="445" fill="#62768A" font-size="14">applications</text>
+    <rect x="88" y="370" width="278" height="88" rx="10" fill="#FFF" stroke="#AAB6D8"/>
+    <rect x="104" y="386" width="56" height="56" rx="12" fill="#F1EFFA"/><text x="132" y="424" text-anchor="middle" fill="#6D668F" font-size="22" font-weight="700">CS</text>
+    <text x="178" y="402" fill="#283F55" font-size="18" font-weight="700">Copilot Studio</text>
+    <text x="178" y="427" fill="#687D91" font-size="14">Maker-led business agent</text>
+    <text x="178" y="447" fill="#687D91" font-size="14">with governed Fabric tools</text>
 
-    <rect x="112" y="490" width="166" height="96" rx="8" fill="#FFFFFF" stroke="#A7C8CE"/>
-    <rect x="130" y="516" width="30" height="30" rx="5" fill="#D7F0F2" stroke="#4F9299"/>
-    <path d="M137 531h16M145 523v16" stroke="#4F9299" stroke-width="3"/>
-    <text x="172" y="521" fill="#243F58" font-size="17" font-weight="700">Maker</text>
-    <text x="172" y="545" fill="#62768A" font-size="14">Create guided</text>
-    <text x="172" y="565" fill="#62768A" font-size="14">experiences</text>
+    <rect x="88" y="472" width="278" height="88" rx="10" fill="#FFF" stroke="#91BDB1"/>
+    <rect x="104" y="488" width="56" height="56" rx="12" fill="#EDF7F3"/><text x="132" y="526" text-anchor="middle" fill="#4D8977" font-size="20" font-weight="700">AI</text>
+    <text x="178" y="504" fill="#283F55" font-size="18" font-weight="700">Microsoft Foundry</text>
+    <text x="178" y="529" fill="#687D91" font-size="14">Application or agent runtime</text>
+    <text x="178" y="549" fill="#687D91" font-size="14">with models and tools</text>
 
-    <rect x="112" y="610" width="166" height="96" rx="8" fill="#FFFFFF" stroke="#BEC6D6"/>
-    <text x="145" y="650" fill="#596F91" font-size="24" font-weight="700">&lt;&gt;</text>
-    <text x="172" y="641" fill="#243F58" font-size="17" font-weight="700">MCP client</text>
-    <text x="172" y="665" fill="#62768A" font-size="14">Discover &amp; call</text>
-    <text x="172" y="685" fill="#62768A" font-size="14">published tools</text>
-
-    <rect x="112" y="730" width="166" height="70" rx="8" fill="#F8FBFF" stroke="#BED0E4" stroke-dasharray="5 5"/>
-    <text x="195" y="756" text-anchor="middle" fill="#47647C" font-size="14" font-weight="700">Signed-in or service identity</text>
-    <text x="195" y="780" text-anchor="middle" fill="#62768A" font-size="13">Validated by the experience</text>
+    <rect x="88" y="574" width="278" height="70" rx="10" fill="#FAFCFE" stroke="#C7D5E0" stroke-dasharray="6 5"/>
+    <text x="112" y="601" fill="#50667A" font-size="16" font-weight="700">Direct MCP client</text>
+    <text x="112" y="625" fill="#687D91" font-size="14">Streamable HTTP • bearer token</text>
   </g>
 
-  <!-- Experience layer -->
-  <rect x="350" y="170" width="260" height="650" rx="12" fill="#F4F7FF" stroke="#C2CAE7" filter="url(#shadow)"/>
-  <text x="480" y="210" text-anchor="middle" fill="#465A82" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">2. EXPERIENCE</text>
-
+  <!-- 2 Agent core -->
+  <g filter="url(#shadow)">
+    <rect x="455" y="205" width="410" height="410" rx="28" fill="url(#agent)" stroke="#BBC2DC"/>
+    <rect x="455" y="205" width="410" height="74" rx="28" fill="#EAEFFD"/>
+    <rect x="455" y="260" width="410" height="19" fill="#EAEFFD"/>
+  </g>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <rect x="382" y="250" width="196" height="125" rx="8" fill="#EAF0FF" stroke="#879ED3"/>
-    <text x="480" y="282" text-anchor="middle" fill="#3E527E" font-size="18" font-weight="700">Microsoft 365 Copilot</text>
-    <text x="480" y="310" text-anchor="middle" fill="#647694" font-size="14">Approved data experience</text>
-    <text x="480" y="332" text-anchor="middle" fill="#647694" font-size="14">and organizational channel</text>
-    <text x="480" y="354" text-anchor="middle" fill="#647694" font-size="13">Identity + licensing checked</text>
+    <text x="485" y="250" fill="#51628A" font-size="16" font-weight="700">02</text>
+    <text x="521" y="250" fill="#51628A" font-size="22" font-weight="700">Orchestrate with control</text>
 
-    <rect x="382" y="392" width="196" height="125" rx="8" fill="#EAF4FF" stroke="#7EA8CE"/>
-    <text x="480" y="424" text-anchor="middle" fill="#3E527E" font-size="18" font-weight="700">Copilot Studio</text>
-    <text x="480" y="452" text-anchor="middle" fill="#647694" font-size="14">Maker-led business agent</text>
-    <text x="480" y="474" text-anchor="middle" fill="#647694" font-size="14">Fabric IQ Data MCP tool</text>
-    <text x="480" y="496" text-anchor="middle" fill="#647694" font-size="13">User or approved maker auth</text>
+    <circle cx="660" cy="368" r="76" fill="#FFFFFF" stroke="#9DAAD0" stroke-width="3"/>
+    <circle cx="660" cy="368" r="58" fill="#EEF2FF"/>
+    <path d="M632 370c0-22 12-38 28-38s28 16 28 38" fill="none" stroke="#667AAA" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="660" cy="348" r="13" fill="#667AAA"/>
+    <text x="660" y="403" text-anchor="middle" fill="#465A84" font-size="17" font-weight="700">AGENT</text>
 
-    <rect x="382" y="534" width="196" height="125" rx="8" fill="#EDF8F5" stroke="#82BCAF"/>
-    <text x="480" y="566" text-anchor="middle" fill="#3E527E" font-size="18" font-weight="700">Microsoft Foundry</text>
-    <text x="480" y="594" text-anchor="middle" fill="#647694" font-size="14">Developer-led agent</text>
-    <text x="480" y="616" text-anchor="middle" fill="#647694" font-size="14">Model + tools + app logic</text>
-    <text x="480" y="638" text-anchor="middle" fill="#647694" font-size="13">Hosted or application runtime</text>
+    <rect x="482" y="470" width="356" height="118" rx="12" fill="#FFFFFF" stroke="#C7CDE4"/>
+    <text x="502" y="501" fill="#465A84" font-size="16" font-weight="700">Request controls</text>
+    <text x="502" y="528" fill="#657792" font-size="14">Identity and claims  •  least-privilege tools</text>
+    <text x="502" y="552" fill="#657792" font-size="14">Prompt and response evaluation  •  telemetry</text>
+    <text x="502" y="576" fill="#657792" font-size="14">Quotas, policies, and human approval where needed</text>
 
-    <rect x="382" y="676" width="196" height="125" rx="8" fill="#FFF8E8" stroke="#D3B36C"/>
-    <text x="480" y="708" text-anchor="middle" fill="#695A31" font-size="18" font-weight="700">Compatible MCP client</text>
-    <text x="480" y="736" text-anchor="middle" fill="#796C4A" font-size="14">Streamable HTTP</text>
-    <text x="480" y="758" text-anchor="middle" fill="#796C4A" font-size="14">Session + tool discovery</text>
-    <text x="480" y="780" text-anchor="middle" fill="#796C4A" font-size="13">Bearer-token authenticated</text>
+    <rect x="482" y="312" width="116" height="72" rx="10" fill="#F7F9FF" stroke="#C7CDE4"/>
+    <text x="540" y="340" text-anchor="middle" fill="#465A84" font-size="15" font-weight="700">AI Gateway</text>
+    <text x="540" y="364" text-anchor="middle" fill="#657792" font-size="13">Optional APIM</text>
+
+    <rect x="722" y="312" width="116" height="72" rx="10" fill="#F7F9FF" stroke="#C7CDE4"/>
+    <text x="780" y="340" text-anchor="middle" fill="#465A84" font-size="15" font-weight="700">Tool registry</text>
+    <text x="780" y="364" text-anchor="middle" fill="#657792" font-size="13">Agent 365</text>
   </g>
 
-  <!-- Orchestration and gateway -->
-  <rect x="650" y="170" width="285" height="650" rx="12" fill="#EFF8FA" stroke="#AED0D6" filter="url(#shadow)"/>
-  <text x="792" y="210" text-anchor="middle" fill="#3D6268" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">3. ORCHESTRATE &amp; CONTROL</text>
+  <g fill="none" stroke="#668BA3" stroke-width="3" marker-end="url(#arrow)"><path d="M366 370H482"/><path d="M598 348H584"/><path d="M736 348H722"/><path d="M838 378H938"/></g>
 
+  <!-- 3 Connections -->
+  <g filter="url(#shadow)">
+    <rect x="925" y="205" width="270" height="410" rx="18" fill="#FBF9FF" stroke="#CEC5E1"/>
+    <rect x="925" y="205" width="270" height="74" rx="18" fill="#F1EDFA"/>
+    <rect x="925" y="260" width="270" height="19" fill="#F1EDFA"/>
+  </g>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <rect x="682" y="250" width="221" height="132" rx="8" fill="#FFFFFF" stroke="#70A7AF"/>
-    <text x="792" y="280" text-anchor="middle" fill="#35585D" font-size="18" font-weight="700">Agent gateway / APIM</text>
-    <text x="792" y="308" text-anchor="middle" fill="#64798A" font-size="14">Optional route, quota, cache</text>
-    <text x="792" y="330" text-anchor="middle" fill="#64798A" font-size="14">Safety and MCP/API policy</text>
-    <text x="792" y="352" text-anchor="middle" fill="#64798A" font-size="13">Central traces, not a permission grant</text>
+    <text x="951" y="250" fill="#655C82" font-size="16" font-weight="700">03</text>
+    <text x="987" y="250" fill="#655C82" font-size="22" font-weight="700">Discover &amp; connect</text>
 
-    <rect x="682" y="398" width="221" height="132" rx="8" fill="#FFFFFF" stroke="#70A7AF"/>
-    <text x="792" y="428" text-anchor="middle" fill="#35585D" font-size="18" font-weight="700">Tool selection</text>
-    <text x="792" y="456" text-anchor="middle" fill="#64798A" font-size="14">Least-privilege tools</text>
-    <text x="792" y="478" text-anchor="middle" fill="#64798A" font-size="14">Schemas and instructions</text>
-    <text x="792" y="500" text-anchor="middle" fill="#64798A" font-size="13">No invented data or actions</text>
+    <rect x="950" y="300" width="220" height="90" rx="10" fill="#FFFFFF" stroke="#AFA4CF"/>
+    <circle cx="982" cy="330" r="16" fill="#EFEAFE"/><text x="982" y="337" text-anchor="middle" fill="#75699A" font-size="15" font-weight="700">IQ</text>
+    <text x="1008" y="329" fill="#514869" font-size="17" font-weight="700">Fabric IQ MCP</text>
+    <text x="970" y="360" fill="#706A82" font-size="13">OneLake Catalog • hosted server</text>
+    <text x="970" y="378" fill="#706A82" font-size="13">Semantic model or ontology</text>
 
-    <rect x="682" y="546" width="221" height="132" rx="8" fill="#FFFFFF" stroke="#70A7AF"/>
-    <text x="792" y="576" text-anchor="middle" fill="#35585D" font-size="18" font-weight="700">Agent identity &amp; claims</text>
-    <text x="792" y="604" text-anchor="middle" fill="#64798A" font-size="14">End user / app / service</text>
-    <text x="792" y="626" text-anchor="middle" fill="#64798A" font-size="14">Request and correlation IDs</text>
-    <text x="792" y="648" text-anchor="middle" fill="#64798A" font-size="13">Avoid raw prompts and tokens</text>
+    <rect x="950" y="402" width="220" height="90" rx="10" fill="#FFFFFF" stroke="#AFA4CF"/>
+    <circle cx="982" cy="432" r="16" fill="#EFEAFE"/><text x="982" y="439" text-anchor="middle" fill="#75699A" font-size="15" font-weight="700">IQ</text>
+    <text x="1008" y="431" fill="#514869" font-size="17" font-weight="700">Foundry IQ</text>
+    <text x="970" y="462" fill="#706A82" font-size="13">Search or knowledge source</text>
+    <text x="970" y="480" fill="#706A82" font-size="13">Retrieve configured context</text>
 
-    <rect x="682" y="694" width="221" height="107" rx="8" fill="#F9FCFF" stroke="#A4BCC7" stroke-dasharray="5 5"/>
-    <text x="792" y="724" text-anchor="middle" fill="#35585D" font-size="18" font-weight="700">Agent 365 operating layer</text>
-    <text x="792" y="752" text-anchor="middle" fill="#64798A" font-size="14">Registry • Agent ID • tools</text>
-    <text x="792" y="778" text-anchor="middle" fill="#64798A" font-size="13">Inventory, lifecycle, administration</text>
+    <rect x="950" y="504" width="220" height="88" rx="10" fill="#FFFDF8" stroke="#CDBD92"/>
+    <text x="970" y="535" fill="#655A3B" font-size="17" font-weight="700">Published data agent</text>
+    <text x="970" y="560" fill="#807558" font-size="13">One tool • streamable HTTP</text>
+    <text x="970" y="578" fill="#807558" font-size="13">MCP and A2A are different</text>
   </g>
 
-  <!-- MCP and Fabric IQ -->
-  <rect x="975" y="170" width="230" height="650" rx="12" fill="#F6F3FF" stroke="#CDC4E6" filter="url(#shadow)"/>
-  <text x="1090" y="210" text-anchor="middle" fill="#5D557C" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">4. CONNECTIONS</text>
+  <g fill="none" stroke="#668BA3" stroke-width="3" marker-end="url(#arrow)"><path d="M1170 345H1238"/><path d="M1170 448H1238"/><path d="M1170 548H1238"/></g>
 
+  <!-- 4 Fabric foundation -->
+  <g filter="url(#shadow)">
+    <rect x="1230" y="170" width="308" height="500" rx="18" fill="url(#fabric)" stroke="#AFCDBC"/>
+    <rect x="1230" y="170" width="308" height="74" rx="18" fill="#DDEFE6"/>
+    <rect x="1230" y="226" width="308" height="18" fill="#DDEFE6"/>
+  </g>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <rect x="1002" y="250" width="176" height="148" rx="8" fill="#FFFFFF" stroke="#9A8FC5"/>
-    <text x="1090" y="282" text-anchor="middle" fill="#554A78" font-size="18" font-weight="700">Fabric IQ MCP</text>
-    <text x="1090" y="310" text-anchor="middle" fill="#716A86" font-size="14">Discover hosted tool</text>
-    <text x="1090" y="332" text-anchor="middle" fill="#716A86" font-size="14">Workspace / item</text>
-    <text x="1090" y="354" text-anchor="middle" fill="#716A86" font-size="14">Semantic model or agent</text>
-    <text x="1090" y="376" text-anchor="middle" fill="#716A86" font-size="13">Connection identity required</text>
+    <text x="1256" y="215" fill="#456B59" font-size="16" font-weight="700">04</text>
+    <text x="1292" y="215" fill="#456B59" font-size="22" font-weight="700">Trust the data product</text>
 
-    <rect x="1002" y="416" width="176" height="148" rx="8" fill="#FFFFFF" stroke="#9A8FC5"/>
-    <text x="1090" y="448" text-anchor="middle" fill="#554A78" font-size="18" font-weight="700">Foundry IQ</text>
-    <text x="1090" y="476" text-anchor="middle" fill="#716A86" font-size="14">Knowledge source</text>
-    <text x="1090" y="498" text-anchor="middle" fill="#716A86" font-size="14">Search or ontology</text>
-    <text x="1090" y="520" text-anchor="middle" fill="#716A86" font-size="14">Retrieve approved context</text>
-    <text x="1090" y="542" text-anchor="middle" fill="#716A86" font-size="13">Separate from Fabric IQ tool</text>
+    <rect x="1255" y="268" width="258" height="116" rx="10" fill="#FFFFFF" stroke="#91BBA8"/>
+    <text x="1278" y="300" fill="#3F6453" font-size="18" font-weight="700">Curate &amp; validate</text>
+    <text x="1278" y="328" fill="#667C71" font-size="14">Bronze • Silver • Gold</text>
+    <text x="1278" y="352" fill="#667C71" font-size="14">Owner • definitions • freshness</text>
 
-    <rect x="1002" y="582" width="176" height="112" rx="8" fill="#FFFFFF" stroke="#9A8FC5"/>
-    <text x="1090" y="614" text-anchor="middle" fill="#554A78" font-size="18" font-weight="700">Published data agent</text>
-    <text x="1090" y="642" text-anchor="middle" fill="#716A86" font-size="14">One read-only tool</text>
-    <text x="1090" y="664" text-anchor="middle" fill="#716A86" font-size="14">MCP streamable HTTP</text>
+    <rect x="1255" y="396" width="258" height="116" rx="10" fill="#FFFFFF" stroke="#91BBA8"/>
+    <text x="1278" y="428" fill="#3F6453" font-size="18" font-weight="700">Define meaning &amp; access</text>
+    <text x="1278" y="456" fill="#667C71" font-size="14">Semantic model • ontology</text>
+    <text x="1278" y="480" fill="#667C71" font-size="14">RLS • OLS • source permissions</text>
 
-    <rect x="1002" y="712" width="176" height="89" rx="8" fill="#FFF9ED" stroke="#D7BC83"/>
-    <text x="1090" y="742" text-anchor="middle" fill="#695A31" font-size="17" font-weight="700">A2A only if verified</text>
-    <text x="1090" y="769" text-anchor="middle" fill="#796C4A" font-size="13">MCP endpoint is not A2A</text>
+    <rect x="1255" y="524" width="258" height="116" rx="10" fill="#F7FCF9" stroke="#91BBA8" stroke-dasharray="6 5"/>
+    <text x="1278" y="556" fill="#3F6453" font-size="18" font-weight="700">Protect &amp; observe</text>
+    <text x="1278" y="584" fill="#667C71" font-size="14">Purview • retention • region</text>
+    <text x="1278" y="608" fill="#667C71" font-size="14">Audit • cost • quality • safety</text>
   </g>
 
-  <!-- Trusted data platform -->
-  <rect x="1245" y="170" width="275" height="650" rx="12" fill="#ECF8F1" stroke="#A9CDBA" filter="url(#shadow)"/>
-  <text x="1382" y="210" text-anchor="middle" fill="#416A57" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">5. TRUSTED FABRIC DATA</text>
+  <!-- Backflow -->
+  <g fill="none" stroke="#7E9CAF" stroke-width="3" stroke-dasharray="9 8" marker-end="url(#arrow)"><path d="M1238 614H1170"/><path d="M1170 614H838"/><path d="M838 614H366"/></g>
+  <rect x="700" y="645" width="460" height="42" rx="21" fill="#FFFFFF" stroke="#CDDCE5"/>
+  <text x="930" y="672" text-anchor="middle" fill="#5E7485" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Verified response returns with provenance, trace, and denied/allowed evidence</text>
 
+  <!-- Trust rail -->
+  <rect x="62" y="712" width="1476" height="116" rx="16" fill="#FFFFFF" stroke="#CBDDE8" filter="url(#shadow)"/>
+  <text x="92" y="752" fill="#355570" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">EVERY HOP SHARES ONE TRUST CONTRACT</text>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <rect x="1277" y="250" width="211" height="132" rx="8" fill="#DDF2E7" stroke="#74AA91"/>
-    <text x="1382" y="280" text-anchor="middle" fill="#3E6654" font-size="18" font-weight="700">Curated data products</text>
-    <text x="1382" y="308" text-anchor="middle" fill="#657D71" font-size="14">Bronze • Silver • Gold</text>
-    <text x="1382" y="330" text-anchor="middle" fill="#657D71" font-size="14">OneLake / warehouse</text>
-    <text x="1382" y="352" text-anchor="middle" fill="#657D71" font-size="13">Owner • quality • freshness</text>
-
-    <rect x="1277" y="398" width="211" height="132" rx="8" fill="#FFFFFF" stroke="#84B69F"/>
-    <text x="1382" y="428" text-anchor="middle" fill="#3E6654" font-size="18" font-weight="700">Meaning &amp; access</text>
-    <text x="1382" y="456" text-anchor="middle" fill="#657D71" font-size="14">Semantic model / ontology</text>
-    <text x="1382" y="478" text-anchor="middle" fill="#657D71" font-size="14">Definitions / catalog</text>
-    <text x="1382" y="500" text-anchor="middle" fill="#657D71" font-size="13">RLS • OLS • item permissions</text>
-
-    <rect x="1277" y="546" width="211" height="132" rx="8" fill="#FFFFFF" stroke="#84B69F"/>
-    <text x="1382" y="576" text-anchor="middle" fill="#3E6654" font-size="18" font-weight="700">Source authorization</text>
-    <text x="1382" y="604" text-anchor="middle" fill="#657D71" font-size="14">End user or delegated scope</text>
-    <text x="1382" y="626" text-anchor="middle" fill="#657D71" font-size="14">Maker identity only by approval</text>
-    <text x="1382" y="648" text-anchor="middle" fill="#657D71" font-size="13">Test denied and allowed users</text>
-
-    <rect x="1277" y="694" width="211" height="107" rx="8" fill="#F7FCF9" stroke="#B1CEBF" stroke-dasharray="5 5"/>
-    <text x="1382" y="724" text-anchor="middle" fill="#3E6654" font-size="18" font-weight="700">Data protection</text>
-    <text x="1382" y="752" text-anchor="middle" fill="#657D71" font-size="14">Purview • retention • region</text>
-    <text x="1382" y="778" text-anchor="middle" fill="#657D71" font-size="13">Tenant terms verified</text>
-  </g>
-
-  <!-- Request arrows -->
-  <g fill="none" stroke="#4B6685" stroke-width="3" marker-end="url(#arrow)">
-    <path d="M278 312H382"/>
-    <path d="M578 312H682"/>
-    <path d="M903 316H1002"/>
-    <path d="M1178 316H1277"/>
-  </g>
-  <g font-family="Segoe UI, Arial, sans-serif" fill="#587087" font-size="14">
-    <rect x="302" y="286" width="58" height="24" rx="12" fill="#F7FBFF" stroke="#DDE8F2"/>
-    <text x="331" y="303" text-anchor="middle">question</text>
-    <rect x="594" y="286" width="72" height="24" rx="12" fill="#F7FBFF" stroke="#DDE8F2"/>
-    <text x="630" y="303" text-anchor="middle">authorize</text>
-  </g>
-
-  <!-- Response arrows -->
-  <g fill="none" stroke="#7A9BB3" stroke-width="2.5" stroke-dasharray="8 7" marker-end="url(#arrow)">
-    <path d="M1277 746H1178"/>
-    <path d="M1002 746H903"/>
-    <path d="M682 746H578"/>
-    <path d="M382 746H278"/>
-  </g>
-
-  <!-- Cross-cutting footer -->
-  <rect x="80" y="836" width="1440" height="44" rx="8" fill="#EAF2F8" stroke="#C5D6E4"/>
-  <g font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">
-    <text x="135" y="864" fill="#35546F">CROSS-CUTTING CONTROLS</text>
-    <text x="355" y="864" fill="#587087">Identity</text>
-    <text x="465" y="864" fill="#587087">Least privilege</text>
-    <text x="620" y="864" fill="#587087">Network</text>
-    <text x="735" y="864" fill="#587087">Privacy</text>
-    <text x="840" y="864" fill="#587087">Purview &amp; audit</text>
-    <text x="1000" y="864" fill="#587087">Defender / Sentinel</text>
-    <text x="1190" y="864" fill="#587087">Evaluation</text>
-    <text x="1310" y="864" fill="#587087">Cost &amp; telemetry</text>
+    <g transform="translate(92 768)"><circle cx="18" cy="18" r="18" fill="#EAF2FB"/><text x="18" y="24" text-anchor="middle" fill="#5579A1" font-size="16" font-weight="700">I</text><text x="48" y="24" fill="#536A7D" font-size="15" font-weight="700">Identity</text></g>
+    <g transform="translate(270 768)"><circle cx="18" cy="18" r="18" fill="#F3EFFA"/><text x="18" y="24" text-anchor="middle" fill="#7A6B9D" font-size="16" font-weight="700">L</text><text x="48" y="24" fill="#536A7D" font-size="15" font-weight="700">Least privilege</text></g>
+    <g transform="translate(500 768)"><circle cx="18" cy="18" r="18" fill="#EDF7F3"/><text x="18" y="24" text-anchor="middle" fill="#588E79" font-size="16" font-weight="700">N</text><text x="48" y="24" fill="#536A7D" font-size="15" font-weight="700">Network</text></g>
+    <g transform="translate(660 768)"><circle cx="18" cy="18" r="18" fill="#FFF5E5"/><text x="18" y="24" text-anchor="middle" fill="#A4864D" font-size="16" font-weight="700">P</text><text x="48" y="24" fill="#536A7D" font-size="15" font-weight="700">Privacy</text></g>
+    <g transform="translate(820 768)"><circle cx="18" cy="18" r="18" fill="#EDF1F7"/><text x="18" y="24" text-anchor="middle" fill="#617691" font-size="16" font-weight="700">G</text><text x="48" y="24" fill="#536A7D" font-size="15" font-weight="700">Governance</text></g>
+    <g transform="translate(1030 768)"><circle cx="18" cy="18" r="18" fill="#EAF4F7"/><text x="18" y="24" text-anchor="middle" fill="#55818B" font-size="16" font-weight="700">T</text><text x="48" y="24" fill="#536A7D" font-size="15" font-weight="700">Telemetry</text></g>
+    <g transform="translate(1200 768)"><circle cx="18" cy="18" r="18" fill="#F7F1EC"/><text x="18" y="24" text-anchor="middle" fill="#9A785D" font-size="16" font-weight="700">C</text><text x="48" y="24" fill="#536A7D" font-size="15" font-weight="700">Cost &amp; quality</text></g>
   </g>
 </svg>

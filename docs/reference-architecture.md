@@ -8,7 +8,7 @@ Start with a trusted data product and then select the experience that best fits 
 
 ![Trusted data to governed AI experiences](assets/images/trusted-data-to-ai-experience.svg)
 
-This view follows one conceptual request across the full trust boundary:
+This visual journey follows one conceptual request across the full trust boundary:
 
 1. A person or compatible client starts through an approved experience.
 2. The experience uses an agent, optional AI gateway, and least-privilege tools.
