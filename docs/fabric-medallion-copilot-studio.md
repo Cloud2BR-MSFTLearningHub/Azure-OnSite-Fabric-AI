@@ -107,7 +107,7 @@ You can also supply an explicit capacity administrator Entra object ID:
   -FabricCapacityAdminMember "<entra-object-id>"
 ```
 
-Do not apply both Terraform and Bicep to the same resource group.
+Terraform and Bicep templates are provided as alternative deployment options, giving developers flexibility to choose the tooling they prefer. Choose one for the deployment; do not apply both Terraform and Bicep to the same resource group.
 
 ## Step 2: Create the Fabric workspace
 
