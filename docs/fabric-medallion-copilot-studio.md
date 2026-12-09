@@ -332,7 +332,7 @@ Use a known-answer, denied-answer, stale-answer, tool-error, and prompt-injectio
 | Copilot Studio route | Uses the approved Fabric tool and retains the channel user context. |
 | Foundry route | Uses the approved model/tool and records the effective connection identity. |
 
-## Cost and operations checklist
+## Demo cost and operations checklist { #cost-and-operations-checklist }
 
 - F16 Fabric capacity
 - Fabric and Power BI licenses/capacity
