@@ -79,9 +79,9 @@ A compatible MCP client can call the published data-agent endpoint when it suppo
 
 An A2A-connected specialist might itself use Fabric tools, but a Fabric data agent's MCP endpoint is not automatically an A2A endpoint. Verify the supported protocol, identity, version, and endpoint on both sides. See [Foundry A2A documentation](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/agent-to-agent).
 
-## Original workshop illustrations
+## Agent collaboration architecture examples { #original-workshop-illustrations }
 
-The following user-provided illustrations show the intended journey and are included as **conceptual references**. They predate or simplify current product integration details: their “A2A” label describes the workshop's agent collaboration concept and does not prove use of the A2A protocol. The diagrams above and the linked documentation describe the connection paths more precisely.
+The following illustrations show the intended journey and are included as **conceptual references**. The diagrams above and the linked documentation describe the connection paths more precisely.
 
 ### Fabric data agent and Copilot Studio
 
