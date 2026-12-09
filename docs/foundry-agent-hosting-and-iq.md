@@ -2,11 +2,15 @@
 
 This guide connects the Foundry platform choices that often come up together: managed or customer-owned hosting, private AI gateways, Foundry IQ versus direct tools, provisioned throughput, Flex, and the Microsoft Copilot harness.
 
+![Microsoft Foundry building blocks](assets/images/foundry-building-blocks.png)
+
 ## Sanitized environment setup screenshots
 
 The following status capture is based on the live Azure CLI inventory for `rg-fabric-ai-foundry`. Subscription and tenant identifiers are intentionally blurred, and no key, password, prompt, endpoint, user object ID, or other end-user data appears in the image.
 
 ![Sanitized live Foundry and Fabric environment status](assets/images/foundry-live-environment-sanitized.png)
+
+![Live Foundry model deployments](assets/images/foundry-current-model-deployments.png)
 
 !!! warning "Preview, entitlement, and cost checks"
     The screenshots document the page or environment state; they do not prove that a preview, license, Agent 365 enrollment, APIM private route, Foundry IQ knowledge base, or Copilot harness is enabled. Stop after the preview or read-only phase unless an owner has approved the resources and charges.
@@ -70,6 +74,8 @@ When reviewing the AKS service in Azure portal:
 
 ## Step-by-step: configure a private AI Gateway or APIM route
 
+![Fabric and Foundry security architecture](assets/images/security-architecture.png)
+
 1. Determine whether the project needs a gateway for routing, aliases, quotas, caching, safety, private connectivity, or shared APIM operations.
 2. Open the parent Foundry resource and inspect **Manage > Gateways** or **Connections**. The UI rollout can vary, so use the approved Azure AI Gateway portal or APIM resource if the control is unavailable.
 3. For APIM, create or reuse a supported Standard v2, Premium v2, or private Premium VNet pattern. Do not use a public-only gateway to represent a private solution.
@@ -89,6 +95,8 @@ When reviewing the AKS service in Azure portal:
 Sanitize portal screenshots by blurring the resource ID, identity client ID/object ID, subscription, APIM hostname, endpoint, API key, policy expression values, and user account name. Keep only the menu and configuration shape visible.
 
 ## Step-by-step: create and connect Foundry IQ
+
+![Fabric IQ and Foundry IQ architecture](assets/images/fabric-iq-foundry-iq-architecture.png)
 
 1. Confirm that Foundry IQ/Azure AI Search, knowledge-source, preview, network, and licensing support the intended tenant and region.
 2. Open the Foundry project and create or reuse a Foundry IQ service.
@@ -151,6 +159,8 @@ Before screenshotting the Foundry portal, blur the account, tenant, project ID, 
 ## Choose the agent hosting boundary
 
 Foundry Agent Service is the management and invocation plane for prompt and hosted agents. The execution target is a separate decision.
+
+![Managed agent compute options](assets/images/foundry-managed-compute.png)
 
 ```mermaid
 flowchart LR
@@ -378,6 +388,8 @@ References: [PTU sizing](https://learn.microsoft.com/en-us/azure/foundry/openai/
 ## Flex processing and AI Flex commitments
 
 Do not confuse request-level **Flex processing** with the enterprise **AI Flex Plan**.
+
+![Flex processing decision](assets/images/foundry-flex-processing.png)
 
 | Term | What it means | Operational use |
 | --- | --- | --- |
