@@ -2,8 +2,6 @@
 
 This guide connects the Foundry platform choices that often come up together: managed or customer-owned hosting, private AI gateways, Foundry IQ versus direct tools, provisioned throughput, Flex, and the Microsoft Copilot harness.
 
-![Microsoft Foundry building blocks](assets/images/foundry-building-blocks.png)
-
 ## Sanitized environment setup screenshots
 
 The following status capture is based on the live Azure CLI inventory for `rg-fabric-ai-foundry`. Subscription and tenant identifiers are intentionally blurred, and no key, password, prompt, endpoint, user object ID, or other end-user data appears in the image.
@@ -73,8 +71,6 @@ When reviewing the AKS service in Azure portal:
 5. Blur tenant, subscription, client IDs, object IDs, node IP addresses, and connection strings in every image.
 
 ## Step-by-step: configure a private AI Gateway or APIM route
-
-![Fabric and Foundry security architecture](assets/images/security-architecture.png)
 
 1. Determine whether the project needs a gateway for routing, aliases, quotas, caching, safety, private connectivity, or shared APIM operations.
 2. Open the parent Foundry resource and inspect **Manage > Gateways** or **Connections**. The UI rollout can vary, so use the approved Azure AI Gateway portal or APIM resource if the control is unavailable.
