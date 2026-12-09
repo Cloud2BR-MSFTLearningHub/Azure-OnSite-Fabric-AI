@@ -4,6 +4,20 @@
 
 Start with a trusted data product and then select the experience that best fits the people using it. The diagrams are conceptual; they do not represent a deployed environment or imply that each integration is generally available.
 
+## End-to-end architecture
+
+![Trusted data to governed AI experiences](assets/images/trusted-data-to-ai-experience.svg)
+
+This view follows one conceptual request across the full trust boundary:
+
+1. A person or compatible client starts through an approved experience.
+2. The experience uses an agent, optional AI gateway, and least-privilege tools.
+3. MCP or knowledge connections discover published Fabric capabilities.
+4. Fabric enforces data-product, source, semantic-model, and row or object access.
+5. Identity, Purview, telemetry, privacy, operations, and cost controls follow the request and response.
+
+An experience is not a security boundary. Every selected route must separately preserve the end-user or delegated identity, connection identity, agent identity, source permissions, network boundary, and audit trail.
+
 ## 1. Build the trusted data foundation
 
 ![Trusted Fabric data foundation](assets/images/enterprise-data-to-ai-agents.png)

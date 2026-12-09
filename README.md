@@ -89,6 +89,10 @@ Optional switches and direct Azure CLI deployment commands are documented in the
 
 The demo separates governed data preparation from AI retrieval and orchestration. Fabric is the data foundation; Fabric IQ and Foundry IQ are complementary semantic and knowledge capabilities, not resources created by the Azure templates.
 
+![Trusted data to governed AI experiences](docs/assets/images/trusted-data-to-ai-experience.svg)
+
+The end-to-end view separates five responsibilities: approved user or client, selected experience, orchestration and control, MCP or knowledge connections, and the trusted Fabric data platform. Identity, authorization, privacy, governance, telemetry, and operations remain connected across every hop rather than being treated as one final security step.
+
 ![Medallion architecture with Fabric IQ and Foundry IQ](docs/assets/images/fabric-iq-foundry-iq-architecture.png)
 
 ![Foundry hosted agent managed compute](docs/assets/images/foundry-managed-compute.png)
